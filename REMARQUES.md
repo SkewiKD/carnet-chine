@@ -38,3 +38,8 @@
 - « Mes remarques » s'affiche maintenant comme une discussion. Le fonctionnement ne change pas : chaque message crée un ticket « Remarque : … », et la dernière réponse du propriétaire du dépôt s'affiche comme réponse.
 - Les messages ordinaires (hors vérification) se terminent par une section « Échanges précédents » : les 3 derniers échanges, question et réponse résumées. Elle sert seulement de contexte : répondre au message du haut.
 - Avant de répondre, lire CONTEXTE.md dans le dépôt des remarques.
+
+## v5.30 : discussion continue
+
+- Une discussion = une issue. Les messages suivants sont des commentaires de SkewiKD terminés par `<!-- carnet-suite rq=… -->` ; le workflow ouvre alors une nouvelle PR « Carnet Chine - remarque #N ». Relire tout le fil et répondre au dernier message ; laisser l'issue ouverte.
+- « Fiche jointe » : le lieu dont parle le message.
