@@ -32,3 +32,9 @@
 - Le carnet lit le dernier commentaire du propriétaire : le commentaire final avec « Statut : … » doit donc être le dernier. Fermer l'issue ensuite.
 - Depuis la v5.23, la demande dit de répondre seulement dans le ticket, sans toucher au site. Si la fiche doit changer, le dire dans la réponse. La correction de index.html (champs `prix`, `horaires`, `h`, `adresse`, et `verifie` en AAAA-MM-JJ) se fait ensuite, sur une demande séparée du propriétaire.
 - Une demande sans réponse peut être renvoyée depuis la fiche (après confirmation) : un nouveau ticket est créé. L'ancien peut être fermé sans réponse.
+
+## v5.28 : la discussion
+
+- « Mes remarques » s'affiche maintenant comme une discussion. Le fonctionnement ne change pas : chaque message crée un ticket « Remarque : … », et la dernière réponse du propriétaire du dépôt s'affiche comme réponse.
+- Les messages ordinaires (hors vérification) se terminent par une section « Échanges précédents » : les 3 derniers échanges, question et réponse résumées. Elle sert seulement de contexte : répondre au message du haut.
+- Avant de répondre, lire CONTEXTE.md dans le dépôt des remarques.
