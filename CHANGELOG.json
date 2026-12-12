@@ -1,0 +1,29 @@
+{
+ "_lisezmoi": "Journal « Nouveautés » du Carnet Chine. L'IA qui modifie l'app ajoute une entrée en tête à chaque version : ce qu'elle a modifié, ce qu'elle a trouvé (limites, points à vérifier), et sa réponse aux remarques reçues (numéro de l'issue, appliquée ou recommandation). Ce fichier est embarqué dans l'app à la construction : il se lit hors connexion.",
+ "versions": [
+  {"version": "5.18", "date": "2026-12-12",
+   "modifie": ["Menu : « Nouveautés » (ce journal) et « Mes remarques » (tes remarques, gardées sur le téléphone, envoyées sur GitHub quand un dépôt est réglé)."],
+   "trouve": ["Rien n'est envoyé tant que le dépôt et le jeton ne sont pas saisis dans « Mes remarques ». Le jeton reste sur ce téléphone et ne part jamais dans l'export.", "GitHub peut être lent ou coupé en Chine : les remarques attendent alors sur le téléphone, et l'export du carnet les contient."],
+   "remarques": []},
+  {"version": "5.17", "date": "2026-12-12",
+   "modifie": ["Une sortie doit finir avant la fermeture quand l'étape principale est la dernière.", "« Déjà en ville » : séance, fermeture et retour vérifiés aussi ; durée non écrite = faisabilité inconnue.", "Le matin, la soirée se prépare à partir de 18 h."],
+   "trouve": ["Si une étape suit l'étape principale, seule l'heure d'arrivée est vérifiée."],
+   "remarques": []},
+  {"version": "5.16", "date": "2026-12-12",
+   "modifie": ["Horaires vérifiés à l'heure d'arrivée (exemple : location de vélo des remparts après 20 h).", "Trajets entre étapes comptés.", "Garde-fous du soir aussi le week-end, les jours fériés et par secteur.", "« Serré » et « faisabilité inconnue » jamais cachés."],
+   "trouve": [],
+   "remarques": []},
+  {"version": "5.15", "date": "2026-12-12",
+   "modifie": ["Campus distingué : sur le campus, à pied du campus, ou vrai trajet.", "Faisabilité calculée avec la durée longue : tient, serré, ne tient pas.", "Accueil refait chaque minute."],
+   "trouve": [],
+   "remarques": []},
+  {"version": "5.14", "date": "2026-12-12",
+   "modifie": ["Corrections après contre-vérification : soir halal, « Manger » jamais caché, « À commander » tiré des fiches, « Cette semaine » à venir seulement."],
+   "trouve": [],
+   "remarques": []},
+  {"version": "5.13", "date": "2026-12-11",
+   "modifie": ["D'où tu pars (campus ou déjà en ville).", "Chercher 清真 autour de moi dans Amap.", "Cette semaine : réservations et saisons."],
+   "trouve": [],
+   "remarques": []}
+ ]
+}
