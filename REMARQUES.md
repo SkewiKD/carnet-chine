@@ -10,14 +10,14 @@
 - Jeton conseillé : jeton à portée fine, seul dépôt `carnet-chine-remarques`, permission « Issues : lecture et écriture », date d'expiration.
 - Une issue = une remarque. Titre `Remarque : <1re ligne>`, corps = texte complet + version de l'app, date (UTC) et identifiant `rq-…`.
 
-## Côté IA, à chaque passage
-1. Lire les issues ouvertes de `carnet-chine-remarques`.
-2. Pour chacune : appliquer (correction ciblée, tests) ou recommander (expliquer, proposer, attendre l'accord de l'utilisateur pour tout changement de fond).
-3. Ajouter une entrée en tête de `CHANGELOG.json` pour la nouvelle version : `modifie`, `trouve`, et dans `remarques` une ligne par issue traitée :
-   `{"issue": 12, "reponse": "appliquée" | "recommandation", "texte": "une phrase"}`.
-   L'app affiche cette réponse sous la remarque correspondante (« réponse en v5.19 : appliquée »).
-4. Reconstruire l'app (le journal est embarqué dans index.html à la construction : il se lit hors connexion), publier, puis commenter et fermer l'issue si elle est appliquée.
+## Réponses dans le carnet depuis la v5.21
 
-## Rappels
-- L'app ne lit jamais les issues : la réponse arrive par la nouvelle version (Nouveautés) et sur la page de l'issue.
-- Claude n'est pas disponible en Chine continentale : pendant le séjour, une autre IA devra faire ce passage.
+- Répondre dans l’issue du dépôt privé avec le compte propriétaire, même si aucune nouvelle version du site n’est nécessaire. Donner une réponse autonome, car le carnet affiche le dernier commentaire du propriétaire par remarque, selon la date de modification.
+- « Nouveautés » et « Mes remarques » relisent les commentaires des issues à l’ouverture, au retour au premier plan ou en ligne, toutes les 45 secondes quand la rubrique est visible, et sur demande avec « Actualiser ». Seules les remarques envoyées depuis le carnet local ou importées et associées au dépôt configuré sont affichées.
+- Le cache des réponses reste sur le téléphone, en dehors de l’export. Le changement de dépôt ou de jeton, l’oubli du jeton et « Tout effacer » suppriment ce cache.
+
+## Maintenance
+
+1. Vérifier la remarque et son historique. Si elle est ambiguë, demander une précision dans l’issue privée et la laisser ouverte.
+2. En cas de changement du site, tester la modification, actualiser la version, le cache de sw.js et le journal public dans CHANGELOG.json et DATA.changelog dans index.html. Ne jamais publier les messages privés, les codes de test ou les identifiants personnels.
+3. Après vérification, répondre dans l’issue privée puis la fermer si la demande est résolue. Fermer la PR de notification sans la fusionner.
