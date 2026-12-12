@@ -21,3 +21,13 @@
 1. Vérifier la remarque et son historique. Si elle est ambiguë, demander une précision dans l’issue privée et la laisser ouverte.
 2. En cas de changement du site, tester la modification, actualiser la version, le cache de sw.js et le journal public dans CHANGELOG.json et DATA.changelog dans index.html. Ne jamais publier les messages privés, les codes de test ou les identifiants personnels.
 3. Après vérification, répondre dans l’issue privée puis la fermer si la demande est résolue. Fermer la PR de notification sans la fusionner.
+
+## Demandes de vérification d'un lieu (depuis la v5.22)
+
+- Le bouton « Vérifier les informations » d'une fiche crée une issue privée ordinaire : titre `Remarque : Vérifier les informations · <nom> [<identifiant>]`, corps qui commence par `<!-- carnet-verif v1 lieu=<identifiant> rq=<rq-…> -->`, puis ce que dit la fiche, la date de la demande et ce qu'il faut vérifier.
+- Répondre dans l'issue avec le compte propriétaire, en un commentaire final autonome qui commence par deux lignes :
+  `Statut : vérifié` (ou `partiel`, ou `impossible`)
+  `Vérifié le : AAAA-MM-JJ`
+  puis les changements, les sources datées et les incertitudes. Sans ces lignes, la fiche affiche « partielle ou impossible, statut non indiqué ».
+- Le carnet affiche le dernier commentaire du propriétaire : un commentaire intermédiaire (« je m'en occupe ») ferait croire à une réponse. N'écrire que le commentaire final, puis fermer l'issue.
+- Si la fiche change, mettre à jour l'objet du lieu dans index.html (champs `prix`, `horaires`, `h`, `adresse`, etc.) et son champ `verifie` (AAAA-MM-JJ), sans supprimer ce qui reste valable, puis publier une version.
