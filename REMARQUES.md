@@ -31,4 +31,4 @@
   puis les changements, les sources datées et les incertitudes. Sans ces lignes, la fiche affiche « partielle ou impossible, statut non indiqué ».
 - Le carnet affiche le dernier commentaire du propriétaire : un commentaire intermédiaire (« je m'en occupe ») ferait croire à une réponse. N'écrire que le commentaire final, puis fermer l'issue.
 - Depuis la v5.23, la demande dit de répondre seulement dans le ticket, sans toucher au site. Si la fiche doit changer, le dire dans la réponse. La correction de index.html (champs `prix`, `horaires`, `h`, `adresse`, et `verifie` en AAAA-MM-JJ) se fait ensuite, sur une demande séparée du propriétaire.
-- Une demande sans réponse depuis plus d'une heure peut être renvoyée depuis la fiche : un nouveau ticket est créé. L'ancien peut être fermé sans réponse.
+- Une demande sans réponse peut être renvoyée depuis la fiche (après confirmation) : un nouveau ticket est créé. L'ancien peut être fermé sans réponse.
