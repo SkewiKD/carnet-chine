@@ -2,6 +2,19 @@
  "_lisezmoi": "Journal « Nouveautés » du Carnet Chine. L'IA qui modifie l'app ajoute une entrée en tête à chaque version : ce qu'elle a modifié, ce qu'elle a trouvé (limites, points à vérifier), et sa réponse aux remarques reçues (numéro de l'issue, appliquée ou recommandation). Ce fichier est embarqué dans l'app à la construction : il se lit hors connexion.",
  "versions": [
   {
+   "version": "5.20",
+   "date": "2026-12-12",
+   "modifie": [
+    "Réglages : « Vérifier les mises à jour » montre la version installée et la version en ligne, et recharge l'app si une nouvelle version existe (tes données restent).",
+    "À l'installation d'une version, les fichiers sont relus sur le réseau : avant, une nouvelle version pouvait garder l'ancienne page en cache.",
+    "L'app cherche aussi une mise à jour quand tu y reviens (au plus toutes les 30 minutes)."
+   ],
+   "trouve": [
+    "Cause probable du retard de la v5.19 : sur iPhone, rouvrir l'app la reprend souvent sans la recharger, donc sans chercher de mise à jour ; et les fichiers peuvent rester quelques minutes dans le cache du navigateur."
+   ],
+   "remarques": []
+  },
+  {
    "version": "5.19",
    "date": "2026-12-12",
    "modifie": [
