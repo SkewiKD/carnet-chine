@@ -2,6 +2,16 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "5.27",
+   "date": "2026-12-12",
+   "modifie": [
+    "Yangshuo, Zhangjiajie, Kunming et Dali, Xiahe et Linxia ont maintenant leurs fiches de lieux : 22 pour Yangshuo, 14 pour Zhangjiajie, 32 pour Kunming et Dali, 18 pour Xiahe et Linxia. Nom en caractères, prix, horaires, halal, accès, fiabilité et bouton « Au chauffeur » (adresse en caractères quand le dossier la donne, sinon le nom à chercher dans Amap).",
+    "Ces quatre villes apparaissent aussi dans Explorer, avec leurs quartiers."
+   ],
+   "trouve": [],
+   "remarques": []
+  },
+  {
    "version": "5.26",
    "date": "2026-12-12",
    "modifie": [
