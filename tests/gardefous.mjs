@@ -56,7 +56,7 @@ const ECRANS = [
   ['ia et github', () => { closeSheet(); openReglagesGH(); }],
   ['aperçu de mars', () => { closeSheet(); closeShow(); showTab('accueil'); setSim('2027-03-23', '18:30'); }],
 ];
-const ROUGE_PERMIS = '.h1 em, .em, .stamp, .sceau, .stp, .tamp, .sbtn.on.envie, .visite, .cover .seal-big, .item.danger, .btn.efface, .ans.bad, [data-danger], [data-rouge], .osm';
+const ROUGE_PERMIS = '.h1 em, .em, .stamp, .sceau, .stp, .tamp, .sbtn.on.envie, .visite, .cover .seal-big, .item.danger, .btn.efface, [data-danger], [data-rouge], .osm';
 async function scan(page, theme) {
   return page.evaluate(({ theme, ROUGE_PERMIS }) => {
     document.documentElement.setAttribute('data-theme', theme);
