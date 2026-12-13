@@ -36,19 +36,25 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
 
 // B · système : tailles, rayons, rouge, contraste, dans les deux thèmes, sur les écrans principaux
 const ECRANS = [
-  ['accueil', () => { showTab(document.querySelector('[data-tab="aujourdhui"]') ? 'aujourdhui' : 'accueil'); }],
-  ['explorer', () => { typeof openExplorer === 'function' && !document.querySelector('[data-tab="explorer"]') ? openExplorer('accueil') : showTab('explorer'); }],
+  ['aujourd\'hui', () => { closeSheet(); closeShow(); showTab('accueil'); }],
+  ['explorer', () => { showTab('explorer'); }],
+  ['carte', () => { showTab('carte'); }],
+  ['guides', () => { showTab('guides'); }],
+  ['campus', () => { showTab('npu'); }],
+  ['destination', () => { openDest('chengdu'); }],
   ['carnet', () => { showTab('carnet'); }],
   ['fiche', () => { openFiche('xian-001'); }],
   ['carton', () => { closeSheet(); openShow('halal'); }],
   ['carton-lieu', () => { closeShow(); openShow('dest', 'xian-001'); }],
-  ['campus', () => { closeShow(); closeSheet(); document.querySelector('[data-tab="npu"]') ? showTab('npu') : (typeof openCampus === 'function' ? openCampus() : 0); }],
-  ['guides', () => { document.querySelector('[data-tab="voyages"]') ? showTab('voyages') : (showTab('explorer'), typeof xGuides === 'function' && xGuides()); }],
-  ['destination', () => { openDest('chengdu'); }],
-  ['budget', () => { openBudget(); }],
+  ['ia', () => { closeShow(); showTab('ia'); }],
+  ['ia-vérifications', () => { iaVue('verif'); }],
+  ['ia-nouveautés', () => { iaVue('nouv'); }],
+  ['qui répond', () => { iaVue('disc'); openQuiRepond(); }],
+  ['filtres', () => { closeSheet(); showTab('explorer'); openXFiltres(); }],
+  ['budget', () => { closeSheet(); openBudget(); }],
   ['réglages', () => { closeSheet(); openSettings(); }],
-  ['discussion', () => { closeShow(); typeof openIA === 'function' ? openIA() : openRemarques(); }],
-  ['aperçu de mars', () => { closeSheet(); closeShow(); showTab(document.querySelector('[data-tab="aujourdhui"]') ? 'aujourdhui' : 'accueil'); setSim('2027-03-23', '18:30'); }],
+  ['ia et github', () => { closeSheet(); openReglagesGH(); }],
+  ['aperçu de mars', () => { closeSheet(); closeShow(); showTab('accueil'); setSim('2027-03-23', '18:30'); }],
 ];
 const ROUGE_PERMIS = '.h1 em, .em, .stamp, .sceau, .stp, .tamp, .sbtn.on.envie, .visite, .cover .seal-big, .item.danger, .btn.efface, .ans.bad, [data-danger], [data-rouge], .osm';
 async function scan(page, theme) {

@@ -1,0 +1,243 @@
+// Chaîne IA : coupures réseau et reprises. Un faux GitHub (interception de api.github.com) compte les tickets et
+// commentaires créés ; chaque scénario vérifie qu'un message part exactement une fois, dans l'ordre, sans perte.
+// Usage : node tests/ia-coupures.mjs http://127.0.0.1:8765/  (Chrome et Playwright requis)
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const BASE = process.argv[2] || 'http://127.0.0.1:8765/';
+const REPO = 'test/remarques', JETON = 'github_pat_' + 'x'.repeat(40);
+const DELAIS = { essais: [300, 300, 300, 300, 300], incertain: 500, delai: 1500, delaiPhoto: 1500, bail: 4000 };
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true });
+let echecs = 0; const bilan = [];
+
+function fauxGitHub() {
+  const g = { issues: [], comments: {}, n: 0, cid: 1000, posts: 0, puts: 0, fichiers: new Set(), scen: [], lag: 0, log: [] };
+  g.creer = (type, corps, num) => {
+    const t = Date.now();
+    if (type === 'issue') { const n = ++g.n; const it = { number: n, html_url: `https://github.com/${REPO}/issues/${n}`, title: corps.title, body: corps.body, cree: t, updated_at: new Date(t).toISOString() }; g.issues.push(it); return { number: n, html_url: it.html_url }; }
+    const id = ++g.cid; (g.comments[num] ||= []).push({ id, body: corps.body, cree: t, updated_at: new Date(t).toISOString() }); return { id };
+  };
+  g.handler = async route => {
+    const req = route.request(), u = new URL(req.url()), m = req.method(), p = u.pathname; let mm;
+    g.log.push(m + ' ' + p + u.search);
+    const json = (status, obj, headers) => route.fulfill({ status, contentType: 'application/json', headers, body: JSON.stringify(obj) }).catch(() => {});
+    const post = async (type, num) => {
+      const corps = JSON.parse(req.postData() || '{}'); g.posts++;
+      const b = g.scen.length ? g.scen.shift() : 'ok';
+      switch (b) {
+        case 'ok': return json(201, g.creer(type, corps, num));
+        case 'coupe-avant': return route.abort('connectionreset').catch(() => {});
+        case 'coupe-apres': g.creer(type, corps, num); return route.abort('connectionreset').catch(() => {});
+        case '502-apres': g.creer(type, corps, num); return route.fulfill({ status: 502, body: 'Bad gateway' }).catch(() => {});
+        case '502-avant': return route.fulfill({ status: 502, body: 'Bad gateway' }).catch(() => {});
+        case 'lent-apres': g.creer(type, corps, num); await dormir(3000); return json(201, { number: 0 });
+        case 'illisible': g.creer(type, corps, num); return route.fulfill({ status: 201, contentType: 'application/json', body: '{"numb' }).catch(() => {});
+        case '401': return json(401, { message: 'Bad credentials' });
+        case 'limite': return json(403, { message: 'API rate limit exceeded' }, { 'x-ratelimit-remaining': '0' });
+        case 'pend-apres': g.creer(type, corps, num); await dormir(20000); return json(201, { number: 0 });
+      }
+    };
+    if (m === 'POST' && p === `/repos/${REPO}/issues`) return post('issue');
+    if (m === 'POST' && (mm = p.match(new RegExp(`^/repos/${REPO}/issues/(\\d+)/comments$`)))) return post('comment', +mm[1]);
+    if (m === 'GET' && p === `/repos/${REPO}/issues`) {
+      const pp = +(u.searchParams.get('per_page') || 30), page = +(u.searchParams.get('page') || 1), now = Date.now();
+      const L = g.issues.filter(i => now - i.cree >= g.lag).sort((a, b) => b.cree - a.cree || b.number - a.number);
+      return json(200, L.slice((page - 1) * pp, page * pp).map(i => ({ number: i.number, html_url: i.html_url, body: i.body, title: i.title })));
+    }
+    if (m === 'GET' && (mm = p.match(new RegExp(`^/repos/${REPO}/issues/(\\d+)/comments$`)))) {
+      const pp = +(u.searchParams.get('per_page') || 30), page = +(u.searchParams.get('page') || 1), since = u.searchParams.get('since'), now = Date.now();
+      const L = (g.comments[+mm[1]] || []).filter(c => now - c.cree >= g.lag && (!since || c.updated_at >= since));
+      return json(200, L.slice((page - 1) * pp, page * pp).map(c => ({ id: c.id, body: c.body })));
+    }
+    if (m === 'GET' && p === `/repos/${REPO}/issues/comments`) return json(200, []);
+    if (m === 'PUT' && p.startsWith(`/repos/${REPO}/contents/`)) { g.puts++; const f = p.slice(`/repos/${REPO}/contents/`.length); if (g.fichiers.has(f)) return json(422, { message: 'sha wasn\'t supplied' }); g.fichiers.add(f); return json(201, { content: { path: f } }); }
+    return json(404, { message: 'Not Found' });
+  };
+  return g;
+}
+
+async function contexte(g, opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR', timezoneId: 'Europe/Paris' });
+  await ctx.addInitScript(([d, decal]) => { window.CARNET_TEST_DELAIS = d; if (decal) { const n0 = Date.now; Date.now = () => n0() + decal; } }, [DELAIS, opts.decalage || 0]);
+  await ctx.route(u => !u.href.startsWith(BASE) && !u.href.startsWith('https://api.github.com/'), r => r.abort());
+  await ctx.route('https://api.github.com/**', g.handler);
+  return ctx;
+}
+async function ouvrir(ctx, gh = true) {
+  const page = await ctx.newPage(); page.erreurs = []; page.on('pageerror', e => page.erreurs.push(String(e)));
+  await page.goto(BASE, { waitUntil: 'load' }); await page.waitForTimeout(600);
+  if (gh) await page.evaluate(([repo, jeton]) => ghEcrire({ repo, jeton }), [REPO, JETON]);
+  await page.evaluate(() => showTab('ia')); await page.waitForTimeout(200);
+  return page;
+}
+const ecrire = (page, texte) => page.evaluate(t => { const el = document.querySelector('#rq-texte'); el.innerText = t; ajoutRemarque(); }, texte);
+const etats = page => page.evaluate(() => (P.remarques || []).map(r => ({ id: r.id, texte: r.texte, etat: r.etat, issue: r.issue, cid: r.cid, envoi: r.envoi || null })));
+const attendre = async (page, cond, ms = 15000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await page.evaluate(cond).catch(() => false)) return true; await page.waitForTimeout(150); } return false; };
+const toutEnvoye = () => (P.remarques || []).length > 0 && P.remarques.every(r => r.etat === 'envoyee');
+function compter(g, id) {
+  const m = 'carnet-demande v1 id=' + id + ' ';
+  return g.issues.filter(i => (i.body || '').includes(m)).length + Object.values(g.comments).flat().filter(c => (c.body || '').includes(m)).length;
+}
+async function scenario(nom, fn) {
+  const t0 = Date.now(); let ok = true, detail = '';
+  try { const r = await fn(); if (r !== true) { ok = false; detail = typeof r === 'string' ? r : JSON.stringify(r); } }
+  catch (e) { ok = false; detail = String(e).slice(0, 300); }
+  if (!ok) echecs++;
+  bilan.push((ok ? 'OK    ' : 'ÉCHEC ') + nom + ' (' + ((Date.now() - t0) / 1000).toFixed(1) + ' s)' + (detail ? ' : ' + detail : ''));
+  console.log(bilan[bilan.length - 1]);
+}
+// vérifie : chaque message envoyé exactement une fois, tous « envoyee », aucune erreur JS
+async function exactementUne(page, g, attendus) {
+  const L = await etats(page);
+  if (L.length !== attendus) return 'messages dans l\'app : ' + L.length + ' au lieu de ' + attendus;
+  for (const r of L) { const n = compter(g, r.id); if (n !== 1) return `${r.texte} : ${n} exemplaire(s) sur GitHub`; if (r.etat !== 'envoyee') return `${r.texte} : état ${r.etat} ${JSON.stringify(r.envoi)}`; }
+  if (page.erreurs.length) return 'erreurs JS : ' + page.erreurs.join(' | ');
+  return true;
+}
+
+await scenario('1. Envoi normal', async () => {
+  const g = fauxGitHub(), ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Message un'); await attendre(p, toutEnvoye);
+  const r = await exactementUne(p, g, 1); await ctx.close(); return r;
+});
+for (const [nom, scen] of [['2. Coupure avant GitHub', 'coupe-avant'], ['3. Coupure après création (réponse perdue)', 'coupe-apres'], ['4. Erreur 502 après création', '502-apres'], ['5. Erreur 502 sans création', '502-avant'], ['6. Délai dépassé après création', 'lent-apres'], ['7. Réponse 201 illisible', 'illisible'], ['8. Limite de débit (403)', 'limite']]) {
+  await scenario(nom, async () => {
+    const g = fauxGitHub(); g.scen = [scen]; const ctx = await contexte(g), p = await ouvrir(ctx);
+    await ecrire(p, 'Message ' + scen); await attendre(p, toutEnvoye, 20000);
+    const r = await exactementUne(p, g, 1); await ctx.close(); return r;
+  });
+}
+await scenario('9. Réponse illisible et GitHub en retard pour lister', async () => {
+  const g = fauxGitHub(); g.scen = ['illisible']; g.lag = 1200; const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Message en retard'); await attendre(p, toutEnvoye, 20000);
+  const r = await exactementUne(p, g, 1); await ctx.close(); return r;
+});
+await scenario('10. Application fermée pendant l\'envoi, puis rouverte', async () => {
+  const g = fauxGitHub(); g.scen = ['pend-apres']; const ctx = await contexte(g); let p = await ouvrir(ctx);
+  await ecrire(p, 'Message interrompu'); await p.waitForTimeout(400);
+  const avant = await etats(p); await p.close();
+  p = await ouvrir(ctx, false); await attendre(p, toutEnvoye, 20000);
+  const r = await exactementUne(p, g, 1); await ctx.close();
+  return r === true && !(avant[0].envoi && avant[0].envoi.inc) ? 'la trace « envoi en cours » n\'était pas écrite avant la requête' : r;
+});
+await scenario('11. Déclencheurs simultanés (5 appels, retour réseau, retour au premier plan)', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx, false);
+  await ecrire(p, 'Message simultané');
+  await p.evaluate(([repo, jeton]) => { ghEcrire({ repo, jeton }); for (let i = 0; i < 5; i++) envoyerRemarques(i % 2 === 0); dispatchEvent(new Event('online')); document.dispatchEvent(new Event('visibilitychange')); relancerEnvois(); }, [REPO, JETON]);
+  await attendre(p, toutEnvoye);
+  const r = await exactementUne(p, g, 1); await ctx.close(); return r === true && g.posts !== 1 ? g.posts + ' requêtes de création au lieu de 1' : r;
+});
+await scenario('12. Hors ligne puis retour du réseau : trois messages, dans l\'ordre', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ctx.setOffline(true);
+  await ecrire(p, 'Premier'); await p.waitForTimeout(150); await ecrire(p, 'Deuxième'); await p.waitForTimeout(150); await ecrire(p, 'Troisième');
+  await p.waitForTimeout(500);
+  if (g.posts) return 'une requête est partie hors ligne';
+  await ctx.setOffline(false); await attendre(p, toutEnvoye, 20000);
+  let r = await exactementUne(p, g, 3);
+  if (r === true) {
+    // le 1er ouvre la discussion (ticket), les suivants sont des commentaires de ce ticket, dans l'ordre
+    const iss = g.issues.map(i => i.body.split('\n')[0]), com = (g.comments[1] || []).map(c => c.body.split('\n')[0]);
+    if (iss.join('|') !== 'Premier' || com.join('|') !== 'Deuxième|Troisième') r = 'ordre : tickets ' + iss.join('|') + ' ; commentaires ' + com.join('|');
+  }
+  await ctx.close(); return r;
+});
+await scenario('13. Suites de discussion avec coupures (commentaires)', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Ouverture'); await attendre(p, toutEnvoye);
+  g.scen = ['ok', 'coupe-apres', '502-apres', 'coupe-avant'];
+  await ctx.setOffline(true);
+  for (const t of ['Suite A', 'Suite B', 'Suite C', 'Suite D']) { await ecrire(p, t); await p.waitForTimeout(120); }
+  await ctx.setOffline(false); await attendre(p, toutEnvoye, 25000);
+  let r = await exactementUne(p, g, 5);
+  if (r === true) { const com = (g.comments[1] || []).map(c => c.body.split('\n')[0]).join('|'); if (com !== 'Suite A|Suite B|Suite C|Suite D') r = 'ordre des commentaires : ' + com; }
+  await ctx.close(); return r;
+});
+await scenario('14. Jeton refusé (401) : pas de nouvel essai automatique, puis réessai à la main', async () => {
+  const g = fauxGitHub(); g.scen = ['401']; const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Message refusé'); await p.waitForTimeout(2500);
+  const L = await etats(p);
+  if (g.posts !== 1) { await ctx.close(); return g.posts + ' essais après un refus net (attendu : 1)'; }
+  if (!(L[0].envoi && L[0].envoi.def && /401/.test(L[0].envoi.err || ''))) { await ctx.close(); return 'refus non signalé : ' + JSON.stringify(L[0].envoi); }
+  await p.evaluate(() => envoyerRemarques(true)); await attendre(p, toutEnvoye);
+  const r = await exactementUne(p, g, 1); await ctx.close(); return r;
+});
+await scenario('15. Deux onglets ouverts sur le même carnet', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g); const a = await ouvrir(ctx, false);
+  await ecrire(a, 'Message deux onglets'); const b = await ouvrir(ctx, false);
+  await a.evaluate(([repo, jeton]) => ghEcrire({ repo, jeton }), [REPO, JETON]);
+  g.scen = ['lent-apres'];
+  await Promise.all([a.evaluate(() => envoyerRemarques(false)), b.evaluate(() => envoyerRemarques(false))]);
+  await attendre(a, toutEnvoye, 20000); await attendre(b, toutEnvoye, 20000);
+  // l'onglet resté en retard écrit à son tour : rien ne doit repartir
+  await b.evaluate(() => save()); const c = await ouvrir(ctx, false); await c.waitForTimeout(4000);
+  const n = compter(g, (await etats(a))[0].id), ec = await etats(c);
+  await ctx.close();
+  if (n !== 1) return n + ' exemplaires sur GitHub';
+  if (ec[0].etat !== 'envoyee') return 'après réouverture : ' + ec[0].etat;
+  return true;
+});
+await scenario('16. Photo jointe, réponse perdue après création', async () => {
+  const g = fauxGitHub(); g.scen = ['coupe-apres']; const ctx = await contexte(g), p = await ouvrir(ctx);
+  await p.evaluate(async () => { const c = document.createElement('canvas'); c.width = 40; c.height = 30; const b = await new Promise(r => c.toBlob(r, 'image/jpeg')); const id = 'ph-test1'; await phPut(id + ':full', b); await phPut(id + ':mini', b); chatPhotos = [id]; });
+  await ecrire(p, 'Message avec photo'); await attendre(p, toutEnvoye, 20000);
+  let r = await exactementUne(p, g, 1);
+  if (r === true && g.fichiers.size !== 1) r = g.fichiers.size + ' fichiers photo';
+  if (r === true && !g.issues[0].body.includes('photos/')) r = 'le ticket ne cite pas la photo';
+  await ctx.close(); return r;
+});
+await scenario('17. Photo perdue sur le téléphone : le message part quand même', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  await p.evaluate(() => { chatPhotos = ['ph-absente']; });
+  await ecrire(p, 'Message photo perdue'); await attendre(p, toutEnvoye, 20000);
+  let r = await exactementUne(p, g, 1);
+  if (r === true && !/pas pu être relue/.test(g.issues[0].body)) r = 'la perte de la photo n\'est pas mentionnée';
+  await ctx.close(); return r;
+});
+await scenario('18. Horloge du téléphone en avance de 3 h, réponse perdue', async () => {
+  const g = fauxGitHub(); g.scen = ['coupe-apres']; const ctx = await contexte(g, { decalage: 3 * 3600e3 }), p = await ouvrir(ctx);
+  await ecrire(p, 'Message horloge'); await attendre(p, toutEnvoye, 20000);
+  const r = await exactementUne(p, g, 1); await ctx.close(); return r;
+});
+await scenario('19. Horloge en avance, suite de discussion à réponse perdue', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g, { decalage: 3 * 3600e3 }), p = await ouvrir(ctx);
+  await ecrire(p, 'Ouverture horloge'); await attendre(p, toutEnvoye);
+  g.scen = ['coupe-apres']; await ecrire(p, 'Suite horloge'); await attendre(p, toutEnvoye, 20000);
+  const r = await exactementUne(p, g, 2); await ctx.close(); return r;
+});
+await scenario('20. Retirer pendant l\'envoi est refusé', async () => {
+  const g = fauxGitHub(); g.scen = ['lent-apres']; const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Message à garder'); await p.waitForTimeout(300);
+  await p.evaluate(() => supprRemarque(P.remarques[0].id));
+  await attendre(p, toutEnvoye, 20000);
+  const r = await exactementUne(p, g, 1); await ctx.close(); return r;
+});
+await scenario('21. Réseau coupé pendant la vérification : on attend, on ne renvoie pas', async () => {
+  const g = fauxGitHub(); g.scen = ['coupe-apres']; const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Message vérification'); await p.waitForTimeout(200);
+  await ctx.setOffline(true); await p.waitForTimeout(1500);
+  const pendant = g.posts;
+  await ctx.setOffline(false); await attendre(p, toutEnvoye, 20000);
+  const r = await exactementUne(p, g, 1); await ctx.close();
+  return r === true && (pendant !== 1 || g.posts !== 1) ? 'requêtes de création : ' + g.posts : r;
+});
+await scenario('22. Transfert à une autre IA, réponse perdue', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Question pour GPT'); await attendre(p, toutEnvoye);
+  g.scen = ['coupe-apres'];
+  await p.evaluate(() => transfererDemande(P.remarques[0].id, 'claude', true)); await attendre(p, toutEnvoye, 20000);
+  let r = await exactementUne(p, g, 2);
+  if (r === true) { const c = (g.comments[1] || []); if (c.length !== 1 || !/ia=claude transfert=rq-/.test(c[0].body)) r = 'transfert mal marqué : ' + (c[0] ? c[0].body.slice(-90) : 'absent'); }
+  await ctx.close(); return r;
+});
+await scenario('23. Demande de vérification d\'une fiche, erreur 502 après création', async () => {
+  const g = fauxGitHub(); g.scen = ['502-apres']; const ctx = await contexte(g), p = await ouvrir(ctx);
+  await p.evaluate(() => demanderVerif('xian-001')); await attendre(p, toutEnvoye, 20000);
+  let r = await exactementUne(p, g, 1);
+  if (r === true && !/Vérifier les informations/.test(g.issues[0].title)) r = 'titre : ' + g.issues[0].title;
+  await ctx.close(); return r;
+});
+console.log('\n' + (echecs ? echecs + ' scénario(s) en échec' : 'Tous les scénarios passent') + ' (' + bilan.length + ')');
+await browser.close();
+process.exit(echecs ? 1 : 0);

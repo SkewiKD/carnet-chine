@@ -91,3 +91,14 @@
 - Affichage : calculé d'abord ; l'estimation `VYT` reste quand rien n'est calculé ou quand des choix n'ont pas de position.
 - Fiches complètes hors Xi'an : `coord` ajouté au chargement (sans `xy`, donc jamais sur la carte de Xi'an), sauf `zone`.
 - 78 lieux sans position fiable : ne pas en inventer ; à compléter par un relevé Amap vérifiable.
+
+## v6.1 : cinq onglets, onglet IA, envoi sans perte ni doublon
+
+- Navigation : onglets `accueil` (Aujourd'hui), `explorer` (vues Lieux, Carte, Guides : `xVue`), Montrer (carton), `ia`, `carnet`. Le menu n'existe plus : les réglages sont dans Carnet (`openSettings` = séjour et campus, `openReglagesGH` = IA et GitHub, `openDonnees`, `openTheme`, `openVersion`). « Mes remarques » est devenu l'onglet IA.
+- Onglet IA : `renderIA`, vues `IA_VUE` = `disc` | `verif` | `nouv` (`iaVue`). Brouillon du champ : clé `carnet-chine-brouillon` ; dernier contact réussi avec GitHub : `carnet-chine-github-contact` ; réponses reçues par IA : `carnet-chine-ia-preuves`. Les trois restent sur le téléphone, hors export.
+- Messages (`P.remarques`) : `ia`, `transfertDe`, `lieuDe` et l'état d'envoi `envoi` {t0, n, der, proch, inc, cree, def, cible, err} survivent au redémarrage (avant, l'IA choisie était perdue). `rqBorne` ne retire jamais un message en attente.
+- Envoi (`envoyerRemarques`, puis `envoyerSousVerrou`) : un seul envoi à la fois et dans l'ordre (verrou Web Locks `carnet-chine-envoi`, sinon bail `carnet-chine-envoi-verrou`). `envoi.inc` est écrit AVANT chaque création. Après une coupure, un délai dépassé ou une erreur 5xx, `rqRetrouver` cherche le marqueur `carnet-demande v1 id=<rq> ` (tickets les plus récents, ou commentaires du ticket depuis 24 h) : trouvé = envoyé ; absent = nouvel essai ; impossible de conclure = on attend. 401, 403, 404, 410, 422 : arrêt, sans nouvel essai automatique. Ne jamais changer ce marqueur ni le retirer d'un corps de message : il empêche les doublons.
+- Deux onglets ouverts : `rqFusion` reprend ce que l'autre a écrit sur les messages, sans jamais reculer ; un message retiré ne revient pas.
+- Séjour : `P.reglages.sejour` {du, au, ok} (par défaut 2027-03-01 → 2027-06-30, non confirmé) ; `CHINE` en découle.
+- Journal : `DATA.changelog` n'embarque que les 4 dernières versions et celles qui répondent à des remarques ; l'historique complet reste dans `CHANGELOG.json`.
+- Tests avant publication : `tests/gardefous.mjs` (poids, erreurs, système visuel, hors ligne, migration) et `tests/ia-coupures.mjs` (23 scénarios de coupure avec un faux GitHub : chaque message part exactement une fois).
