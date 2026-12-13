@@ -43,3 +43,12 @@
 
 - Une discussion = une issue. Les messages suivants sont des commentaires de SkewiKD terminés par `<!-- carnet-suite rq=… -->` ; le workflow ouvre alors une nouvelle PR « Carnet Chine - remarque #N ». Relire tout le fil et répondre au dernier message ; laisser l'issue ouverte.
 - « Fiche jointe » : le lieu dont parle le message.
+
+## v5.36 : choix de l'IA qui répond
+
+- Sous le champ de la discussion, trois boutons : GPT principal (`gpt1`), GPT secondaire (`gpt2`), Claude Max (`claude`). Le choix est gardé sur le téléphone (clé `carnet-chine-ia`, hors export) et n'envoie rien.
+- Chaque message (ouverture d'issue, commentaire de suite, demande de vérification) se termine par `<!-- carnet-demande v1 id=rq-… ia=… -->`, après `carnet-suite`. Le workflow du dépôt privé lit ce marqueur et ne déclenche que l'IA choisie (détails : `ROUTAGE.md` du dépôt privé). Message sans marqueur (app plus ancienne) = GPT principal.
+- Réponses : terminer par `<!-- carnet-reponse v1 id=<rq de la demande> ia=gpt1|gpt2|claude -->`. L'app affiche le nom de l'IA ; une réponse sans marqueur est attribuée à l'IA du dernier message qui la précède. Les marqueurs sont cachés à l'affichage.
+- Claude répond avec le bot github-actions (seules ses réponses et erreurs signées par marqueur sont lues). États lus dans les commentaires `carnet-routage … etat=routage|transmise|encours|erreur` du bot.
+- « Transférer à » : nouveau commentaire `ia=<autre> transfert=<rq d'origine>`, qui reprend texte, fiche et chemins des photos déjà envoyées. Répondre à la demande d'origine.
+- Fichier modifié directement dans index.html (pas de reconstruction) : `IAS`, `iaChoisie`, `marqueDemande`, `etatDemande`, `transfererDemande`, `verifDerniere`.
