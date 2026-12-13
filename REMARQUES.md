@@ -78,3 +78,8 @@
 - `VYD[dest]` : journées `{id, t, z (coin), meteo (dehors|dedans|mixte), pas (jours fermés), s:[[moment, à ne pas rater, manger, options]], manque}` ; une référence = id de fiche ou code de `VYL[dest]` (adresses des dossiers sans fiche : zh, fr, h, a, x, n, w/pas). Tirées des dossiers le 13 déc. 2026.
 - Journée du jour : `vyJourneeDuJour` (rotation selon le jour du voyage, sans les journées fermées ce jour-là ni, si « Il pleut », celles en plein air) ; « Autre journée » enregistre le choix dans `sej.choix[date]` (exporté).
 - « Et après ? » : même coin d'après le dossier (pas de coordonnées hors Xi'an), sans ce qui est fermé aujourd'hui.
+
+## v5.43 : distances et trajets
+
+- `VYT[idJournée][indexMoment] = {v, e}` : `v` = trajet depuis le moment d'avant (affiché « ↳ » avant le moment), `e` = écart entre les choix du moment (« ↔ » après les options). Affiché seulement quand c'est utile.
+- Toutes les valeurs sont ESTIMÉES par Claude d'après les adresses des dossiers (13 déc. 2026), non mesurées : OpenStreetMap n'a pas répondu et les fiches hors Xi'an n'ont pas de coordonnées. L'app le dit sous la journée. À remplacer par des mesures si des coordonnées sont ajoutées.
