@@ -130,3 +130,10 @@
 - Import : `importText(texte, 'texte' | 'fichier')` adapte le message ; le résumé cite toujours les dépenses.
 - Version : `version.json` (écrit par le script de version) est lu par `verifierMaj` ; la page entière n'est relue que s'il manque.
 - `tests/gardefous.mjs` (LOT 4) : débordement et chevauchements à 320, 375, 390 et 430 px, cartons en paysage.
+
+## v6.4.1 : doublons créés par le navigateur
+
+- Constat (banc d'essai local, Chrome) : si la connexion est coupée juste après que GitHub a reçu une écriture, sur une connexion déjà utilisée, Chrome renvoie lui-même la requête. GitHub reçoit alors deux exemplaires portant le même marqueur `carnet-demande v1 id=rq-…`. Safari ne devrait pas le faire pour un POST (règle HTTP), mais ce n'est pas vérifié.
+- L'app fait le ménage pendant la lecture des réponses (`menageDoublons`) : elle garde toujours l'exemplaire qu'elle connaît (`r.cid` pour un commentaire, `r.issue` pour un ticket), supprime les autres commentaires du propriétaire portant le même marqueur, et ferme (`state_reason: not_planned`) les autres tickets ouverts portant le même marqueur. Un ticket ou un commentaire sans ce marqueur exact n'est jamais touché. Refus 403 ou 404 : l'app n'insiste pas.
+- Pour le routage : un ticket fermé par ce ménage est un doublon ; sa réponse éventuelle n'est pas affichée par l'app.
+- Tests : `tests/ia-coupures.mjs`, scénarios 24 et 25 (25 scénarios en tout).

@@ -1,5 +1,6 @@
 // Chaîne IA : coupures réseau et reprises. Un faux GitHub (interception de api.github.com) compte les tickets et
 // commentaires créés ; chaque scénario vérifie qu'un message part exactement une fois, dans l'ordre, sans perte.
+// Scénarios 24-25 : le navigateur renvoie de lui-même une écriture coupée (Chrome le fait) ; l'app fait le ménage.
 // Usage : node tests/ia-coupures.mjs http://127.0.0.1:8765/  (Chrome et Playwright requis)
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -15,8 +16,8 @@ function fauxGitHub() {
   const g = { issues: [], comments: {}, n: 0, cid: 1000, posts: 0, puts: 0, fichiers: new Set(), scen: [], lag: 0, log: [] };
   g.creer = (type, corps, num) => {
     const t = Date.now();
-    if (type === 'issue') { const n = ++g.n; const it = { number: n, html_url: `https://github.com/${REPO}/issues/${n}`, title: corps.title, body: corps.body, cree: t, updated_at: new Date(t).toISOString() }; g.issues.push(it); return { number: n, html_url: it.html_url }; }
-    const id = ++g.cid; (g.comments[num] ||= []).push({ id, body: corps.body, cree: t, updated_at: new Date(t).toISOString() }); return { id };
+    if (type === 'issue') { const n = ++g.n; const it = { number: n, html_url: `https://github.com/${REPO}/issues/${n}`, title: corps.title, body: corps.body, cree: t, updated_at: new Date(t).toISOString(), state: 'open' }; g.issues.push(it); return { number: n, html_url: it.html_url }; }
+    const id = ++g.cid; (g.comments[num] ||= []).push({ id, num, body: corps.body, cree: t, updated_at: new Date(t).toISOString() }); return { id };
   };
   g.handler = async route => {
     const req = route.request(), u = new URL(req.url()), m = req.method(), p = u.pathname; let mm;
@@ -27,6 +28,7 @@ function fauxGitHub() {
       const b = g.scen.length ? g.scen.shift() : 'ok';
       switch (b) {
         case 'ok': return json(201, g.creer(type, corps, num));
+        case 'double': g.creer(type, corps, num); return json(201, g.creer(type, corps, num));
         case 'coupe-avant': return route.abort('connectionreset').catch(() => {});
         case 'coupe-apres': g.creer(type, corps, num); return route.abort('connectionreset').catch(() => {});
         case '502-apres': g.creer(type, corps, num); return route.fulfill({ status: 502, body: 'Bad gateway' }).catch(() => {});
@@ -42,7 +44,7 @@ function fauxGitHub() {
     if (m === 'POST' && (mm = p.match(new RegExp(`^/repos/${REPO}/issues/(\\d+)/comments$`)))) return post('comment', +mm[1]);
     if (m === 'GET' && p === `/repos/${REPO}/issues`) {
       const pp = +(u.searchParams.get('per_page') || 30), page = +(u.searchParams.get('page') || 1), now = Date.now();
-      const L = g.issues.filter(i => now - i.cree >= g.lag).sort((a, b) => b.cree - a.cree || b.number - a.number);
+      const L = g.issues.filter(i => now - i.cree >= g.lag && (u.searchParams.get('state') !== 'open' || i.state === 'open')).sort((a, b) => b.cree - a.cree || b.number - a.number);
       return json(200, L.slice((page - 1) * pp, page * pp).map(i => ({ number: i.number, html_url: i.html_url, body: i.body, title: i.title })));
     }
     if (m === 'GET' && (mm = p.match(new RegExp(`^/repos/${REPO}/issues/(\\d+)/comments$`)))) {
@@ -50,7 +52,20 @@ function fauxGitHub() {
       const L = (g.comments[+mm[1]] || []).filter(c => now - c.cree >= g.lag && (!since || c.updated_at >= since));
       return json(200, L.slice((page - 1) * pp, page * pp).map(c => ({ id: c.id, body: c.body })));
     }
-    if (m === 'GET' && p === `/repos/${REPO}/issues/comments`) return json(200, []);
+    if (m === 'GET' && p === `/repos/${REPO}/issues/comments`) {
+      const L = Object.values(g.comments).flat().sort((a, b) => b.cree - a.cree || b.id - a.id);
+      return json(200, L.map(c => ({ id: c.id, body: c.body, issue_url: `https://api.github.com/repos/${REPO}/issues/${c.num}`, user: { login: REPO.split('/')[0] }, created_at: c.updated_at, updated_at: c.updated_at })));
+    }
+    if (m === 'DELETE' && (mm = p.match(new RegExp(`^/repos/${REPO}/issues/comments/(\\d+)$`)))) {
+      g.suppr = (g.suppr || 0) + 1;
+      for (const k of Object.keys(g.comments)) g.comments[k] = g.comments[k].filter(c => c.id !== +mm[1]);
+      return route.fulfill({ status: 204, body: '' }).catch(() => {});
+    }
+    if (m === 'PATCH' && (mm = p.match(new RegExp(`^/repos/${REPO}/issues/(\\d+)$`)))) {
+      const it = g.issues.find(i => i.number === +mm[1]); if (!it) return json(404, { message: 'Not Found' });
+      const corps = JSON.parse(req.postData() || '{}'); if (corps.state) it.state = corps.state; g.fermes = (g.fermes || 0) + 1;
+      return json(200, { number: it.number, state: it.state });
+    }
     if (m === 'PUT' && p.startsWith(`/repos/${REPO}/contents/`)) { g.puts++; const f = p.slice(`/repos/${REPO}/contents/`.length); if (g.fichiers.has(f)) return json(422, { message: 'sha wasn\'t supplied' }); g.fichiers.add(f); return json(201, { content: { path: f } }); }
     return json(404, { message: 'Not Found' });
   };
@@ -236,6 +251,36 @@ await scenario('23. Demande de vérification d\'une fiche, erreur 502 après cr�
   await p.evaluate(() => demanderVerif('xian-001')); await attendre(p, toutEnvoye, 20000);
   let r = await exactementUne(p, g, 1);
   if (r === true && !/Vérifier les informations/.test(g.issues[0].title)) r = 'titre : ' + g.issues[0].title;
+  await ctx.close(); return r;
+});
+await scenario('24. Le navigateur renvoie de lui-même une suite coupée : le doublon est supprimé', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Ouverture'); await attendre(p, toutEnvoye);
+  g.scen = ['double']; await ecrire(p, 'Suite renvoyée par le navigateur'); await attendre(p, toutEnvoye);
+  const r2 = (await etats(p))[1];
+  if (compter(g, r2.id) !== 2) { await ctx.close(); return 'le faux GitHub n\'a pas créé le doublon'; }
+  await p.evaluate(() => actualiserReponses());
+  const fini = async () => compter(g, r2.id) === 1;
+  const t0 = Date.now(); while (Date.now() - t0 < 10000 && !(await fini())) await p.waitForTimeout(150);
+  let r = await exactementUne(p, g, 2);
+  const reste = (g.comments[1] || []).filter(c => c.body.includes('carnet-demande v1 id=' + r2.id + ' '));
+  if (r === true && (reste.length !== 1 || reste[0].id !== r2.cid)) r = 'exemplaire gardé : ' + (reste[0] && reste[0].id) + ', connu de l\'app : ' + r2.cid;
+  if (r === true) { await p.evaluate(() => actualiserReponses()); await p.waitForTimeout(800); if (g.suppr !== 1) r = g.suppr + ' suppressions au lieu de 1'; }
+  await ctx.close(); return r;
+});
+await scenario('25. Le navigateur renvoie de lui-même une ouverture coupée : le ticket en double est fermé', async () => {
+  const g = fauxGitHub(); g.scen = ['double']; const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Ouverture renvoyée par le navigateur'); await attendre(p, toutEnvoye);
+  const r1 = (await etats(p))[0];
+  await p.evaluate(() => actualiserReponses());
+  const ouverts = () => g.issues.filter(i => i.state === 'open' && i.body.includes('carnet-demande v1 id=' + r1.id + ' '));
+  const t0 = Date.now(); while (Date.now() - t0 < 10000 && ouverts().length !== 1) await p.waitForTimeout(150);
+  let r = true;
+  if (g.issues.length !== 2) r = 'le faux GitHub n\'a pas créé le doublon';
+  else if (ouverts().length !== 1 || ouverts()[0].number !== r1.issue) r = 'tickets ouverts : ' + ouverts().map(i => i.number).join(',') + ', connu de l\'app : ' + r1.issue;
+  else if ((await etats(p)).length !== 1 || (await etats(p))[0].etat !== 'envoyee') r = 'état de l\'app : ' + JSON.stringify(await etats(p));
+  if (r === true) { await p.evaluate(() => actualiserReponses()); await p.waitForTimeout(800); if (g.fermes !== 1) r = g.fermes + ' fermetures au lieu de 1'; }
+  if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
   await ctx.close(); return r;
 });
 console.log('\n' + (echecs ? echecs + ' scénario(s) en échec' : 'Tous les scénarios passent') + ' (' + bilan.length + ')');
