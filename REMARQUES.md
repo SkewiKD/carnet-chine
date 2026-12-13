@@ -58,3 +58,10 @@
 - Nouveau statut `habitue` dans `P.statuts` (à côté de `envie`, `plus`, `non`), exporté comme les autres. Un tampon ne fait plus reculer une sortie dans le classement (`rankKey`) ; seule « Pas pour moi » la fait passer après.
 - `S.nouveaux` (gardé dans l'état d'écran, clé `carnet-chine-v5-etat`) : écarte les sorties dont l'étape principale est tamponnée (`kind:'fait'`).
 - Rotation : `choixRedec` dans `compute()` ; mémoire des sorties déjà montrées à l'accueil dans `carnet-chine-en-avant` (sur le téléphone, hors export).
+
+## v5.40 : budget
+
+- Menu > « Budget » (rien à l'accueil). `P.depenses` : `{id:'dp-…', d, m, dev:'CNY'|'EUR', cat:repas|transport|logement|sorties|achats|autre, voy:''|'avant'|id de DEST|'autre', note?, t}`. `P.budget` : `{total (€, null = aucun), taux (1 € = x ¥), dev (dernière devise), t, suppr (ids supprimés)}`. Les deux sont dans l'export.
+- Import : fusion par identifiant ; une dépense supprimée (dans `suppr`) ne revient pas ; réglages du budget : le plus récent (`t`) gagne.
+- Valeurs de départ : 5 100 € (scénario moyen du 12 déc. 2026) et 7,20 ¥ (BCE, 4 déc. 2026). Avant le 23 févr. 2027 : devise € et voyage « Avant le départ » par défaut.
+- Fonctions : `openBudget`, `budAjouter`, `budSuppr`, `budModifier`, `budReglage`, `cleanDepense`, `cleanBudget`.
