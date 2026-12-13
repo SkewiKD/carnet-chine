@@ -122,3 +122,11 @@
 - Lanzhou : `lzVersion(V)` choisit la version d'après les dates ; un choix explicite est gardé avec la clé des dates (`P.voyages.lanzhou.pour`).
 - Alertes : `vyAlertes` renvoie `foule` pour un pont ou un jour férié (libellé « Foule ») ; « À éviter » reste pour ce que le dossier dit d'éviter.
 - Mode voyage : `vyJourneeInfo(a)` (journée de base, remplacement sous la pluie, `abri`, `rien`) ; `vyPluieHTML`, `vyPluie()` ; l'état garde la pluie du jour sous `pl`. Les lieux fermés ou « pas aujourd'hui » vont dans `[data-vy-autres-jours]`.
+
+## v6.4 : finitions
+
+- Carte : `carteTeteMaj()` construit l'encadré du haut et les boutons (`#mapBtns`) ; l'explication s'affiche à la première visite (`localStorage` « carnet-chine-carte-vu »), puis derrière « ? » (`S.carteAide`). « Me situer » (`meSituer`, `Carte.moi`) n'apparaît qu'après un test noté « ok » (`localStorage` « carnet-chine-me-situer » : ok ou decale, `moiReponse`). La position GPS (WGS-84) est projetée avec `CARTE.origin`, `CARTE.k`, `CARTE.q` ; hors du cadre, rien n'est dessiné.
+- Légende des points : `LEG_HTML`, en tête des listes qui en ont (Explorer, `openListe`, lieux des destinations).
+- Import : `importText(texte, 'texte' | 'fichier')` adapte le message ; le résumé cite toujours les dépenses.
+- Version : `version.json` (écrit par le script de version) est lu par `verifierMaj` ; la page entière n'est relue que s'il manque.
+- `tests/gardefous.mjs` (LOT 4) : débordement et chevauchements à 320, 375, 390 et 430 px, cartons en paysage.

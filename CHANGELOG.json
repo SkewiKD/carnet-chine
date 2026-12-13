@@ -2,6 +2,20 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "6.4",
+   "date": "2026-12-13",
+   "modifie": [
+    "Carte : l'explication s'affiche une fois, puis derrière « ? ». « Me situer » n'apparaît qu'après un test concluant sur ton iPhone : « ? » › « Faire le test », puis « Oui, c'est juste » ou « Non, décalé ». À faire à Xi'an.",
+    "Listes (Explorer, Carnet, lieux des destinations) : la légende des points en tête (清真 confirmé, probablement adapté, non vérifié).",
+    "Carnet : les listes vides tiennent en une ligne, avec quoi faire ; « Dernier export : le 13 décembre 2026 » (la coquille « déc.. » est corrigée).",
+    "Importer : un message exact (« Ce texte ne ressemble pas à un export du carnet… Rien n'a changé. ») et les dépenses toujours citées dans le résumé.",
+    "« Vérifier les mises à jour » lit un petit fichier de version au lieu de retélécharger toute l'app.",
+    "Petits écrans : rien ne déborde à 320 px (IA, destinations) ; tests automatiques à 320, 375, 390 et 430 px et cartons en paysage."
+   ],
+   "trouve": [],
+   "remarques": []
+  },
+  {
    "version": "6.3",
    "date": "2026-12-13",
    "modifie": [

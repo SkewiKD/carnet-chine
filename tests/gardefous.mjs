@@ -184,6 +184,57 @@ if (LOT >= 3) {
   await ctx.close();
 }
 
+// G · petits et grands écrans, cartons en paysage (lot 4 et après) : rien ne déborde en largeur, aucun texte ne se chevauche
+if (LOT >= 4) {
+  const ECRANS_L = [
+    ['préparation', () => { closeSheet(); closeShow(); setSim(null); showTab('accueil'); }],
+    ['sur place', () => { setSim('2027-03-23', '18:30'); showTab('accueil'); }],
+    ['explorer', () => { showTab('explorer'); }],
+    ['guides', () => { showTab('guides'); }],
+    ['campus', () => { showTab('npu'); }],
+    ['destination · programme', () => { openDest('chengdu'); }],
+    ['destination · à réserver', () => { destO('resa'); }],
+    ['destination · lieux', () => { openDest('pekin', 'lieux'); }],
+    ['destination · infos', () => { destO('infos'); }],
+    ['ia', () => { showTab('ia'); }],
+    ['carnet', () => { showTab('carnet'); }],
+    ['fiche', () => { openFiche('xian-001'); }],
+    ['carton', () => { closeSheet(); openShow('halal'); }],
+    ['carton du lieu', () => { closeShow(); openShow('chauffeur', 'xian-001'); }],
+  ];
+  const deborde = [], chev = [];
+  for (const [vw, vh] of [[320, 568], [375, 667], [390, 844], [430, 932]]) {
+    const { ctx, page } = await contexte(vw, vh);
+    await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+    for (const [nomE, fn] of ECRANS_L) {
+      try { await page.evaluate(fn); } catch (e) { deborde.push(vw + ' · ' + nomE + ' : ' + String(e).slice(0, 60)); continue; }
+      await attendre(300);
+      const d = await page.evaluate(() => { const c = document.querySelector('#show.on') || document.querySelector('#sheet.on') || document.querySelector('.screen.on'); const r = [];
+        if (document.documentElement.scrollWidth > innerWidth + 1) r.push('page ' + document.documentElement.scrollWidth + ' px');
+        if (c && c.scrollWidth > c.clientWidth + 1) r.push((c.id || c.className) + ' ' + c.scrollWidth + '/' + c.clientWidth + ' px');
+        return r.join(', '); });
+      if (d) deborde.push(vw + ' · ' + nomE + ' · ' + d);
+      const pb = await scan(page, 'clair'); for (const x of pb.chevauche) chev.push(vw + ' · ' + nomE + ' · ' + x);
+    }
+    await ctx.close();
+  }
+  ok('320, 375, 390 et 430 px : rien ne déborde en largeur', deborde.length === 0, deborde.length + ' cas' + (deborde.length ? ' : ' + deborde.slice(0, 6).join(' | ') : ''));
+  ok('320, 375, 390 et 430 px : aucun texte ne se chevauche', chev.length === 0, chev.length + ' cas' + (chev.length ? ' : ' + [...new Set(chev)].slice(0, 6).join(' | ') : ''));
+  const pays = [];
+  for (const [vw, vh] of [[667, 375], [844, 390]]) {
+    const { ctx, page } = await contexte(vw, vh);
+    await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+    for (const [nomC, fn] of [['halal', () => openShow('halal')], ['lieu', () => { closeShow(); openShow('chauffeur', 'xian-001'); }], ['rentrer', () => { closeShow(); openShow('campus'); }]]) {
+      await page.evaluate(fn); await attendre(350);
+      const v = await page.evaluate(() => { const e = document.querySelector('#show.on [data-principal]') || document.querySelector('#show.on .addr'); if (!e) return 'élément principal absent'; const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 ? '' : 'hors écran (' + Math.round(r.bottom) + ' px pour ' + innerHeight + ')'; });
+      if (v) pays.push(vw + '×' + vh + ' · ' + nomC + ' · ' + v);
+      const pb = await scan(page, 'clair'); for (const x of pb.chevauche) pays.push(vw + '×' + vh + ' · ' + nomC + ' · ' + x);
+    }
+    await ctx.close();
+  }
+  ok('Cartons en paysage : texte principal entier, rien ne se chevauche', pays.length === 0, pays.slice(0, 6).join(' | '));
+}
+
 // F · migration : un export de la v5.44 importé ici garde statuts, tampons, dépenses et discussions
 if (ANCIENNE) {
   const { ctx, page } = await contexte();
