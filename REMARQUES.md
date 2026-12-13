@@ -83,3 +83,11 @@
 
 - `VYT[idJournée][indexMoment] = {v, e}` : `v` = trajet depuis le moment d'avant (affiché « ↳ » avant le moment), `e` = écart entre les choix du moment (« ↔ » après les options). Affiché seulement quand c'est utile.
 - Toutes les valeurs sont ESTIMÉES par Claude d'après les adresses des dossiers (13 déc. 2026), non mesurées : OpenStreetMap n'a pas répondu et les fiches hors Xi'an n'ont pas de coordonnées. L'app le dit sous la journée. À remplacer par des mesures si des coordonnées sont ajoutées.
+
+## v5.44 : positions hors de Xi'an
+
+- `VYC[dest][ref] = {g: GCJ-02 [lon, lat], w: WGS-84, p: 'lieu'|'proche'|'zone', ou: ce que représente le point, s: source}`. Source : OpenStreetMap (élément cité par son id), lu dans Overture Maps 2026-11-18 le 13 déc. 2026 ; conversion WGS-84 → GCJ-02 (algorithme habituel, contrôlé sur xian-001).
+- `vyMesures` calcule, par moment, l'écart max entre choix localisés et le trajet depuis le moment d'avant (lieu principal à lieu principal, affiché à partir de 300 m). Distance à vol d'oiseau ; durée déduite (à pied 4,5 km/h + 25 % de détours jusqu'à 25 min, sinon DiDi 22 km/h en ville + 5 min, route au-delà de 40 km).
+- Affichage : calculé d'abord ; l'estimation `VYT` reste quand rien n'est calculé ou quand des choix n'ont pas de position.
+- Fiches complètes hors Xi'an : `coord` ajouté au chargement (sans `xy`, donc jamais sur la carte de Xi'an), sauf `zone`.
+- 78 lieux sans position fiable : ne pas en inventer ; à compléter par un relevé Amap vérifiable.

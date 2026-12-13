@@ -2,6 +2,18 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "5.44",
+   "date": "2026-12-13",
+   "modifie": [
+    "Ta journée : les distances et durées sont maintenant calculées quand les deux lieux ont une position (marquées « calculé »), par exemple de l'opéra 蜀风雅韵 aux restos de la mosquée 皇城 : 1,9 km à vol d'oiseau, DiDi ≈ 15 min. Ailleurs, l'estimation de la v5.43 reste, marquée « estimé ».",
+    "« Y aller » ouvre l'itinéraire Amap pour 74 lieux hors de Xi'an (fiches et adresses des journées) ; « Et après ? » indique la distance à la journée."
+   ],
+   "trouve": [
+    "93 des 171 lieux des journées ont une position tirée d'OpenStreetMap (lu le 13 déc. 2026 via Overture Maps), convertie en GCJ-02. 19 sont approximatives (grands sites, quartiers) : distance arrondie et pas d'itinéraire direct. Les 78 autres, surtout des restaurants absents d'OpenStreetMap, restent sans position plutôt qu'inventées."
+   ],
+   "remarques": []
+  },
+  {
    "version": "5.43",
    "date": "2026-12-13",
    "modifie": [
