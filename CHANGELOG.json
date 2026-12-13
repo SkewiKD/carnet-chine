@@ -2,6 +2,20 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "5.39",
+   "date": "2026-12-13",
+   "modifie": [
+    "Fiches : nouveau bouton « Habitué » pour les lieux où tu reviens souvent (quartier musulman, une cantine…). Ils ont leur section « Mes habitués » dans le Carnet, avec le dernier tampon, et un filtre dans l'Explorer.",
+    "Accueil : un lieu tamponné garde sa place normale, avec la marque « fait le … ». Un seul tampon suffit, rien à refaire.",
+    "Accueil : nouveau choix « Tous les lieux · seulement les nouveaux ». « Seulement les nouveaux » masque les lieux déjà tamponnés (habitués compris) ; ils restent listés dans « Classement », avec la raison.",
+    "Accueil : chaque jour, une sortie du bas de liste jamais mise en avant remonte en troisième « Ou bien », marquée « à redécouvrir »."
+   ],
+   "trouve": [
+    "Les données déjà sur le téléphone ne changent pas. La mémoire des sorties déjà mises en avant reste sur le téléphone, hors export."
+   ],
+   "remarques": []
+  },
+  {
    "version": "5.38",
    "date": "2026-12-13",
    "modifie": [

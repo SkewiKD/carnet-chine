@@ -52,3 +52,9 @@
 - Claude répond avec le bot github-actions (seules ses réponses et erreurs signées par marqueur sont lues). États lus dans les commentaires `carnet-routage … etat=routage|transmise|encours|erreur` du bot.
 - « Transférer à » : nouveau commentaire `ia=<autre> transfert=<rq d'origine>`, qui reprend texte, fiche et chemins des photos déjà envoyées. Répondre à la demande d'origine.
 - Fichier modifié directement dans index.html (pas de reconstruction) : `IAS`, `iaChoisie`, `marqueDemande`, `etatDemande`, `transfererDemande`, `verifDerniere`.
+
+## v5.39 : habitués, « seulement les nouveaux », « à redécouvrir »
+
+- Nouveau statut `habitue` dans `P.statuts` (à côté de `envie`, `plus`, `non`), exporté comme les autres. Un tampon ne fait plus reculer une sortie dans le classement (`rankKey`) ; seule « Pas pour moi » la fait passer après.
+- `S.nouveaux` (gardé dans l'état d'écran, clé `carnet-chine-v5-etat`) : écarte les sorties dont l'étape principale est tamponnée (`kind:'fait'`).
+- Rotation : `choixRedec` dans `compute()` ; mémoire des sorties déjà montrées à l'accueil dans `carnet-chine-en-avant` (sur le téléphone, hors export).
