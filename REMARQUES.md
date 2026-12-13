@@ -65,3 +65,10 @@
 - Import : fusion par identifiant ; une dépense supprimée (dans `suppr`) ne revient pas ; réglages du budget : le plus récent (`t`) gagne.
 - Valeurs de départ : 5 100 € (scénario moyen du 12 déc. 2026) et 7,20 ¥ (BCE, 4 déc. 2026). Avant le 23 févr. 2027 : devise € et voyage « Avant le départ » par défaut.
 - Fonctions : `openBudget`, `budAjouter`, `budSuppr`, `budModifier`, `budReglage`, `cleanDepense`, `cleanBudget`.
+
+## v5.41 : mode voyage
+
+- Séjour gardé dans `P.voyages[dest].sej` : `{du, au, ok (dates confirmées), pause (retour à Xi'an forcé), heb (id de la fiche d'hébergement), fait:{clé:1}}` ; exporté avec `P.voyages`, fusion à l'import par destination (le plus récent `t` gagne), nettoyé par `cleanSej`.
+- Actif si `ok` et `todayISO()` (date simulée comprise) entre `du` et `au`, sans `pause` : `voyActif()`. Accueil (`voyAccueilHTML`), carte (`carteVoyHTML`, en surcouche de la carte de Xi'an) et budget (voyage par défaut) basculent.
+- Données de préparation : `VYP` (réservations avec `j` = jours d'ouverture avant la date, `h` = heure, niveau et source ; périodes `ev` ; jours `fe` ; budget), tirées des dossiers `knowledge/claude/dossier-*.md` le 13 déc. 2026. Jours fériés : `DATA.dated`. Train : ouverture à J-14 (15 jours, jour du départ compris ; 新华网, 9 sept. 2026).
+- Fonctions : `sejHTML`, `vyResa`, `vyAlertes`, `vyReserve`, `sejMaj`, `voyPause`, `vyConfirmer`, `vyCocher`.
