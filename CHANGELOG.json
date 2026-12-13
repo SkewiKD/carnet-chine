@@ -2,6 +2,20 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "6.0",
+   "date": "2026-12-13",
+   "modifie": [
+    "V6, 1re étape : les fondations. Rien ne change encore de place ; la nouvelle organisation (cinq onglets, onglet IA) arrive à l'étape suivante.",
+    "Texte plus grand et plus lisible : corps de 17 px qui suit la taille de texte réglée sur l'iPhone, six tailles seulement dans toute l'app. Boutons, puces et sélecteurs ont chacun une seule forme.",
+    "Le rouge est réservé au sceau, à tes marques (tampon, Envie choisie) et à ce qui efface. Les mises en garde passent en ocre ; nouveautés et date simulée en bleu encre.",
+    "Halal écrit en toutes lettres sur une puce (清真 confirmé, probablement adapté, non vérifié) ; les niveaux de fiabilité ● ◐ ○ sont dessinés pareil partout.",
+    "Feuilles : le titre reste en haut quand tu fais défiler ; l'écran derrière une feuille ouverte est inactif. Messages en bas d'écran à une seule place : 4 s, 8 s quand ils proposent « Annuler », puis « Rétabli ».",
+    "Le chinois est balisé comme tel : VoiceOver le lit avec la bonne prononciation."
+   ],
+   "trouve": [],
+   "remarques": []
+  },
+  {
    "version": "5.44",
    "date": "2026-12-13",
    "modifie": [

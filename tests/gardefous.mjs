@@ -1,0 +1,203 @@
+// Garde-fous de la V6 : une version qui échoue à l'un d'eux n'est pas publiée.
+// Usage : node tests/gardefous.mjs [adresse de la version testée] [adresse de la v5.44 pour la migration]
+// Il faut Playwright et Chrome (chemins ci-dessous) et un serveur local qui sert le dépôt.
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const PW = process.env.PW || '/opt/node22/lib/node_modules/playwright';
+const { chromium } = require(PW);
+const BASE = process.argv[2] || 'http://127.0.0.1:8765/';
+const ANCIENNE = process.argv[3] || '';
+const LOT = Number(process.env.LOT || 4);            // garde-fous actifs selon le lot livré (3 = écrans clés)
+const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
+const res = []; const ok = (nom, bon, detail = '') => { res.push({ nom, bon, detail }); console.log((bon ? 'OK   ' : 'ÉCHEC') + ' · ' + nom + (detail ? ' · ' + detail : '')); };
+
+const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+async function contexte(vw = 390, vh = 844, opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 2, isMobile: true, hasTouch: true,
+    locale: 'fr-FR', timezoneId: 'Asia/Shanghai', serviceWorkers: opts.sw ? 'allow' : 'block' });
+  const externes = [];
+  await ctx.route('**/*', r => { const u = r.request().url(); if (u.startsWith(BASE) || (ANCIENNE && u.startsWith(ANCIENNE))) return r.continue(); externes.push(u); return r.abort(); });
+  const page = await ctx.newPage(); const erreurs = [];
+  page.on('pageerror', e => erreurs.push(e.message)); page.on('console', m => { if (m.type() === 'error') erreurs.push(m.text()); });
+  return { ctx, page, externes, erreurs };
+}
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+
+// A · chargement, erreurs, requêtes externes, poids
+{
+  const { ctx, page, externes, erreurs } = await contexte();
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1500);
+  const poids = (await (await page.request.get(BASE + 'index.html')).body()).length;
+  ok('Poids de index.html ≤ 1,9 Mo', poids <= 1900000, (poids / 1e6).toFixed(3) + ' Mo');
+  ok('Aucune erreur au chargement', erreurs.length === 0, erreurs.slice(0, 3).join(' | '));
+  ok('Aucune requête externe au chargement', externes.length === 0, externes.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
+// B · système : tailles, rayons, rouge, contraste, dans les deux thèmes, sur les écrans principaux
+const ECRANS = [
+  ['accueil', () => { showTab(document.querySelector('[data-tab="aujourdhui"]') ? 'aujourdhui' : 'accueil'); }],
+  ['explorer', () => { typeof openExplorer === 'function' && !document.querySelector('[data-tab="explorer"]') ? openExplorer('accueil') : showTab('explorer'); }],
+  ['carnet', () => { showTab('carnet'); }],
+  ['fiche', () => { openFiche('xian-001'); }],
+  ['carton', () => { closeSheet(); openShow('halal'); }],
+  ['carton-lieu', () => { closeShow(); openShow('dest', 'xian-001'); }],
+  ['campus', () => { closeShow(); closeSheet(); document.querySelector('[data-tab="npu"]') ? showTab('npu') : (typeof openCampus === 'function' ? openCampus() : 0); }],
+  ['guides', () => { document.querySelector('[data-tab="voyages"]') ? showTab('voyages') : (showTab('explorer'), typeof xGuides === 'function' && xGuides()); }],
+  ['destination', () => { openDest('chengdu'); }],
+  ['budget', () => { openBudget(); }],
+  ['réglages', () => { closeSheet(); openSettings(); }],
+  ['discussion', () => { closeShow(); typeof openIA === 'function' ? openIA() : openRemarques(); }],
+  ['aperçu de mars', () => { closeSheet(); closeShow(); showTab(document.querySelector('[data-tab="aujourdhui"]') ? 'aujourdhui' : 'accueil'); setSim('2027-03-23', '18:30'); }],
+];
+const ROUGE_PERMIS = '.h1 em, .em, .stamp, .sceau, .stp, .tamp, .sbtn.on.envie, .visite, .cover .seal-big, .item.danger, .btn.efface, .ans.bad, [data-danger], [data-rouge], .osm';
+async function scan(page, theme) {
+  return page.evaluate(({ theme, ROUGE_PERMIS }) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const px = v => parseFloat(v) || 0;
+    const rgb = c => { const m = String(c).match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+    const lum = c => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+    const fond = el => { let couches = []; for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && c.a > 0) { couches.push(c); if (c.a >= .99) break; } } let r = { r: 255, g: 255, b: 255 }; for (const c of couches.reverse()) r = { r: c.r * c.a + r.r * (1 - c.a), g: c.g * c.a + r.g * (1 - c.a), b: c.b * c.a + r.b * (1 - c.a) }; return r; };
+    const sceau = rgb(getComputedStyle(document.documentElement).getPropertyValue('--seal').trim().replace(/^#(..)(..)(..)$/, (m, a, b, c) => `rgb(${parseInt(a, 16)},${parseInt(b, 16)},${parseInt(c, 16)})`));
+    const memeCouleur = (a, b) => a && b && a.a > .5 && Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) < 12;
+    const tailles = new Set([13, 15, 17, 20, 28, 34]), rayons = new Set([0, 8, 14, 999]);
+    const pb = { taille: [], rayon: [], rouge: [], contraste: [], chevauche: [] };
+    const nom = e => (e.id ? '#' + e.id : e.tagName.toLowerCase()) + (e.classList.length ? '.' + [...e.classList].slice(0, 2).join('.') : '') + ' « ' + (e.textContent || '').trim().slice(0, 24) + ' »';
+    const opaciteEff = e => { let o = 1; for (let x = e; x && x !== document.documentElement; x = x.parentElement) o *= parseFloat(getComputedStyle(x).opacity); return o; };
+    const decoupe = (e, q, soi) => { let r = { l: q.left, t: q.top, rr: q.right, b: q.bottom }; for (let x = soi ? e : e.parentElement; x && x !== document.body; x = x.parentElement) { const st = getComputedStyle(x); if (st.overflow !== 'visible' || st.overflowX !== 'visible' || st.overflowY !== 'visible') { const c = x.getBoundingClientRect(); r = { l: Math.max(r.l, c.left), t: Math.max(r.t, c.top), rr: Math.min(r.rr, c.right), b: Math.min(r.b, c.bottom) }; } } r.l = Math.max(r.l, 0); r.t = Math.max(r.t, 0); r.rr = Math.min(r.rr, innerWidth); r.b = Math.min(r.b, innerHeight); return r.rr - r.l > 1 && r.b - r.t > 1 ? { left: r.l, top: r.t, right: r.rr, bottom: r.b, width: r.rr - r.l, height: r.b - r.t } : null; };
+    const visibles = [...document.querySelectorAll('#app *')].filter(e => { if (e.closest('svg') && e.tagName.toLowerCase() !== 'svg') return false; const r = e.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return false; if (!decoupe(e, r)) return false; const s = getComputedStyle(e); if (e.checkVisibility && !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true, contentVisibilityAuto: true })) return false; return s.visibility !== 'hidden' && s.display !== 'none' && opaciteEff(e) > .05 && !e.closest('[inert]'); });
+    for (const e of visibles) {
+      const s = getComputedStyle(e), texte = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+      if (texte) {
+        const t = Math.round(px(s.fontSize)), dansCarton = !!e.closest('#show'), onglet = !!e.closest('.tabbar');
+        const permis = tailles.has(t) || (onglet && t === 12) || (dansCarton && [40, 150].includes(t));
+        if (!permis) pb.taille.push(t + ' px ' + nom(e));
+        const c = rgb(s.color), f = fond(e); if (c) { const L1 = lum(c), L2 = lum(f); const ratio = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05); const grand = t >= 24 || (t >= 18.6 && +s.fontWeight >= 600); if (ratio < (grand ? 3 : 4.5) && c.a > .5) pb.contraste.push(ratio.toFixed(2) + ' ' + nom(e)); }
+        if (memeCouleur(rgb(s.color), sceau) && !e.closest(ROUGE_PERMIS)) pb.rouge.push('texte ' + nom(e));
+      }
+      const bordure = px(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none', fondVisible = (rgb(s.backgroundColor) || { a: 0 }).a > 0;
+      if (bordure || fondVisible) {
+        for (const k of ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius']) {
+          const v = s[k]; if (v.includes('%')) { if (v !== '50%') pb.rayon.push(v + ' ' + nom(e)); continue; }
+          const n = Math.round(px(v)), r = e.getBoundingClientRect();
+          if (!rayons.has(n) && !(n >= Math.min(r.width, r.height) / 2 - 1)) { pb.rayon.push(n + ' px ' + nom(e)); break; }
+        }
+        if ((fondVisible && memeCouleur(rgb(s.backgroundColor), sceau)) || (bordure && memeCouleur(rgb(s.borderTopColor), sceau))) if (!e.closest(ROUGE_PERMIS)) pb.rouge.push('fond/bord ' + nom(e));
+      }
+    }
+    // textes qui se chevauchent (rectangles des lignes de texte, hors parents et enfants)
+    const calque = e => { for (let x = e; x && x.id !== 'app'; x = x.parentElement) { const p = getComputedStyle(x).position; if (p === 'sticky' || p === 'fixed' || p === 'absolute') return x; } return null; };
+    const boites = [];
+    for (const e of visibles) for (const n of e.childNodes) if (n.nodeType === 3 && n.textContent.trim()) { const r = document.createRange(); r.selectNodeContents(n); for (const q0 of r.getClientRects()) { const q = decoupe(e, q0, true); if (q && q.width > 2 && q.height > 2 && q0.height - q.height < 2) boites.push({ e, q, c: calque(e) }); } }
+    for (let i = 0; i < boites.length; i++) for (let j = i + 1; j < boites.length; j++) {
+      const a = boites[i], b = boites[j]; if (a.e === b.e || a.e.contains(b.e) || b.e.contains(a.e) || a.c !== b.c) continue;
+      const x = Math.min(a.q.right, b.q.right) - Math.max(a.q.left, b.q.left), y = Math.min(a.q.bottom, b.q.bottom) - Math.max(a.q.top, b.q.top);
+      if (!(x > 2 && y > Math.min(a.q.height, b.q.height) * .35)) continue;
+      // confirmation : au centre de l'intersection, les deux textes sont-ils réellement visibles (aucun fond opaque entre eux) ?
+      const cx = (Math.max(a.q.left, b.q.left) + Math.min(a.q.right, b.q.right)) / 2, cy = (Math.max(a.q.top, b.q.top) + Math.min(a.q.bottom, b.q.bottom)) / 2;
+      const pile = document.elementsFromPoint(cx, cy);
+      const ia = pile.findIndex(z => a.e === z || a.e.contains(z)), ib = pile.findIndex(z => b.e === z || b.e.contains(z));
+      if (ia < 0 && ib < 0) continue;
+      const haut = Math.min(ia < 0 ? 1e9 : ia, ib < 0 ? 1e9 : ib), bas = Math.max(ia, ib);
+      if (ia < 0 || ib < 0) continue; // l'un des deux est entièrement recouvert à cet endroit
+      const cache = pile.slice(haut + 1, bas).some(z => { const c = rgb(getComputedStyle(z).backgroundColor); return c && c.a > .9 && !(a.e.contains(z) || b.e.contains(z)); });
+      if (!cache) pb.chevauche.push(nom(a.e) + ' × ' + nom(b.e));
+    }
+    for (const k in pb) pb[k] = [...new Set(pb[k])];
+    return pb;
+  }, { theme, ROUGE_PERMIS });
+}
+{
+  const { ctx, page } = await contexte();
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const total = { taille: [], rayon: [], rouge: [], contraste: [], chevauche: [] };
+  for (const theme of ['clair', 'sombre']) for (const [nomE, fn] of ECRANS) {
+    try { await page.evaluate(fn); } catch (e) { total.taille.push('écran ' + nomE + ' : ' + String(e).slice(0, 80)); }
+    await attendre(350);
+    for (let pas = 0; pas < 6; pas++) {
+      const encore = await page.evaluate(pas => { const c = document.querySelector('#sheet.on') || document.querySelector('.screen.on'); if (!c || document.querySelector('#show.on')) return pas === 0; const y = pas * (c.clientHeight - 80); if (pas && y >= c.scrollHeight - 20) return false; c.scrollTop = y; return true; }, pas);
+      if (!encore) break;
+      await attendre(120);
+      const pb = await scan(page, theme);
+      for (const k in pb) for (const x of pb[k]) total[k].push(theme + ' · ' + nomE + ' · ' + x);
+    }
+    await page.evaluate(() => { const c = document.querySelector('#sheet.on') || document.querySelector('.screen.on'); if (c) c.scrollTop = 0; });
+  }
+  for (const k in total) total[k] = [...new Set(total[k])];
+  ok('Tailles de texte dans l\'échelle', total.taille.length === 0, total.taille.length + ' écarts' + (total.taille.length ? ' : ' + total.taille.slice(0, 6).join(' | ') : ''));
+  ok('Rayons 8 / 14 / 999', total.rayon.length === 0, total.rayon.length + ' écarts' + (total.rayon.length ? ' : ' + total.rayon.slice(0, 6).join(' | ') : ''));
+  ok('Rouge réservé (sceau, marques actives, danger)', total.rouge.length === 0, total.rouge.length + ' écarts' + (total.rouge.length ? ' : ' + total.rouge.slice(0, 6).join(' | ') : ''));
+  ok('Contraste du texte ≥ 4,5:1 (3:1 en grand)', total.contraste.length === 0, total.contraste.length + ' écarts' + (total.contraste.length ? ' : ' + total.contraste.slice(0, 6).join(' | ') : ''));
+  ok('Aucun texte ne se chevauche', total.chevauche.length === 0, total.chevauche.length + ' cas' + (total.chevauche.length ? ' : ' + total.chevauche.slice(0, 8).join(' | ') : ''));
+  if (process.env.DETAIL) console.log(JSON.stringify(total, null, 1));
+  await ctx.close();
+}
+
+// C · élément principal visible sans défiler (lot 3 et après)
+if (LOT >= 3) for (const [vw, vh] of [[375, 667], [390, 664]]) {
+  const { ctx, page } = await contexte(vw, vh);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const cas = [
+    ['objet du tri (préparation)', () => { showTab('aujourdhui'); }, '[data-principal]'],
+    ['proposition (sur place)', () => { setSim('2027-03-23', '18:30'); showTab('aujourdhui'); }, '[data-principal]'],
+    ['nom du lieu (fiche)', () => { openFiche('xian-001'); }, '#sheet .zhname'],
+    ['phrase du carton', () => { closeSheet(); openShow('halal'); }, '#show [data-principal]'],
+  ];
+  for (const [nomC, fn, sel] of cas) {
+    await page.evaluate(fn); await attendre(450);
+    const vu = await page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return 'absent'; const r = e.getBoundingClientRect(), tab = document.querySelector('.tabbar'); const bas = (document.querySelector('#sheet.on') || document.querySelector('#show.on')) ? innerHeight : (tab ? tab.getBoundingClientRect().top : innerHeight); return r.top >= 0 && r.bottom <= bas + 1 ? '' : 'bas à ' + Math.round(r.bottom) + ' px pour ' + Math.round(bas); }, sel);
+    ok('Visible sans défiler en ' + vw + '×' + vh + ' : ' + nomC, vu === '', vu);
+  }
+  await ctx.close();
+}
+
+// D · aperçu de mars signalé sur tous les écrans (lot 3 et après)
+if (LOT >= 3) {
+  const { ctx, page } = await contexte();
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  await page.evaluate(() => setSim('2027-03-23', '18:30'));
+  const manque = [];
+  for (const t of ['aujourdhui', 'explorer', 'ia', 'carnet']) { await page.evaluate(t => showTab(t), t); await attendre(250); if (!(await page.evaluate(() => { const b = document.querySelector('.apercu'); return !!b && b.getBoundingClientRect().height > 0; }))) manque.push(t); }
+  await page.evaluate(() => openFiche('xian-001')); await attendre(300);
+  if (!(await page.evaluate(() => { const b = document.querySelector('.apercu'); const r = b && b.getBoundingClientRect(); return !!r && r.height > 0 && r.bottom <= document.querySelector('#sheet').getBoundingClientRect().top + 2; }))) manque.push('fiche');
+  ok('Bandeau d\'aperçu sur tous les écrans', manque.length === 0, manque.join(', '));
+  await ctx.close();
+}
+
+// E · hors ligne : 0 requête externe, fiche et carton utilisables
+{
+  const { ctx, page, externes, erreurs } = await contexte(390, 844, { sw: true });
+  await page.goto(BASE, { waitUntil: 'load' });
+  await page.evaluate(async () => { const r = await navigator.serviceWorker.ready; return !!r.active; }).catch(() => false);
+  await attendre(1500);
+  await ctx.setOffline(true);
+  await page.reload({ waitUntil: 'load' }).catch(() => {}); await attendre(1200);
+  const marche = await page.evaluate(() => { try { openFiche('xian-001'); const a = !!document.querySelector('#sheet.on .zhname'); closeSheet(); openShow('halal'); const b = document.querySelector('#show.on'); closeShow(); return a && !!b; } catch (e) { return false; } }).catch(() => false);
+  ok('Hors ligne : l\'app se rouvre, fiche et carton marchent', marche, erreurs.slice(0, 2).join(' | '));
+  ok('Hors ligne : aucune requête externe', externes.length === 0, externes.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
+// F · migration : un export de la v5.44 importé ici garde statuts, tampons, dépenses et discussions
+if (ANCIENNE) {
+  const { ctx, page } = await contexte();
+  await page.goto(ANCIENNE, { waitUntil: 'load' }); await attendre(1200);
+  const exp = await page.evaluate(() => {
+    setStatut('xian-001', 'envie'); setStatut('xian-002', 'plus');
+    addVisit('xian-001', '2027-03-24');
+    P.depenses = P.depenses || []; P.depenses.push({ id: 'dp-test1', d: '2027-03-24', m: 32, dev: 'CNY', cat: 'repas', voy: '', note: 'test', t: Date.now() });
+    P.remarques = P.remarques || []; P.remarques.push({ id: 'rq-testmig1', t: Date.now(), texte: 'Question test migration', etat: 'envoyee', ia: 'gpt1', ouvre: true, issue: 41 });
+    save(); return JSON.stringify(exportObj());
+  });
+  const { ctx: ctx2, page: page2 } = await contexte();
+  await page2.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const apres = await page2.evaluate(json => { importText(json); return { st: JSON.stringify(P.statuts || {}), vis: (P.visites && P.visites['xian-001'] || []).length, dep: (P.depenses || []).some(d => d.id === 'dp-test1'), rq: (P.remarques || []).some(r => r.id === 'rq-testmig1' && r.issue === 41) }; }, exp);
+  const bon = apres.st.includes('envie') && apres.st.includes('plus') && apres.vis >= 1 && apres.dep && apres.rq;
+  ok('Migration v5.44 → cette version', bon, JSON.stringify(apres).slice(0, 160));
+  await ctx.close(); await ctx2.close();
+}
+
+await browser.close();
+const echecs = res.filter(r => !r.bon);
+console.log('\n' + (echecs.length ? echecs.length + ' garde-fou(s) en échec : version à ne pas publier.' : 'Tous les garde-fous passent.'));
+process.exit(echecs.length ? 1 : 0);
