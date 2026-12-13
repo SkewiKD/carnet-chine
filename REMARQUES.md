@@ -72,3 +72,9 @@
 - Actif si `ok` et `todayISO()` (date simulée comprise) entre `du` et `au`, sans `pause` : `voyActif()`. Accueil (`voyAccueilHTML`), carte (`carteVoyHTML`, en surcouche de la carte de Xi'an) et budget (voyage par défaut) basculent.
 - Données de préparation : `VYP` (réservations avec `j` = jours d'ouverture avant la date, `h` = heure, niveau et source ; périodes `ev` ; jours `fe` ; budget), tirées des dossiers `knowledge/claude/dossier-*.md` le 13 déc. 2026. Jours fériés : `DATA.dated`. Train : ouverture à J-14 (15 jours, jour du départ compris ; 新华网, 9 sept. 2026).
 - Fonctions : `sejHTML`, `vyResa`, `vyAlertes`, `vyReserve`, `sejMaj`, `voyPause`, `vyConfirmer`, `vyCocher`.
+
+## v5.42 : journées programmées
+
+- `VYD[dest]` : journées `{id, t, z (coin), meteo (dehors|dedans|mixte), pas (jours fermés), s:[[moment, à ne pas rater, manger, options]], manque}` ; une référence = id de fiche ou code de `VYL[dest]` (adresses des dossiers sans fiche : zh, fr, h, a, x, n, w/pas). Tirées des dossiers le 13 déc. 2026.
+- Journée du jour : `vyJourneeDuJour` (rotation selon le jour du voyage, sans les journées fermées ce jour-là ni, si « Il pleut », celles en plein air) ; « Autre journée » enregistre le choix dans `sej.choix[date]` (exporté).
+- « Et après ? » : même coin d'après le dossier (pas de coordonnées hors Xi'an), sans ce qui est fermé aujourd'hui.
