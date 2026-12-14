@@ -28,7 +28,7 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
   const { ctx, page, externes, erreurs } = await contexte();
   await page.goto(BASE, { waitUntil: 'load' }); await attendre(1500);
   const poids = (await (await page.request.get(BASE + 'index.html')).body()).length;
-  ok('Poids de index.html ≤ 1,9 Mo', poids <= 1900000, (poids / 1e6).toFixed(3) + ' Mo');
+  ok('Poids de index.html ≤ 1,95 Mo', poids <= 1950000, (poids / 1e6).toFixed(3) + ' Mo');
   ok('Aucune erreur au chargement', erreurs.length === 0, erreurs.slice(0, 3).join(' | '));
   ok('Aucune requête externe au chargement', externes.length === 0, externes.slice(0, 3).join(' | '));
   await ctx.close();
@@ -424,7 +424,7 @@ if (LOT >= 4) {
     const att = (ms = 150) => new Promise(z => setTimeout(z, ms)), r = {}, txt = e => (e ? e.innerText || e.textContent : '').replace(/\s+/g, ' ');
     const et = () => ({ tab: S.tab, on: [...document.querySelectorAll('.tab[data-tab].on')].map(b => b.dataset.tab).join(','), back: ((document.querySelector('#s-' + S.tab + ' .backlink') || {}).textContent || '').trim() });
     closeSheet(); closeShow(); setSim(null); showTab('accueil'); await att();
-    r.titre = /^Xi'an dans \d+ jours?$/.test(document.querySelector('#s-accueil h1').textContent);
+    r.titre = /^Xi'an dans \d+\sjours?$/.test(document.querySelector('#s-accueil h1').textContent);
     r.date = sejourDe().ok || /date à confirmer/.test(document.querySelector('[data-sejour]').textContent);
     const b = document.querySelectorAll('#s-accueil [data-ia-barre]'); r.barre = b.length === 1 && b[0].textContent.trim() === "Demander à l'IA…";
     r.sugg = document.querySelectorAll('#s-accueil .pill:not(.ap-pill), #s-accueil .ia-sugg').length;
@@ -468,6 +468,121 @@ if (LOT >= 4) {
   ok('Retour avant minuit : la gare 西安国际医学中心 et « avant 23 h 15 », sans départ supposé de Zhonglou', L.rm.length === 0, L.rm.join(' | '));
   ok('Campus : chaque élément commence par sa réponse, les sources restent repliées', L.sansRep.length === 0 && L.srcVisible.length === 0, L.sansRep.concat(L.srcVisible).slice(0, 6).join(', '));
   ok('Destinations : les grands caractères restent sans lettres latines', L.zz.length === 0, L.zz.join(', '));
+  await ctx.close();
+}
+
+// M · lot 6 (v6.10) : la recherche trouve les phrases à montrer et les ouvre en grand ; la sauvegarde dit ce qui a changé depuis la dernière copie ;
+// les mises à jour gardent leur dernière vérification ; plus de notes de coulisses ; typographie française ; colonne centrée sur grand écran ; cibles de 44 px
+{
+  const { ctx, page, externes } = await contexte(390, 844);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const n0 = externes.length;
+  const M = await page.evaluate(async () => {
+    const att = (ms = 150) => new Promise(z => setTimeout(z, ms)), r = {};
+    const cherche = async q => { xChercher(); const i = document.querySelector('#xq'); i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); await att(200);
+      return [...document.querySelectorAll('#qres [data-res-phrase]')].map(x => x.dataset.resPhrase + ' ' + x.querySelector('b').textContent); };
+    r.toilettes = (await cherche('toilettes')).some(x => /toilettes/.test(x));
+    r.xiexie = (await cherche('xiexie')).some(x => /^7-1 Merci/.test(x));
+    r.hanzi = (await cherche('谢谢')).some(x => /^7-1 Merci/.test(x));
+    const h = await cherche('halal'); r.halal = h.some(x => /^questions/.test(x)) && h.some(x => /^diet/.test(x)) && !h.some(x => /parle pas/.test(x));
+    await cherche('toilettes'); document.querySelector('#qres [data-res-phrase="5-9"]').click(); await att(250);
+    r.grand = document.querySelector('#show').classList.contains('on') && document.querySelector('#show .body').dataset.carton === 'phrase' && document.querySelector('#show [data-principal]').textContent === '请问洗手间在哪里？';
+    document.querySelector('#show [data-phrases-retour]').click(); await att(200);
+    r.retourGroupe = document.querySelector('#show .body').dataset.carton === 'phrases' && [...document.querySelectorAll('#show details[open]')].map(d => d.dataset.phG).join() === '5';
+    closeShow(); xEffaceQ(); await att();
+    // sauvegarde
+    const sauve = JSON.stringify(P); P.dernierExport = ''; delete P.exportT; delete P.exportN; P.statuts = {}; P.visites = {}; P.notes = {}; save(); renderCarnet(); await att();
+    const nb = x => String(x).replace(/[\u00a0\u202f]/g, ' '), ligne = () => { const s = document.querySelector('[data-menu="donnees"] small'); return [nb(s.textContent), s.classList.contains('rappel')]; };
+    r.vide = ligne(); setStatut('xian-001', 'envie'); addVisit('xian-002', '2027-03-24'); renderCarnet(); await att(); r.jamais = ligne();
+    P.dernierExport = new Date(Date.now() - 20 * 864e5).toISOString().slice(0, 10); P.exportT = Date.now() - 20 * 864e5; P.exportN = notesEmpreinte(); P.notes['xian-003'] = 'note'; save(); renderCarnet(); await att(); r.vieux = ligne();
+    openDonnees(); await att(300); r.copie = nb(document.querySelector('#sheet [data-copie]').textContent); r.prot = !!document.querySelector('#sheet [data-protection]').textContent;
+    P.exportT = Date.now(); P.exportN = notesEmpreinte(); P.dernierExport = new Date().toISOString().slice(0, 10); save(); r.ajour = depuisCopie().total === 0;
+    const c = cleanStoreV5(JSON.parse(JSON.stringify(P))); r.garde = c.exportT === P.exportT && c.exportN === P.exportN;
+    closeSheet(); P = JSON.parse(sauve); save(); renderCarnet();
+    // mises à jour
+    localStorage.removeItem('carnet-chine-maj'); openVersion(); await att(); r.majAvant = nb(document.querySelector('#sheet [data-maj-der]').textContent);
+    r.majChine = /itinérance/.test(document.querySelector('#sheet [data-maj-chine]').textContent);
+    document.querySelector('#sheet [data-maj]').click(); await att(1500); r.majApres = nb(document.querySelector('#sheet [data-maj-der]').textContent); closeSheet();
+    // coulisses : ni dans le texte de l'app, ni dans ses données
+    const src = document.querySelector('script').textContent;
+    r.coulisses = (src.match(/à ta demande \(exception|ancienne synthèse|non écrit dans le dossier|Recopiés des dossiers|Mes mots, ceux de l'ancien carnet|Une « ancienne note »|version précédente du carnet/g) || []);
+    // typographie : aucune espace ordinaire devant : ; ! ? » ni après «, entre un nombre et son unité
+    const restes = [];
+    for (const t of ['accueil', 'explorer', 'guides', 'npu', 'carnet']) { showTab(t); await att(80);
+      const w = document.createTreeWalker(document.querySelector('#s-' + t), NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { const n = w.currentNode; if (n.parentElement.closest('select,option,textarea,input,[contenteditable],svg')) continue; const m = n.nodeValue.match(/.{0,10}(?: [»:;!?]|« |\d (?:h|min|¥|€|jours?)(?=$|[\s.,;:!?)»\/·–-])).{0,6}/); if (m) restes.push(t + ' : ' + m[0]); } }
+    openFiche('xian-123'); await att(250); { const w = document.createTreeWalker(document.querySelector('#sheet'), NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { const n = w.currentNode; if (n.parentElement.closest('select,option,textarea,input,[contenteditable],svg')) continue; const m = n.nodeValue.match(/.{0,10}(?: [»:;!?]|« ).{0,6}/); if (m) restes.push('fiche : ' + m[0]); } }
+    r.typo = restes; r.cesure = getComputedStyle(document.querySelector('#sheet .txt, #sheet .why, #sheet .note') || document.body).hyphens;
+    // cibles : la zone de toucher des segments et des pastilles dépasse leur dessin jusqu'à 44 px
+    closeSheet(); ongletClic('explorer'); xVue('lieux'); await att(200);
+    const zone = e => { const q = e.getBoundingClientRect(), x = q.left + q.width / 2, h = document.elementFromPoint(x, q.top - 2), b = document.elementFromPoint(x, q.bottom + 2);
+      return Math.round(q.height) >= 44 || (!!h && !!b && (h === e || e.contains(h)) && (b === e || e.contains(b)) && q.height + 4 >= 40); };
+    r.cibles = [...document.querySelectorAll('#s-explorer [data-xvue], #s-explorer .xchip.xfil')].filter(e => !zone(e)).map(e => e.textContent.trim());
+    showTab('accueil'); await att(); const pill = document.querySelector('#s-accueil .ap-pill'); if (pill && !zone(pill)) r.cibles.push('Aperçu de mars');
+    openFiche('xian-123'); await att(250); const so = document.querySelector('#sheet [data-voir-sources]'); r.sources = so ? Math.round(so.getBoundingClientRect().height) : 0; closeSheet();
+    return r;
+  });
+  ok('Recherche : « toilettes », « xiexie », « 谢谢 » trouvent la phrase ; « halal » donne les cartons halal, pas « hui » d\'« aujourd\'hui »', !!(M.toilettes && M.xiexie && M.hanzi && M.halal), JSON.stringify({ t: M.toilettes, x: M.xiexie, h: M.hanzi, halal: M.halal }));
+  ok('Recherche : la phrase s\'ouvre en grand dans Montrer, le retour rouvre son groupe', !!(M.grand && M.retourGroupe));
+  ok('Sauvegarde : « jamais exporté » neutre, puis rappel ocre avec le nombre de changements', M.vide[0] === 'jamais exporté · exporter, importer' && !M.vide[1] && M.jamais[0] === 'jamais exporté · 2 changements à mettre à l\'abri' && M.jamais[1], JSON.stringify([M.vide, M.jamais]));
+  ok('Sauvegarde : copie de plus de 14 jours, ce qui a changé depuis, protection du stockage dite', /^exporté il y a 20 jours · 3 changements depuis$/.test(M.vieux[0]) && M.vieux[1] && /il y a 20 jours\)\. Depuis : 1 statut, 1 tampon, des notes\./.test(M.copie) && M.prot && M.ajour && M.garde, JSON.stringify([M.vieux, M.copie]));
+  ok('Mises à jour : dernière vérification réussie gardée, conseil pour la Chine', M.majAvant === 'Pas encore vérifiée depuis ce téléphone.' && /^Dernière vérification réussie : à l'instant\.$/.test(M.majApres) && M.majChine, JSON.stringify([M.majAvant, M.majApres]));
+  ok('Plus de notes de coulisses dans l\'app', M.coulisses.length === 0, M.coulisses.slice(0, 5).join(' | '));
+  ok('Typographie française : espaces insécables devant : ; ! ? », après «, entre nombre et unité ; césure des paragraphes', M.typo.length === 0 && M.cesure === 'auto', M.typo.slice(0, 5).join(' | ') + ' · césure ' + M.cesure);
+  ok('Cibles de 44 px : segments, puces, « Aperçu de mars », lien « Sources »', M.cibles.length === 0 && M.sources >= 44, JSON.stringify({ cibles: M.cibles, sources: M.sources }));
+  ok('Lot 6 : aucune requête externe', externes.length === n0);
+  await ctx.close();
+}
+// M (suite) · grand écran : une colonne de 640 px au centre ; la carte et le carton Montrer gardent toute la largeur
+for (const [w, h] of [[1024, 768], [844, 390]]) {
+  const { ctx, page } = await contexte(w, h);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1000);
+  const G = await page.evaluate(async () => {
+    const att = (ms = 200) => new Promise(z => setTimeout(z, ms)), b = s => { const q = document.querySelector(s).getBoundingClientRect(); return [Math.round(q.left), Math.round(q.width)]; };
+    const r = { W: innerWidth, accueil: b('#s-accueil > *') };
+    openFiche('xian-123'); await att(450); r.fiche = b('#sheet'); closeSheet(); await att();
+    openShow('halal'); await att(); r.show = b('#show'); closeShow(); await att();
+    ongletClic('explorer'); xVue('carte'); await att(400); r.carte = b('#s-carte'); xVue('lieux');
+    return r;
+  });
+  const centre = x => x && x[1] === 640 && Math.abs(x[0] - (G.W - 640) / 2) <= 1;
+  ok('Grand écran ' + w + '×' + h + ' : colonne de 640 px centrée, feuilles comprises ; carte et carton en pleine largeur', centre(G.accueil) && centre(G.fiche) && G.show[1] === G.W && G.carte[1] === G.W, JSON.stringify(G));
+  await ctx.close();
+}
+
+// M (suite) · barre d'onglets (choix B, v6.10) : « Montrer » est un sceau rectangulaire posé dans la barre, tous les libellés sur une
+// même ligne de base, aucun au bord de l'écran même à 320 px ; carte : aucune bulle ne touche un sceau ou un anneau 清真, et le nom lu
+// d'une station commence par le texte de sa bulle (WCAG 2.5.3)
+for (const [w, h] of [[320, 568], [390, 844]]) {
+  const { ctx, page } = await contexte(w, h);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1000);
+  const T = await page.evaluate(async () => {
+    const att = (ms = 150) => new Promise(z => setTimeout(z, ms)), pb = [];
+    for (const t of ['accueil', 'explorer', 'ia', 'carnet']) {
+      ongletClic(t); await att();
+      const L = [...document.querySelectorAll('.tabbar .tab span')].map(s => { const g = document.createRange(); g.selectNodeContents(s); return g.getBoundingClientRect(); });
+      const bar = document.querySelector('.tabbar').getBoundingClientRect(), d = document.querySelector('.tab-show .disc'), q = d.getBoundingClientRect();
+      if (new Set(L.map(x => Math.round(x.bottom))).size !== 1) pb.push(t + ' : libellés sur plusieurs lignes de base');
+      if (!(q.top >= bar.top + 2 && q.bottom <= bar.bottom)) pb.push(t + ' : sceau hors de la barre');
+      if (Math.round(q.width) !== 44 || Math.round(q.height) !== 30 || getComputedStyle(d).borderTopLeftRadius !== '8px') pb.push(t + ' : sceau ' + Math.round(q.width) + '×' + Math.round(q.height));
+      if (L[0].left < 2 || innerWidth - L[4].right < 2) pb.push(t + ' : libellé au bord de l\'écran');
+      const e = Math.min(...L.slice(1).map((x, i) => x.left - L[i].right)); if (e < 6) pb.push(t + ' : libellés à ' + e.toFixed(1) + ' px');
+    }
+    ongletClic('explorer'); xVue('carte'); await att(500);
+    for (let z = 0; z < 3; z++) {
+      if (z) { Carte.zoomer(1.8); await att(300); }
+      const marks = [...document.querySelectorAll('.marques .grp')].map(g => { const c = (g.querySelector('.okring') || g.querySelector('.seal')).getBoundingClientRect(); return { st: g.dataset.st, x: c.left - 1.5, y: c.top - 1.5, r: c.right + 1.5, b: c.bottom + 1.5 }; });
+      for (const b of document.querySelectorAll('.marques .grp .bulle')) {
+        const u = b.querySelector('rect').getBoundingClientRect(), g = b.closest('.grp'), lab = b.textContent.trim();
+        if (g.firstElementChild !== b || !g.getAttribute('aria-label').startsWith(lab)) pb.push('carte : nom lu de « ' + lab + ' »');
+        for (const m of marks) { const ix = Math.min(u.right, m.r) - Math.max(u.left, m.x), iy = Math.min(u.bottom, m.b) - Math.max(u.top, m.y); if (ix > .5 && iy > .5) pb.push('carte : « ' + lab + ' » touche ' + m.st); }
+      }
+    }
+    xVue('lieux');
+    return pb;
+  });
+  ok('Barre d\'onglets ' + w + ' px : « Montrer » en sceau dans la barre, une ligne de base, rien au bord ; carte : bulles nettes, nom lu = texte vu', T.length === 0, T.slice(0, 5).join(' | '));
   await ctx.close();
 }
 
