@@ -320,6 +320,20 @@ await scenario('27. Changement de dépôt : une discussion déjà envoyée ne su
   if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
   await ctx.close(); return r;
 });
+await scenario('28. Vérification : « Vérifiée » seulement si la réponse cite une source, datée du jour de réception', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  await p.evaluate(() => demanderVerif('xian-001')); await attendre(p, toutEnvoye, 20000);
+  const [r1] = await etats(p);
+  const repondre = texte => (g.comments[r1.issue] ||= []).push({ id: ++g.cid, num: r1.issue, login: 'github-actions[bot]', body: texte + '\n<!-- carnet-reponse v1 id=' + r1.id + ' ia=gpt1 -->', cree: Date.now(), updated_at: new Date().toISOString() });
+  const label = async () => { await attendre(p, () => !lectureRep, 8000); await p.evaluate(() => actualiserReponses()); return p.evaluate(() => { const h = document.createElement('div'); h.innerHTML = verifHTML('xian-001'); return (h.querySelector('[data-verif-label]') || {}).textContent; }); };
+  repondre('Statut : vérifié\nVérifié le : 2020-01-01\nRien n’a changé.\nSources : aucune (simulation)');
+  let r = true; const l1 = await label();
+  if (l1 !== 'Réponse sans source') r = 'sans source : « ' + l1 + ' »';
+  if (r === true) { await p.waitForTimeout(1100); repondre('Statut : vérifié\nVérifié le : 2020-01-01\nHoraires confirmés.\nSources : https://www.dianping.com/shop/1 (2026-12-10)'); const l2 = await label(); if (l2 !== 'Vérifiée') r = 'avec source : « ' + l2 + ' »'; }
+  if (r === true) { const d = await p.evaluate(() => [verifEtat('xian-001').date, jourLocal(Date.now())]); if (!(d[0] >= d[1])) r = 'date de vérification ' + d[0] + ', avant le jour de réception ' + d[1]; }
+  if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
+  await ctx.close(); return r;
+});
 console.log('\n' + (echecs ? echecs + ' scénario(s) en échec' : 'Tous les scénarios passent') + ' (' + bilan.length + ')');
 await browser.close();
 process.exit(echecs ? 1 : 0);

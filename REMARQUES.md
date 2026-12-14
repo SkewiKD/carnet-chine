@@ -137,3 +137,10 @@
 - L'app fait le ménage pendant la lecture des réponses (`menageDoublons`) : elle garde toujours l'exemplaire qu'elle connaît (`r.cid` pour un commentaire, `r.issue` pour un ticket), supprime les autres commentaires du propriétaire portant le même marqueur, et ferme (`state_reason: not_planned`) les autres tickets ouverts portant le même marqueur. Un ticket ou un commentaire sans ce marqueur exact n'est jamais touché. Refus 403 ou 404 : l'app n'insiste pas.
 - Pour le routage : un ticket fermé par ce ménage est un doublon ; sa réponse éventuelle n'est pas affichée par l'app.
 - Tests : `tests/ia-coupures.mjs`, scénarios 24 et 25 (25 scénarios en tout).
+
+## v6.4.2 : « Vérifiée » exige une source
+
+- Une réponse de vérification ne s'affiche « Vérifiée » que si elle cite au moins une source : un lien, ou une ligne `Sources : …` qui n'est pas « aucune ». Sinon : « Réponse sans source », et la date de vérification de la fiche ne bouge pas. Écrire donc les sources sur une ligne `Sources : …` (liens, ou plateformes avec leur date).
+- `Statut : terminé` n'est plus lu comme `vérifié` (il compte comme `partiel`) : s'en tenir à `vérifié`, `partiel` ou `impossible`.
+- La date de vérification affichée est le jour de réception de la réponse, à l'heure du téléphone. La ligne `Vérifié le : AAAA-MM-JJ` reste demandée.
+- Le premier message d'une discussion écrit avant le réglage GitHub reste la discussion affichée après le réglage. Tests : `tests/ia-coupures.mjs`, scénarios 26 à 28 (28 en tout).
