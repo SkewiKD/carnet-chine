@@ -1,7 +1,8 @@
 // Chaîne IA : coupures réseau et reprises. Un faux GitHub (interception de api.github.com) compte les tickets et
 // commentaires créés ; chaque scénario vérifie qu'un message part exactement une fois, dans l'ordre, sans perte.
 // Scénarios 24-25 : le navigateur renvoie de lui-même une écriture coupée (Chrome le fait) ; l'app fait le ménage.
-// Usage : node tests/ia-coupures.mjs http://127.0.0.1:8765/  (Chrome et Playwright requis)
+// Scénarios 29-32 (v6.5, lot 2 de l'audit) : jeton refusé annoncé tout de suite, une seule bulle d'erreur, pastille des réponses, « Demander à l'IA ».
+// Usage : node tests/ia-coupures.mjs http://127.0.0.1:8765/  (Chrome et Playwright requis) ; SEUL=29,30 pour ne rejouer que ces scénarios
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
@@ -23,6 +24,7 @@ function fauxGitHub() {
     const req = route.request(), u = new URL(req.url()), m = req.method(), p = u.pathname; let mm;
     g.log.push(m + ' ' + p + u.search);
     const json = (status, obj, headers) => route.fulfill({ status, contentType: 'application/json', headers, body: JSON.stringify(obj) }).catch(() => {});
+    if (g.tout401) return json(401, { message: 'Bad credentials' });   // v6.5 : jeton refusé sur toutes les requêtes
     const post = async (type, num) => {
       const corps = JSON.parse(req.postData() || '{}'); g.posts++;
       const b = g.scen.length ? g.scen.shift() : 'ok';
@@ -74,7 +76,7 @@ function fauxGitHub() {
 
 async function contexte(g, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'fr-FR', timezoneId: 'Europe/Paris' });
-  await ctx.addInitScript(([d, decal]) => { window.CARNET_TEST_DELAIS = d; if (decal) { const n0 = Date.now; Date.now = () => n0() + decal; } }, [DELAIS, opts.decalage || 0]);
+  await ctx.addInitScript(([d, decal]) => { window.CARNET_TEST_DELAIS = d; if (decal) { const n0 = Date.now; Date.now = () => n0() + decal; } }, [Object.assign({}, DELAIS, opts.delais || {}), opts.decalage || 0]);
   await ctx.route(u => !u.href.startsWith(BASE) && !u.href.startsWith('https://api.github.com/'), r => r.abort());
   await ctx.route('https://api.github.com/**', g.handler);
   return ctx;
@@ -95,6 +97,7 @@ function compter(g, id) {
   return g.issues.filter(i => (i.body || '').includes(m)).length + Object.values(g.comments).flat().filter(c => (c.body || '').includes(m)).length;
 }
 async function scenario(nom, fn) {
+  if (process.env.SEUL && !process.env.SEUL.split(',').some(x => nom.startsWith(x.trim() + '.'))) return;   // SEUL=14,29 : ne rejouer que ces scénarios
   const t0 = Date.now(); let ok = true, detail = '';
   try { const r = await fn(); if (r !== true) { ok = false; detail = typeof r === 'string' ? r : JSON.stringify(r); } }
   catch (e) { ok = false; detail = String(e).slice(0, 300); }
@@ -331,6 +334,84 @@ await scenario('28. Vérification : « Vérifiée » seulement si la réponse ci
   if (l1 !== 'Réponse sans source') r = 'sans source : « ' + l1 + ' »';
   if (r === true) { await p.waitForTimeout(1100); repondre('Statut : vérifié\nVérifié le : 2020-01-01\nHoraires confirmés.\nSources : https://www.dianping.com/shop/1 (2026-12-10)'); const l2 = await label(); if (l2 !== 'Vérifiée') r = 'avec source : « ' + l2 + ' »'; }
   if (r === true) { const d = await p.evaluate(() => [verifEtat('xian-001').date, jourLocal(Date.now())]); if (!(d[0] >= d[1])) r = 'date de vérification ' + d[0] + ', avant le jour de réception ' + d[1]; }
+  if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
+  await ctx.close(); return r;
+});
+await scenario('29. Jeton refusé derrière un envoi à confirmer : annoncé tout de suite, sans nouvel essai automatique', async () => {
+  const g = fauxGitHub(); g.scen = ['coupe-apres']; g.lag = 60000;   // GitHub crée le ticket mais tarde à le lister : le premier message reste « à confirmer »
+  const ctx = await contexte(g, { delais: { incertain: 60000 } }), p = await ouvrir(ctx);
+  await ecrire(p, 'Premier message, coupé');
+  let r = (await attendre(p, () => (P.remarques[0].envoi || {}).inc === true && !ghEnCours, 8000)) ? true : 'premier message pas « à confirmer » : ' + JSON.stringify(await etats(p));
+  const posts0 = g.posts;
+  if (r === true) {
+    g.tout401 = true;
+    await ecrire(p, 'Second message, jeton refusé');
+    if (!(await attendre(p, () => !ghEnCours && etatEnvoi(P.remarques[1]).code === 'jeton', 4000))) r = 'jeton refusé non annoncé : ' + JSON.stringify(await p.evaluate(() => [etatEnvoi(P.remarques[0]), etatEnvoi(P.remarques[1])]));
+  }
+  if (r === true) {
+    const d = await p.evaluate(() => ({ ia: document.querySelector('#s-ia').innerText, toast: document.querySelector('#toast').classList.contains('on') ? document.querySelector('#toastTxt').textContent : '', regler: !!document.querySelector('[data-rq-act] [data-rq-regler]') }));
+    if (/nouvel essai/.test(d.ia + ' ' + d.toast)) r = 'un nouvel essai est encore annoncé : ' + (d.toast || d.ia.slice(0, 300));
+    else if (!/Jeton GitHub refusé/.test(d.ia)) r = 'bandeau GitHub sans le refus du jeton';
+    else if (!d.regler) r = 'pas de bouton « Régler GitHub » sous le message';
+  }
+  if (r === true) { await p.waitForTimeout(2500); if (g.posts !== posts0) r = 'nouvel essai automatique malgré le refus : ' + (g.posts - posts0) + ' envoi(s)'; }
+  if (r === true) { g.tout401 = false; g.lag = 0; await p.evaluate(() => envoyerRemarques(true)); await attendre(p, toutEnvoye, 15000); r = await exactementUne(p, g, 2); }
+  if (r === true && await p.evaluate(() => ghRefusActif())) r = 'refus du jeton encore affiché après un envoi réussi';
+  await ctx.close(); return r;
+});
+await scenario('30. Erreur d\'une IA : une seule bulle, avec les actions de secours dessous', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Question qui échoue'); await attendre(p, toutEnvoye);
+  const [m] = await etats(p);
+  (g.comments[m.issue] ||= []).push({ id: ++g.cid, num: m.issue, login: 'github-actions[bot]', body: 'Erreur de test : l’IA n’a pas pu répondre.\n<!-- carnet-erreur v1 id=' + m.id + ' ia=gpt1 -->', cree: Date.now(), updated_at: new Date().toISOString() });
+  await p.evaluate(() => actualiserReponses());
+  let r = (await attendre(p, () => !!document.querySelector('#rq-liste .bul.ia.err'), 8000)) ? true : 'erreur non affichée';
+  if (r === true) {
+    const d = await p.evaluate(() => { const l = document.querySelector('#rq-liste'), err = l.querySelectorAll('.bul.ia.err'), t = l.querySelector('[data-transf-ouvrir]');
+      return { err: err.length, att: l.querySelectorAll('[data-bul-attente]').length, transf: !!t, apres: !!t && err.length > 0 && !!(err[err.length - 1].compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING), haut: t ? Math.round(t.getBoundingClientRect().height) : 0 }; });
+    if (d.err !== 1 || d.att !== 0) r = 'bulles d’erreur : ' + JSON.stringify(d);
+    else if (!d.transf || !d.apres) r = 'actions absentes sous l’erreur : ' + JSON.stringify(d);
+    else if (d.haut < 44) r = 'bouton « Transférer » de ' + d.haut + ' px';
+  }
+  if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
+  await ctx.close(); return r;
+});
+await scenario('31. Pastille de l\'onglet IA : seulement les réponses non lues, avec leur nombre', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  const pastille = () => p.evaluate(() => { const b = document.querySelector('.tab[data-tab=ia] .tab-pt'); return { vue: getComputedStyle(b).display !== 'none', txt: b.textContent, aria: document.querySelector('.tab[data-tab=ia]').getAttribute('aria-label') }; });
+  await p.evaluate(() => showTab('accueil')); await p.waitForTimeout(200);
+  let a = await pastille(), r = a.vue ? 'pastille au premier lancement : ' + JSON.stringify(a) : true;
+  if (r === true) {
+    await p.evaluate(() => showTab('ia')); await ecrire(p, 'Question pour la pastille'); await attendre(p, toutEnvoye);
+    await p.evaluate(() => showTab('accueil')); await p.waitForTimeout(200);
+    const [m] = await etats(p);
+    ['Première réponse', 'Seconde réponse'].forEach((txt, i) => (g.comments[m.issue] ||= []).push({ id: ++g.cid, num: m.issue, login: 'github-actions[bot]', body: txt + '\n<!-- carnet-reponse v1 id=' + m.id + ' ia=gpt1 -->', cree: Date.now(), updated_at: new Date(Date.now() + i * 1000).toISOString() }));
+    await p.evaluate(() => actualiserReponses()); await attendre(p, () => !lectureRep && cacheRep.liste.length >= 2, 8000);
+    a = await pastille();
+    if (!a.vue || a.txt !== '2' || !/2 réponses non lues/.test(a.aria || '')) r = 'pastille après deux réponses : ' + JSON.stringify(a);
+  }
+  if (r === true) { await p.evaluate(() => showTab('ia')); await p.waitForTimeout(300); a = await pastille(); if (a.vue) r = 'pastille encore là, discussion à l’écran : ' + JSON.stringify(a); }
+  if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
+  await ctx.close(); return r;
+});
+await scenario('32. « Demander à l\'IA » : recherche vide, campus et carte préremplissent la question, sans rien envoyer', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  const texte = () => p.evaluate(() => (document.querySelector('#rq-texte') || {}).innerText || '');
+  let r = await p.evaluate(() => { const d = document.createElement('div'); d.innerHTML = rechercheHTML('xyzqw'); document.body.appendChild(d); const b = d.querySelector('[data-demander-ia]'); if (b) b.click(); d.remove(); return !!b; }) ? true : 'pas de « Demander à l’IA » dans la recherche vide';
+  if (r === true) { await p.waitForTimeout(300); const t = await texte(); if (!/Je cherche « xyzqw »/.test(t)) r = 'recherche : texte « ' + t + ' »'; }
+  if (r === true) {
+    await p.evaluate(() => showTab('npu')); await p.waitForTimeout(300);
+    const ok = await p.evaluate(() => { const b = document.querySelector('[data-ia-sugg="npu"] .pill'); if (b) b.click(); return !!b; });
+    await p.waitForTimeout(300); const t = await texte(), j = await p.evaluate(() => chatJoint === CAMPUS_ID && !!document.querySelector('[data-chat-joint]'));
+    if (!ok || !/Comment rentrer au campus de Chang’an/.test(t) || !j) r = 'campus : ' + JSON.stringify({ ok, t, j });
+  }
+  if (r === true) {
+    await p.evaluate(() => showTab('carte')); await p.waitForTimeout(600);
+    const ok = await p.evaluate(() => { const b = document.querySelector('[data-ia-sugg="carte"] .pill'); if (b) b.click(); return !!b; });
+    await p.waitForTimeout(300); const t = await texte();
+    if (!ok || !/Un resto 清真 ouvert maintenant près de la station/.test(t)) r = 'carte : ' + JSON.stringify({ ok, t });
+  }
+  if (r === true) { const n = await p.evaluate(() => (P.remarques || []).length); if (n || g.posts) r = 'quelque chose est parti sans « Envoyer » : ' + n + ' message(s), ' + g.posts + ' envoi(s)'; }
   if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
   await ctx.close(); return r;
 });

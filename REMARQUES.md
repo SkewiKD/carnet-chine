@@ -144,3 +144,11 @@
 - `Statut : terminé` n'est plus lu comme `vérifié` (il compte comme `partiel`) : s'en tenir à `vérifié`, `partiel` ou `impossible`.
 - La date de vérification affichée est le jour de réception de la réponse, à l'heure du téléphone. La ligne `Vérifié le : AAAA-MM-JJ` reste demandée.
 - Le premier message d'une discussion écrit avant le réglage GitHub reste la discussion affichée après le réglage. Tests : `tests/ia-coupures.mjs`, scénarios 26 à 28 (28 en tout).
+
+## v6.5 : lot 2 de l'audit (IA)
+
+- Réponses non lues : `vuNonLues()` compte les réponses plus récentes que `vu.rep` (tout est lu quand la discussion est à l'écran) et que `vu.lus[numéro]` (une vérification est lue quand sa fiche ou la liste des vérifications est à l'écran). La pastille de l'onglet IA affiche ce nombre ; les nouveautés n'y comptent plus.
+- Erreur d'une IA : un commentaire `carnet-erreur v1 id=rq-… ia=…` remplace la bulle d'attente de cette demande (une seule bulle) ; « Actualiser » et « Transférer » s'affichent dessous.
+- Jeton refusé : toute réponse 401 de GitHub est notée (`carnet-chine-github-contact`, champ `refus`) et effacée par le premier succès ou un changement de dépôt ou de jeton. Une demande « à confirmer » est revérifiée tout de suite, en lecture seule : trouvée, elle est confirmée sans attendre ; absente avant la fin du délai, on attend sans renvoyer.
+- Délai de première réponse par IA : médiane, sur ce téléphone, entre l'envoi (`r.te`, nouveau champ des messages envoyés) et le premier commentaire `carnet-reponse` qui porte l'identifiant de la demande.
+- « Demander à l'IA » (`demanderIA(texte, fiche)`) préremplit la discussion en cours, sans rien envoyer. Tests : `tests/ia-coupures.mjs`, scénarios 29 à 32 (32 en tout) ; `SEUL=29,30` ne rejoue que ces scénarios.
