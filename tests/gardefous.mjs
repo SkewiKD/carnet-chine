@@ -146,7 +146,7 @@ if (LOT >= 3) for (const [vw, vh] of [[375, 667], [390, 664]]) {
   const cas = [
     ['objet du tri (préparation)', () => { showTab('aujourdhui'); }, '[data-principal]'],
     ['proposition (sur place)', () => { setSim('2027-03-23', '18:30'); showTab('aujourdhui'); }, '[data-principal]'],
-    ['nom du lieu (fiche)', () => { openFiche('xian-001'); }, '#sheet .zhname'],
+    ['nom du lieu (fiche)', () => { openFiche('xian-001'); }, '#sheet [data-fiche-nom]'],
     ['phrase du carton', () => { closeSheet(); openShow('halal'); }, '#show [data-principal]'],
   ];
   for (const [nomC, fn, sel] of cas) {
@@ -286,6 +286,64 @@ if (LOT >= 4) {
       legende: !!document.querySelector('#s-explorer [data-leg]'), tri: !!document.querySelector('#s-explorer select#xs-ordre'), sansHalalEcrit: rows.filter(r => r.querySelector('.d')).length }; });
   ok('Explorer : deux lignes par lieu (≤ 70 px, 5 lieux entiers en 390×664), sans légende', L.lieux > 100 && L.mediane <= 70 && L.entiers >= 5 && !L.legende && !L.sansHalalEcrit, JSON.stringify(L));
   ok('Explorer : le tri est visible au-dessus de la liste', L.tri);
+  await ctx.close();
+}
+
+// I · la fiche « décider d'abord » (v6.7) : « Montrer » au premier écran pour au moins 150 des 169 fiches de Xi'an (390×664),
+// ni « Non trouvé » ni « manque » affichés, une seule fiabilité en tête, résumé en romain sur 3 lignes, halal dans le bloc de décision
+{
+  const { ctx, page } = await contexte(390, 664);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const F = await page.evaluate(async () => {
+    const r = { xian: 0, montrer: 0, jargon: [], fia: [], avis: [], halal: [], ordre: [] };
+    for (const id of Object.keys(FICHES)) {
+      const f = FICHES[id]; openFiche(id); await new Promise(z => setTimeout(z, 0));
+      const sh = document.querySelector('#sheet'), fi = sh.querySelector('.fiche'), bar = sh.querySelector('.sheetbar'), bt = sh.querySelector('[data-act="montrer"]');
+      if (f.dest === 'xian') { r.xian++; if (bt && bar && bt.getBoundingClientRect().bottom <= bar.getBoundingClientRect().top + 1) r.montrer++; }
+      if (/Non trouvé|: manque|ticket n°|GCJ-02/.test(fi.innerText)) r.jargon.push(id);
+      const tete = sh.querySelector('.f-prov'); if (!tete || tete.querySelectorAll('[data-niveau]').length !== 1 || tete.querySelectorAll('[data-verif-tete]').length > 1) r.fia.push(id);
+      const av = sh.querySelector('[data-avis]'); if (av && (getComputedStyle(av).fontStyle === 'italic' || av.getBoundingClientRect().height > 3 * parseFloat(getComputedStyle(av).lineHeight) + 2)) r.avis.push(id);
+      if (['ok', 'prob', 'none', 'bad'].includes((f.h || {}).lvl) && !sh.querySelector('[data-dec] [data-dec-k="halal"] .hc')) r.halal.push(id);
+      const dec = sh.querySelector('[data-dec]'); if (dec && bt && !(dec.compareDocumentPosition(bt) & Node.DOCUMENT_POSITION_FOLLOWING)) r.ordre.push(id);
+    }
+    closeSheet(); return r;
+  });
+  ok('Fiche : « Montrer ce lieu » au premier écran (390×664) pour au moins 150 fiches de Xi\'an', F.montrer >= 150, F.montrer + ' / ' + F.xian);
+  ok('Fiche : ni « Non trouvé », ni « manque », ni numéro de ticket, ni coordonnées à l\'écran', F.jargon.length === 0, F.jargon.slice(0, 6).join(' '));
+  ok('Fiche : une seule fiabilité en tête', F.fia.length === 0, F.fia.slice(0, 6).join(' '));
+  ok('Fiche : résumé en romain, 3 lignes au plus', F.avis.length === 0, F.avis.slice(0, 6).join(' '));
+  ok('Fiche : statut halal dans le bloc de décision, avant les boutons', F.halal.length === 0 && F.ordre.length === 0, F.halal.concat(F.ordre).slice(0, 6).join(' '));
+  await ctx.close();
+}
+
+// J · noms lisibles (v6.7) : aucun choix de tri, titre de lieu, repas ou station de la carte écrit seulement en caractères
+{
+  const { ctx, page } = await contexte(390, 844);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const J = await page.evaluate(async () => {
+    const seul = t => /[㐀-鿿]/.test(t) && !/[A-Za-zÀ-ÿ]{2}/.test(t), att = () => new Promise(z => setTimeout(z, 40));
+    const r = { tri: [], lignes: [], fiches: [], auj: [], carte: [] };
+    ongletClic('explorer'); xVue('lieux'); xSet('xs-ville', 'xian'); await att();
+    r.tri = [...document.querySelectorAll('#xs-ordre option')].map(o => o.textContent.replace(/^près du métro\s*/, '')).filter(seul);
+    for (const v of ['xian', 'chengdu', 'lanzhou', 'pekin', 'shanghai', 'chongqing', 'guangzhou']) {
+      xSet('xs-ville', v); await att();
+      document.querySelectorAll('.xrow .xb > b').forEach(b => { if (seul(b.textContent)) r.lignes.push(v + ' : ' + b.textContent); });
+    }
+    xSet('xs-ville', 'xian');
+    r.fiches = Object.keys(FICHES).filter(id => seul(nomListe(id)) || seul(FICHES[id].acc || '')).slice(0, 8);
+    for (const [d, h] of [['2027-03-23', '18:30'], ['2027-03-24', '12:00'], ['2027-03-27', '09:00'], ['2027-03-28', '15:00']]) {
+      setSim(d, h); showTab('accueil'); await att();
+      document.querySelectorAll('.screen.on .eat-n, .screen.on .pc-t, .screen.on .pc-mini b').forEach(e => { if (seul(e.textContent)) r.auj.push(d + ' ' + h + ' : ' + e.textContent); });
+    }
+    setSim(null); ongletClic('explorer'); xVue('carte'); await att();
+    document.querySelectorAll('.screen.on svg text.lab').forEach(t => { const l = (t.firstChild && t.firstChild.nodeType === 3 ? t.firstChild.nodeValue : t.textContent) || ''; if (seul(l)) r.carte.push(l); });
+    xVue('lieux'); return r;
+  });
+  ok('Noms lisibles : tri « près du métro … » en lettres latines', J.tri.length === 0, J.tri.slice(0, 5).join(' | '));
+  ok('Noms lisibles : aucune ligne de l\'Explorer au nom en caractères seuls (7 villes)', J.lignes.length === 0, J.lignes.slice(0, 5).join(' | '));
+  ok('Noms lisibles : aucun lieu au nom en caractères seuls (343 fiches)', J.fiches.length === 0, J.fiches.join(' '));
+  ok('Noms lisibles : Aujourd\'hui, étapes et repas avec un nom latin', J.auj.length === 0, J.auj.slice(0, 5).join(' | '));
+  ok('Noms lisibles : stations de la carte en lettres latines', J.carte.length === 0, J.carte.length + ' : ' + J.carte.slice(0, 8).join(' '));
   await ctx.close();
 }
 

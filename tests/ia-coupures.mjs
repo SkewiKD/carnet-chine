@@ -415,6 +415,22 @@ await scenario('32. « Demander à l\'IA » : recherche vide, campus et carte pr
   if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
   await ctx.close(); return r;
 });
+await scenario('33. Vérification point par point : le détail s\'affiche, la fiche dit qui a vérifié, quand, et ce qui a changé', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  await p.evaluate(() => demanderVerif('xian-001')); await attendre(p, toutEnvoye, 20000);
+  const [r1] = await etats(p), it = g.issues.find(i => i.number === r1.issue) || {};
+  let r = String(it.body || '').includes('Halal : …\nHoraires : …\nPrix : …\nAdresse : …') ? true : 'le ticket ne demande pas le détail point par point';
+  if (r === true) {
+    (g.comments[r1.issue] ||= []).push({ id: ++g.cid, num: r1.issue, login: 'github-actions[bot]', body: 'Statut : vérifié\nVérifié le : 2027-03-02\n**Halal** : vérifié · 清真 sur l’enseigne (photo Dianping, 2027-03-01)\nHoraires : changé · 7 h-21 h (Amap, 2027-03-02)\nPrix : vérifié — 11 ¥ (Ctrip, 2027-03-02)\nAdresse : pas trouvé\nSources : https://www.dianping.com/shop/1 (2027-03-01)\n<!-- carnet-reponse v1 id=' + r1.id + ' ia=gpt1 -->', cree: Date.now(), updated_at: new Date().toISOString() });
+    await attendre(p, () => !lectureRep, 8000); await p.evaluate(() => actualiserReponses()); await attendre(p, () => !lectureRep, 8000);
+    const v = await p.evaluate(() => { openFiche('xian-001'); return { pts: [...document.querySelectorAll('#sheet [data-verif-points] .vpt')].map(e => e.innerText.replace(/\s+/g, ' ').trim()), tete: (document.querySelector('#sheet [data-verif-tete]') || {}).textContent || '', chg: ((document.querySelector('#sheet [data-dec-k="ouvert"] [data-ia-change]') || {}).textContent || '') }; });
+    if (v.pts.length !== 4 || !/^Halal vérifié · 清真/.test(v.pts[0]) || !/^Horaires changé · 7 h-21 h/.test(v.pts[1]) || !/^Prix vérifié · 11 ¥/.test(v.pts[2]) || !/^Adresse pas trouvé$/.test(v.pts[3])) r = 'détail : ' + JSON.stringify(v.pts);
+    else if (!/^vérifié par GPT principal le /.test(v.tete)) r = 'en tête : « ' + v.tete + ' »';
+    else if (!/^Changé selon GPT principal, le .* : 7 h-21 h/.test(v.chg)) r = 'horaires changés non signalés dans le bloc de décision : « ' + v.chg + ' »';
+  }
+  if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
+  await ctx.close(); return r;
+});
 console.log('\n' + (echecs ? echecs + ' scénario(s) en échec' : 'Tous les scénarios passent') + ' (' + bilan.length + ')');
 await browser.close();
 process.exit(echecs ? 1 : 0);
