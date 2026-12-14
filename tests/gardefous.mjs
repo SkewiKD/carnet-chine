@@ -347,6 +347,70 @@ if (LOT >= 4) {
   await ctx.close();
 }
 
+// K · tes questions halal et tes lieux (v6.8) : un « non » met le lieu « ✕ À éviter » partout et s'annule, un bilan rassurant ne change
+// jamais le statut, un partage Amap ou Dianping collé est nettoyé, un lieu à toi a ses quatre actions et « Supprimer » à part, l'export garde le bilan
+{
+  const { ctx, page } = await contexte(390, 844);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const K = await page.evaluate(async () => {
+    const att = (ms = 60) => new Promise(z => setTimeout(z, ms)), r = {}, Q = PH.cards.halal.questions;
+    const bilan = async non => { openShow('plus'); S.plus = 'questions'; S.qa = null; renderShow(); for (let i = 0; i < Q.length; i++) { qaRep(i === non ? (Q[i].good === 'yes' ? 'no' : 'yes') : Q[i].good); await att(5); } };
+    const T = [
+      ['【高德地图】老米家大雨泡馍\n地址：陕西省西安市莲湖区大皮院路125号\n电话：029-87257850\nhttps://surl.amap.com/2kXyZ', '老米家大雨泡馍', '陕西省西安市莲湖区大皮院路125号'],
+      ['我在这里：老米家大雨泡馍，地址：西安市莲湖区大皮院125号 https://surl.amap.com/abc', '老米家大雨泡馍', '西安市莲湖区大皮院125号'],
+      ['【大众点评】老米家大雨泡馍(大皮院店) 4.6分 人均¥35 莲湖区大皮院路125号 http://dpurl.cn/abc', '老米家大雨泡馍(大皮院店)', '莲湖区大皮院路125号'],
+      ['我在大众点评发现了一家很赞的商户：老米家大雨泡馍，地址：西安市莲湖区大皮院125号，快来看看吧～ http://dpurl.cn/xyz', '老米家大雨泡馍', '西安市莲湖区大皮院125号'],
+      ['清真·老陈家烩菜（东新街总店）\n地址：新城区东新街326号\n营业时间：10:00-21:30\n电话：13800000000', '清真·老陈家烩菜（东新街总店）', '新城区东新街326号'],
+    ];
+    r.collage = T.filter(([t, n, a]) => { const c = cleanPaste(t); return c.zh !== n || c.adresse !== a; }).map(([t]) => t.slice(0, 14));
+    if (cleanAdr('地址：西安市莲湖区大皮院125号  电话：029-1234567') !== '西安市莲湖区大皮院125号') r.collage.push('adresse');
+    // un lieu proposé pour manger dans une sortie, puis « non » à une question
+    const o = OUT.find(o => { const h = halalSite(o); return h && FICHES[h.id] && FICHES[h.id].h.lvl === h.lvl && !((o.meal || {}).subs || []).some(x => x.parent === h.id); });
+    const id = o && halalSite(o).id, avant = id && FICHES[id].h.lvl; r.id = id;
+    if (id) {
+      openFiche(id); await bilan(1);
+      r.verdict = !!document.querySelector('#show [data-verdict][data-rouge]') && !!document.querySelector('#show [data-hq-noter]');
+      document.querySelector('#show [data-hq-noter]').click(); await att(300);
+      r.evite = FICHES[id].h.lvl === 'evite' && !!document.querySelector('#sheet [data-dec-k="halal"] .hc.evite[data-rouge]') && !!document.querySelector('#sheet [data-hq-annuler]');
+      const h2 = halalSite(o); r.sortie = !(h2 && h2.id === id);
+      closeSheet(); ongletClic('explorer'); xVue('lieux'); await att(150);
+      const row = document.querySelector('.xrow[data-x="' + id + '"]'); r.explorer = row ? /À éviter/.test(row.textContent) : 'ligne absente';
+      const dv = document.createElement('div'); dv.innerHTML = carnetRow(id); r.carnet = !!dv.querySelector('.hc.evite');
+      openFiche(id); await att(); document.querySelector('#sheet [data-hq-annuler]').click(); await att(300);
+      r.annule = FICHES[id].h.lvl === avant && !(P.halalQ || {})[id] && !document.querySelector('#sheet [data-hq-annuler]');
+      closeSheet();
+    }
+    // bilan rassurant sur un lieu « non vérifié » : le statut ne bouge pas
+    const n = Object.keys(FICHES).find(k => FICHES[k].h.lvl === 'none' && (FICHES[k].ty || []).includes('manger'));
+    if (n) { openFiche(n); await bilan(-1); const b = document.querySelector('#show [data-hq-noter]'); if (b) { b.click(); await att(300); }
+      r.rassurant = !!b && FICHES[n].h.lvl === 'none' && /pas une preuve/.test((document.querySelector('#sheet [data-dec-k="halal"]') || {}).textContent || ''); closeSheet(); }
+    // un lieu à toi
+    openAdd(); await att(); document.querySelector('#a-paste').value = T[3][0]; fillPaste(); document.querySelector('#a-fr').value = 'Lieu test'; saveMine(); await att(300);
+    const m = P.mine[P.mine.length - 1], sh = document.querySelector('#sheet');
+    r.mine = !!m && m.zh === '老米家大雨泡馍' && m.adresse === '西安市莲湖区大皮院125号';
+    const lab = [...sh.querySelectorAll('.f-act button, .f-act a, #verif-bloc [data-verif-demande]')].map(x => x.textContent.trim());
+    r.actions = ['Montrer ce lieu', 'Y aller', "Demander à l'IA", 'Faire vérifier et compléter'].filter(t => !lab.includes(t));
+    const su = sh.querySelector('[data-act="supprimer"]'); r.supprimer = !!su && su.hasAttribute('data-danger') && !su.closest('.f-act');
+    sh.querySelector('[data-act="montrer"]').click(); await att(200); await bilan(2);
+    const bm = document.querySelector('#show [data-hq-noter]'); if (bm) { bm.click(); await att(300); }
+    r.mineEvite = !!bm && hqMine(m) === 'evite' && !!document.querySelector('#sheet [data-mine-open] .hc.evite');
+    closeSheet();
+    // export puis import : le bilan revient et s'applique
+    if (id) { P.halalQ[id] = { d: '2027-03-24', t: Date.now(), ko: 2, n: Q.length }; save(); hqApplique();
+      const e = JSON.stringify(exportObj()); delete P.halalQ[id]; save(); hqApplique(); const sans = FICHES[id].h.lvl;
+      importText(e); await att(200); r.export = sans === avant && FICHES[id].h.lvl === 'evite' && (P.halalQ[id] || {}).ko === 2; }
+    return r;
+  });
+  ok('Halal à toi : un partage Amap ou Dianping collé donne le nom et l\'adresse seuls', K.collage.length === 0, K.collage.join(' | '));
+  ok('Halal à toi : un « non » donne « ✕ À éviter » sur la fiche, dans l\'Explorer et le Carnet, et la sortie ne le propose plus pour manger', !!(K.id && K.verdict && K.evite && K.sortie && K.explorer === true && K.carnet), JSON.stringify(K).slice(0, 200));
+  ok('Halal à toi : « Annuler » rend le statut d\'avant', !!K.annule, K.id || 'aucun lieu');
+  ok('Halal à toi : un bilan rassurant ne change jamais le statut', !!K.rassurant);
+  ok('Lieu à toi : Montrer, Y aller, Demander à l\'IA, Faire vérifier et compléter ; Supprimer à part', !!(K.mine && K.actions.length === 0 && K.supprimer), K.actions.join(', '));
+  ok('Lieu à toi : un « non » le met « ✕ À éviter »', !!K.mineEvite);
+  ok('Export puis import : le bilan halal revient', !!K.export);
+  await ctx.close();
+}
+
 // F · migration : un export de la v5.44 importé ici garde statuts, tampons, dépenses et discussions
 if (ANCIENNE) {
   const { ctx, page } = await contexte();
