@@ -235,6 +235,60 @@ if (LOT >= 4) {
   ok('Cartons en paysage : texte principal entier, rien ne se chevauche', pays.length === 0, pays.slice(0, 6).join(' | '));
 }
 
+// H · un signe, un sens (v6.6) : aucun rond dessiné sans mot, ● ◐ ○ seulement pour la fiabilité ; liste Explorer en deux lignes, tri visible
+{
+  const { ctx, page } = await contexte(390, 664);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const ECRANS_S = [
+    ['préparation', () => { closeSheet(); closeShow(); setSim(null); showTab('accueil'); }],
+    ['sur place', () => { setSim('2027-03-23', '18:30'); showTab('accueil'); }],
+    ['explorer', () => { setSim(null); ongletClic('explorer'); xVue('lieux'); }],
+    ['carte', () => { xVue('carte'); S.carteAide = true; carteTeteMaj(); }],
+    ['campus', () => { showTab('npu'); }],
+    ['destination · lieux', () => { openDest('chengdu', 'lieux'); }],
+    ['ia', () => { showTab('ia'); }],
+    ['carnet', () => { showTab('carnet'); }],
+    ['fiche', () => { openFiche('xian-001'); }],
+    ['signes et sources', () => { closeSheet(); openNiveaux(); }],
+  ];
+  const pb = [];
+  for (const [nomE, fn] of ECRANS_S) {
+    try { await page.evaluate(fn); } catch (e) { pb.push(nomE + ' : ' + String(e).slice(0, 60)); continue; }
+    await attendre(350);
+    for (let pas = 0; pas < 6; pas++) {
+      const encore = await page.evaluate(pas => { const c = document.querySelector('#sheet.on') || document.querySelector('.screen.on'); if (!c) return pas === 0; const y = pas * (c.clientHeight - 80); if (pas && y >= c.scrollHeight) return false; c.scrollTop = y; return true; }, pas);
+      if (!encore) break;
+      await attendre(100);
+      const r = await page.evaluate(() => {
+        const out = [];
+        for (const e of document.querySelectorAll('#app *')) {
+          if (e.closest('svg')) continue;
+          const q = e.getBoundingClientRect(); if (!q.width || !q.height || q.bottom < 0 || q.top > innerHeight) continue;
+          const s = getComputedStyle(e);
+          const rond = q.width <= 14 && q.height <= 14 && Math.abs(q.width - q.height) < 1.5 && (s.borderTopLeftRadius.includes('%') || parseFloat(s.borderTopLeftRadius) >= q.width / 2 - .5) && !e.textContent.trim();
+          const vu = !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor) || (parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none');
+          if (rond && vu && s.visibility !== 'hidden' && s.display !== 'none') out.push('rond sans mot (' + (typeof e.className === 'string' ? e.className : e.tagName) + ')');
+          for (const n of e.childNodes) if (n.nodeType === 3 && /[●◐○◯]/.test(n.textContent)) out.push('glyphe « ' + n.textContent.trim().slice(0, 30) + ' »');
+          if (e.classList.contains('fia') && !e.textContent.trim()) out.push('rond de fiabilité sans mot');
+          const av = getComputedStyle(e, '::before'); if (av.content && av.content !== 'none' && av.content !== 'normal' && (av.borderTopLeftRadius === '50%' || /[●◐○]/.test(av.content)) && !e.classList.contains('fia')) out.push('rond dessiné hors fiabilité (' + (typeof e.className === 'string' ? e.className : e.tagName) + ' « ' + e.textContent.trim().slice(0, 20) + ' »)');
+        }
+        return out;
+      });
+      for (const x of r) pb.push(nomE + ' · ' + x);
+    }
+  }
+  ok('Un signe, un sens : aucun rond sans mot, ● ◐ ○ réservés à la fiabilité', pb.length === 0, pb.length + ' cas' + (pb.length ? ' : ' + [...new Set(pb)].slice(0, 6).join(' | ') : ''));
+  await page.evaluate(() => { closeSheet(); setSim(null); ongletClic('explorer'); xVue('lieux'); xReset(); document.querySelector('#s-explorer').scrollTop = 0; });
+  await attendre(400);
+  const L = await page.evaluate(() => { const rows = [...document.querySelectorAll('#xlist .xrow')], bas = document.querySelector('.tabbar').getBoundingClientRect().top;
+    const h = rows.map(r => r.getBoundingClientRect().height).sort((a, b) => a - b);
+    return { lieux: rows.length, mediane: Math.round(h[Math.floor(h.length / 2)] || 0), entiers: rows.filter(r => { const q = r.getBoundingClientRect(); return q.top >= 0 && q.bottom <= bas; }).length,
+      legende: !!document.querySelector('#s-explorer [data-leg]'), tri: !!document.querySelector('#s-explorer select#xs-ordre'), sansHalalEcrit: rows.filter(r => r.querySelector('.d')).length }; });
+  ok('Explorer : deux lignes par lieu (≤ 70 px, 5 lieux entiers en 390×664), sans légende', L.lieux > 100 && L.mediane <= 70 && L.entiers >= 5 && !L.legende && !L.sansHalalEcrit, JSON.stringify(L));
+  ok('Explorer : le tri est visible au-dessus de la liste', L.tri);
+  await ctx.close();
+}
+
 // F · migration : un export de la v5.44 importé ici garde statuts, tampons, dépenses et discussions
 if (ANCIENNE) {
   const { ctx, page } = await contexte();

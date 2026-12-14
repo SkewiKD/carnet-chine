@@ -126,7 +126,7 @@
 ## v6.4 : finitions
 
 - Carte : `carteTeteMaj()` construit l'encadré du haut et les boutons (`#mapBtns`) ; l'explication s'affiche à la première visite (`localStorage` « carnet-chine-carte-vu »), puis derrière « ? » (`S.carteAide`). « Me situer » (`meSituer`, `Carte.moi`) n'apparaît qu'après un test noté « ok » (`localStorage` « carnet-chine-me-situer » : ok ou decale, `moiReponse`). La position GPS (WGS-84) est projetée avec `CARTE.origin`, `CARTE.k`, `CARTE.q` ; hors du cadre, rien n'est dessiné.
-- Légende des points : `LEG_HTML`, en tête des listes qui en ont (Explorer, `openListe`, lieux des destinations).
+- Légende des points : `LEG_HTML`, en tête des listes qui en ont (Explorer, `openListe`, lieux des destinations). Retirée en v6.6 (voir plus bas).
 - Import : `importText(texte, 'texte' | 'fichier')` adapte le message ; le résumé cite toujours les dépenses.
 - Version : `version.json` (écrit par le script de version) est lu par `verifierMaj` ; la page entière n'est relue que s'il manque.
 - `tests/gardefous.mjs` (LOT 4) : débordement et chevauchements à 320, 375, 390 et 430 px, cartons en paysage.
@@ -152,3 +152,11 @@
 - Jeton refusé : toute réponse 401 de GitHub est notée (`carnet-chine-github-contact`, champ `refus`) et effacée par le premier succès ou un changement de dépôt ou de jeton. Une demande « à confirmer » est revérifiée tout de suite, en lecture seule : trouvée, elle est confirmée sans attendre ; absente avant la fin du délai, on attend sans renvoyer.
 - Délai de première réponse par IA : médiane, sur ce téléphone, entre l'envoi (`r.te`, nouveau champ des messages envoyés) et le premier commentaire `carnet-reponse` qui porte l'identifiant de la demande.
 - « Demander à l'IA » (`demanderIA(texte, fiche)`) préremplit la discussion en cours, sans rien envoyer. Tests : `tests/ia-coupures.mjs`, scénarios 29 à 32 (32 en tout) ; `SEUL=29,30` ne rejoue que ces scénarios.
+
+## v6.6 : lot 3 de l'audit (signes, listes, carte)
+
+- Un signe, un sens : le rond (`.fia`, dessiné en CSS ; `.fia.c` plein, `.fia.e` à moitié, `.fia` ou `.fia.i` vide) ne dit que la fiabilité, et il est toujours suivi de son mot (confirmé, envisagé, simple idée, ou la règle). `FIA` passe du niveau à la classe, `FIA_MOT` du mot à la classe ; `semMark(r)` sert aux marques de la semaine. Ne pas remettre de rond ailleurs : le halal s'écrit avec `hTag(lvl)` (`HTAG` : « 清真 confirmé », « 清真 probable », « halal non vérifié », « non adapté »), l'ouverture avec `.ouv.on`, `.ouv.maybe` ou `.ouv.off` (« ouvert jusqu'à… »), une vérification demandée par un mot. Les étoiles passent par `starsHTML(s)`, lues « incontournable, 3 étoiles sur 3, avis de Claude ».
+- Page « Signes et sources » (`openNiveaux`, ex « Comment lire les fiches ») : fiabilité, halal, ouverture, ★, mentions grises, symboles de la carte, GCJ-02 / WGS-84 et position du campus, licence OSM, sources.
+- Explorer : deux lignes par lieu (`xRow`) : le nom court, puis halal écrit, station (`xStation`, coupée à la première virgule), distance, prix et ★. Les noms courts sont dans `NOMC` (ligne longue juste avant `TXU`) et passent par `nomListe(id, f)` : `NOMC`, sinon `SHORT.nom`, sinon l'accroche. `SHORT.nom` reste le nom des sorties. Un nouveau lieu sans nom court affiche son accroche : lui en écrire un, assez court pour tenir sur une ligne à 375 px. Le tri est au-dessus de la liste (`xTriHTML`, sélecteur `#xs-ordre` : recommandés ou près d'une station) et n'est plus dans la feuille des filtres.
+- Carte : titre « Lieux par station de métro » (`[data-carte-titre]`) ; légende de 3 symboles (`LEG_SVG`, `LEG_MOTS`, `carteLegHTML`) derrière « ? » et dans « Signes et sources » ; les adresses relevées (`nPunaises()`) ont une punaise. Le « ≈ » du sceau est retiré ; son étiquette lue dit « N lieux posés à cette station ».
+- Tests : `tests/gardefous.mjs`, section H. Sur 10 écrans en 390 × 664 : aucun petit rond sans texte, aucun ● ◐ ○ dans le texte, aucun `.fia` sans mot, aucun `::before` rond hors de `.fia`. Explorer : 169 lieux, médiane ≤ 70 px par lieu, au moins 5 lieux entiers à l'écran, pas de légende, tri visible.

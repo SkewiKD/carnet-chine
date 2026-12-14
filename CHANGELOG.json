@@ -2,6 +2,20 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "6.6.0",
+   "date": "2026-12-14",
+   "modifie": [
+    "Un signe, un sens : le rond (plein, à moitié ou vide) ne dit plus que la fiabilité, toujours suivi de son mot (confirmé, envisagé, simple idée, ta règle). Le halal s'écrit en toutes lettres (« 清真 confirmé », « 清真 probable », « halal non vérifié »), l'ouverture aussi (« ouvert jusqu'à 21 h »).",
+    "Explorer : chaque lieu tient sur deux lignes, le nom court puis halal, station, prix et ★ ; cinq lieux entiers tiennent à l'écran au lieu d'un. Le tri est écrit au-dessus de la liste (recommandés, ou près d'une station) et la légende disparaît. Le nom chinois reste dans la fiche.",
+    "Carte de Xi'an : elle s'annonce « Lieux par station de métro », montre d'une punaise les adresses relevées, et sa légende tient en 3 signes derrière « ? ».",
+    "« Comment lire les fiches » devient « Signes et sources » : fiabilité, halal, ouverture, ★, signes de la carte, et les détails techniques des coordonnées (GCJ-02, WGS-84).",
+    "Les ★ sont lues « incontournable, 3 étoiles sur 3, avis de Claude » par la lecture d'écran.",
+    "Tests : de nouveaux garde-fous refusent un rond sans mot et vérifient la liste en deux lignes."
+   ],
+   "trouve": [],
+   "remarques": []
+  },
+  {
    "version": "6.5.0",
    "date": "2026-12-14",
    "modifie": [
