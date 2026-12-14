@@ -54,7 +54,7 @@ function fauxGitHub() {
     }
     if (m === 'GET' && p === `/repos/${REPO}/issues/comments`) {
       const L = Object.values(g.comments).flat().sort((a, b) => b.cree - a.cree || b.id - a.id);
-      return json(200, L.map(c => ({ id: c.id, body: c.body, issue_url: `https://api.github.com/repos/${REPO}/issues/${c.num}`, user: { login: REPO.split('/')[0] }, created_at: c.updated_at, updated_at: c.updated_at })));
+      return json(200, L.map(c => ({ id: c.id, body: c.body, issue_url: `https://api.github.com/repos/${REPO}/issues/${c.num}`, user: { login: c.login || REPO.split('/')[0] }, created_at: c.updated_at, updated_at: c.updated_at })));
     }
     if (m === 'DELETE' && (mm = p.match(new RegExp(`^/repos/${REPO}/issues/comments/(\\d+)$`)))) {
       g.suppr = (g.suppr || 0) + 1;
@@ -280,6 +280,43 @@ await scenario('25. Le navigateur renvoie de lui-même une ouverture coupée : l
   else if (ouverts().length !== 1 || ouverts()[0].number !== r1.issue) r = 'tickets ouverts : ' + ouverts().map(i => i.number).join(',') + ', connu de l\'app : ' + r1.issue;
   else if ((await etats(p)).length !== 1 || (await etats(p))[0].etat !== 'envoyee') r = 'état de l\'app : ' + JSON.stringify(await etats(p));
   if (r === true) { await p.evaluate(() => actualiserReponses()); await p.waitForTimeout(800); if (g.fermes !== 1) r = g.fermes + ' fermetures au lieu de 1'; }
+  if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
+  await ctx.close(); return r;
+});
+await scenario('26. Premier message écrit avant le réglage GitHub : il reste à l\'écran, puis sa réponse s\'affiche', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx, false);
+  const T = 'Premier message sans réglage';
+  await ecrire(p, T);
+  const visible = () => p.evaluate(t => { const l = document.querySelector('#rq-liste'); return !!l && l.innerText.includes(t) && !l.querySelector('[data-disc-vide]'); }, T);
+  if (!(await visible())) { await ctx.close(); return 'bulle absente avant le réglage'; }
+  await p.evaluate(() => openReglagesGH());
+  await p.fill('#gh-repo', REPO); await p.fill('#gh-jeton', JETON);
+  await p.click('[data-gh-save]');
+  await attendre(p, toutEnvoye);
+  await p.evaluate(() => closeSheet()); await p.waitForTimeout(300);
+  let r = true;
+  const L = await etats(p);
+  if (L.length !== 1 || L[0].etat !== 'envoyee' || compter(g, L[0].id) !== 1) r = 'envoi : ' + JSON.stringify(L);
+  else if (!(await p.evaluate(id => { const o = discCourante(); return !!o && o.id === id && P.fil === o.issue; }, L[0].id))) r = 'la discussion affichée n\'est plus celle du message';
+  else if (!(await visible())) r = 'bulle absente après le réglage';
+  if (r === true) { await p.evaluate(() => showTab('accueil')); await p.waitForTimeout(200); await p.evaluate(() => showTab('ia')); await p.waitForTimeout(300); if (!(await visible())) r = 'bulle absente après un changement d\'onglet'; }
+  if (r === true) {
+    const id = L[0].id, num = L[0].issue;
+    (g.comments[num] ||= []).push({ id: ++g.cid, num, login: 'github-actions[bot]', body: 'Réponse du robot de test\n<!-- carnet-reponse v1 id=' + id + ' ia=gpt1 -->', cree: Date.now(), updated_at: new Date().toISOString() });
+    await p.evaluate(() => actualiserReponses());
+    if (!(await attendre(p, () => (document.querySelector('#rq-liste')?.innerText || '').includes('Réponse du robot de test'), 8000))) r = 'réponse non affichée sans rouvrir la discussion';
+    else if (!(await visible())) r = 'question absente à côté de la réponse';
+  }
+  if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
+  await ctx.close(); return r;
+});
+await scenario('27. Changement de dépôt : une discussion déjà envoyée ne suit pas dans le nouveau dépôt', async () => {
+  const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
+  await ecrire(p, 'Discussion dans le premier dépôt'); await attendre(p, toutEnvoye);
+  await p.evaluate(() => openReglagesGH());
+  await p.fill('#gh-repo', 'test/autre-depot'); await p.click('[data-gh-save]'); await p.waitForTimeout(400);
+  const etat = await p.evaluate(() => ({ fil: P.fil ?? null, disc: P.disc ?? null, cour: !!discCourante() }));
+  let r = etat.fil === null && etat.disc === null && !etat.cour ? true : 'discussion gardée : ' + JSON.stringify(etat);
   if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
   await ctx.close(); return r;
 });

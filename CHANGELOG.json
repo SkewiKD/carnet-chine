@@ -2,6 +2,19 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "6.4.2",
+   "date": "2026-12-14",
+   "modifie": [
+    "Discussion IA : un premier message écrit avant de régler GitHub reste à l'écran une fois le réglage fait, puis sa réponse s'affiche dans la même discussion, sans passer par « Historique ». 27 scénarios testés.",
+    "Explorer : le chiffre sans légende qui apparaissait dans les lignes de la liste a disparu.",
+    "Aujourd'hui : « Rentrer » et les boutons forment un seul pied de carte ; plus aucune ligne ne passe à moitié dessous. L'explication « Comment je choisis » vient juste avant.",
+    "Mêmes mots partout pour l'IA : « Demander à l'IA », « Faire vérifier », « Actualiser », « Oublier le dépôt et le jeton », « Demande de vérification envoyée ». « Envoyer » paraît grisé tant que le champ est vide.",
+    "Finitions : marges égales dans « Envie », « Plus tard » et « Pas pour moi » ; bordure des champs plus visible ; noms lus par VoiceOver corrigés (Montrer, Tamponner, fichier d'import)."
+   ],
+   "trouve": [],
+   "remarques": []
+  },
+  {
    "version": "6.4.1",
    "date": "2026-12-13",
    "modifie": [
