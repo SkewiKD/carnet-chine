@@ -2,6 +2,21 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "6.9.0",
+   "date": "2026-12-14",
+   "modifie": [
+    "Aujourd'hui, avant le départ : le titre compte les jours, « Xi'an dans 76 jours ». Juste dessous, « date à confirmer » reste tant que tu n'as pas coché « Dates confirmées ».",
+    "Une barre « Demander à l'IA… » sur Aujourd'hui : elle ouvre la discussion, saisie prête. Rien ne part sans « Envoyer ».",
+    "Rentrer avant minuit, d'où que tu partes : « sois au métro Guoji Yixue Zhongxin 西安国际医学中心 avant 23 h 15 », puis DiDi (estimation). Les stations connues deviennent des repères. Sur le campus, le carton Rentrer, Aujourd'hui et le repère.",
+    "Ma vie à NPU : dans chaque rubrique, la réponse vient en premier, en gras ; détails et sources sont repliés.",
+    "Depuis Aujourd'hui, « Ma vie à NPU » et les idées de week-end s'ouvrent sans quitter l'onglet ; « ‹ Aujourd'hui » te ramène là où tu étais.",
+    "Corrigé : dans la liste des voyages, le nom latin s'ajoutait aux grands caractères (« Chengdu 成都 ») et débordait sur le nom.",
+    "Tests : 7 nouveaux garde-fous."
+   ],
+   "trouve": [],
+   "remarques": []
+  },
+  {
    "version": "6.8.0",
    "date": "2026-12-14",
    "modifie": [

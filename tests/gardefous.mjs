@@ -54,6 +54,7 @@ const ECRANS = [
   ['budget', () => { closeSheet(); openBudget(); }],
   ['réglages', () => { closeSheet(); openSettings(); }],
   ['ia et github', () => { closeSheet(); openReglagesGH(); }],
+  ['week-ends depuis aujourd\'hui', () => { closeSheet(); closeShow(); showTab('accueil'); depuisAccueil('guides'); }],
   ['aperçu de mars', () => { closeSheet(); closeShow(); showTab('accueil'); setSim('2027-03-23', '18:30'); }],
 ];
 const ROUGE_PERMIS = '.h1 em, .em, .stamp, .sceau, .stp, .tamp, .sbtn.on.envie, .visite, .cover .seal-big, .item.danger, .btn.efface, [data-danger], [data-rouge], .osm';
@@ -192,6 +193,7 @@ if (LOT >= 4) {
     ['explorer', () => { showTab('explorer'); }],
     ['guides', () => { showTab('guides'); }],
     ['campus', () => { showTab('npu'); }],
+    ['week-ends depuis aujourd\'hui', () => { showTab('accueil'); depuisAccueil('guides'); }],
     ['destination · programme', () => { openDest('chengdu'); }],
     ['destination · à réserver', () => { destO('resa'); }],
     ['destination · lieux', () => { openDest('pekin', 'lieux'); }],
@@ -408,6 +410,64 @@ if (LOT >= 4) {
   ok('Lieu à toi : Montrer, Y aller, Demander à l\'IA, Faire vérifier et compléter ; Supprimer à part', !!(K.mine && K.actions.length === 0 && K.supprimer), K.actions.join(', '));
   ok('Lieu à toi : un « non » le met « ✕ À éviter »', !!K.mineEvite);
   ok('Export puis import : le bilan halal revient', !!K.export);
+  await ctx.close();
+}
+
+// L · lot 5 (v6.9) : « Xi'an dans N jours » et « date à confirmer », une barre « Demander à l'IA… » sans suggestion et qui n'envoie rien,
+// campus et week-ends ouverts depuis Aujourd'hui sans changer d'onglet (retour « ‹ Aujourd'hui » à la même place), Explorer inchangé,
+// règle du retour sans point de départ supposé, campus « réponse d'abord », grands caractères des destinations sans lettres latines
+{
+  const { ctx, page, externes } = await contexte(390, 844);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const n0 = externes.length;
+  const L = await page.evaluate(async () => {
+    const att = (ms = 150) => new Promise(z => setTimeout(z, ms)), r = {}, txt = e => (e ? e.innerText || e.textContent : '').replace(/\s+/g, ' ');
+    const et = () => ({ tab: S.tab, on: [...document.querySelectorAll('.tab[data-tab].on')].map(b => b.dataset.tab).join(','), back: ((document.querySelector('#s-' + S.tab + ' .backlink') || {}).textContent || '').trim() });
+    closeSheet(); closeShow(); setSim(null); showTab('accueil'); await att();
+    r.titre = /^Xi'an dans \d+ jours?$/.test(document.querySelector('#s-accueil h1').textContent);
+    r.date = sejourDe().ok || /date à confirmer/.test(document.querySelector('[data-sejour]').textContent);
+    const b = document.querySelectorAll('#s-accueil [data-ia-barre]'); r.barre = b.length === 1 && b[0].textContent.trim() === "Demander à l'IA…";
+    r.sugg = document.querySelectorAll('#s-accueil .pill:not(.ap-pill), #s-accueil .ia-sugg').length;
+    const d0 = JSON.stringify([P.disc || null, P.fil || null]);
+    b[0].click(); await att(300);
+    r.ia = S.tab === 'ia' && !!document.activeElement && document.activeElement.id === 'rq-texte' && JSON.stringify([P.disc || null, P.fil || null]) === d0;
+    ongletClic('accueil'); await att();
+    const sc = document.querySelector('#s-accueil'); sc.scrollTop = 400; await att(); const y0 = sc.scrollTop;
+    document.querySelector('[data-acc-lien="campus"]').click(); await att();
+    const e1 = et(); r.campus = e1.tab === 'npu' && e1.on === 'accueil' && e1.back === "Aujourd'hui";
+    document.querySelector('#s-npu [data-retour-accueil]').click(); await att();
+    r.retour = S.tab === 'accueil' && et().on === 'accueil' && Math.abs(sc.scrollTop - y0) <= 2;
+    document.querySelector('[data-acc-lien="voyages"]').click(); await att();
+    const e2 = et(); r.zz = [...document.querySelectorAll('#s-guides .dest .zz')].map(e => e.textContent).filter(t => /[A-Za-z]/.test(t));
+    document.querySelector('#s-guides [data-dest="chengdu"]').click(); await att(250); const e3 = et();
+    r.weekends = e2.tab === 'guides' && e2.on === 'accueil' && e2.back === "Aujourd'hui" && e3.tab === 'voyages' && e3.on === 'accueil' && e3.back === 'Week-ends et voyages';
+    ongletClic('explorer'); xVue('guides'); await att(); document.querySelector('#s-guides [data-guide="campus"]').click(); await att();
+    const e4 = et(); r.explorer = e4.tab === 'npu' && e4.on === 'explorer' && e4.back === 'Guides';
+    // règle du retour : la gare d'arrivée et son heure, jamais un départ supposé de Zhonglou
+    const T = {}, gare = '西安国际医学中心';
+    setSim('2027-03-24', '22:00'); showTab('npu'); npuVa(null); await att(250); T.maintenant = txt(document.querySelector('#s-npu [data-npu-now] .npu-rm'));
+    npuVa('transports'); await att(250); T.campus = txt(document.querySelector('#s-npu [data-item="retour"]'));
+    showTab('accueil'); await att(250); T.aujourdhui = txt(document.querySelector('#s-accueil [data-rentrer]'));
+    setSim('2027-03-24', '21:00'); openShow('campus'); await att(300); T.carton = txt(document.querySelector('#show [data-pour-toi]'));
+    closeShow(); openReperes('xian-rentrer'); await att(300); T.repere = txt(document.querySelector('#sheet [data-rm]')); closeSheet();
+    r.rm = Object.entries(T).filter(([k, t]) => !t.includes(gare) || !/avant 23 h 15/.test(t) || /pars (de |vers )?(Zhonglou|钟楼)/i.test(t)).map(([k, t]) => k + ' : ' + t.slice(0, 70));
+    // campus : la réponse d'abord, les sources repliées
+    setSim(null); showTab('npu'); const sansRep = [], srcVisible = [];
+    for (const rb of NPU_D.rub) { npuVa(rb.id); await att(60);
+      document.querySelectorAll('#s-npu .npu-list > li[data-item]').forEach(li => { if (li.querySelector('.npu-q') && !li.querySelector('.npu-rep')) sansRep.push(rb.id + '/' + li.dataset.item);
+        const vis = [...li.querySelectorAll('.npu-tx')].filter(x => !x.closest('details')).map(x => x.textContent).join(' ');
+        if (/Source\s*:/.test(vis)) srcVisible.push(rb.id + '/' + li.dataset.item); }); }
+    r.sansRep = sansRep; r.srcVisible = srcVisible;
+    npuVa(null); ongletClic('accueil');
+    return r;
+  });
+  ok('Aujourd\'hui : « Xi\'an dans N jours », « date à confirmer » tant que les dates ne sont pas confirmées', !!(L.titre && L.date));
+  ok('Aujourd\'hui : une barre « Demander à l\'IA… », sans question suggérée ; elle ouvre la saisie et n\'envoie rien', !!(L.barre && L.sugg === 0 && L.ia) && externes.length === n0, JSON.stringify({ barre: L.barre, sugg: L.sugg, ia: L.ia }));
+  ok('Depuis Aujourd\'hui : le campus et les week-ends restent dans Aujourd\'hui, retour « ‹ Aujourd\'hui » à la même place', !!(L.campus && L.retour && L.weekends), JSON.stringify({ campus: L.campus, retour: L.retour, weekends: L.weekends }));
+  ok('Depuis Explorer : Ma vie à NPU garde Explorer et « ‹ Guides »', !!L.explorer);
+  ok('Retour avant minuit : la gare 西安国际医学中心 et « avant 23 h 15 », sans départ supposé de Zhonglou', L.rm.length === 0, L.rm.join(' | '));
+  ok('Campus : chaque élément commence par sa réponse, les sources restent repliées', L.sansRep.length === 0 && L.srcVisible.length === 0, L.sansRep.concat(L.srcVisible).slice(0, 6).join(', '));
+  ok('Destinations : les grands caractères restent sans lettres latines', L.zz.length === 0, L.zz.join(', '));
   await ctx.close();
 }
 
