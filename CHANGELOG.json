@@ -2,6 +2,14 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "6.11.0",
+   "date": "2026-12-17",
+   "modifie": [
+    "IA › Qui répond ? : Claude peut répondre avec ton abonnement Max ou avec tes crédits API. Trois choix : Max puis crédits API si Max ne peut pas (quota atteint), Max seulement, crédits API seulement. Gardé sur ce téléphone.",
+    "Une réponse venue des crédits API porte le nom « Claude (crédits API) » et son coût estimé. « Qui répond ? » affiche les dépenses du mois et une estimation du nombre de réponses restantes."
+   ]
+  },
+  {
    "version": "6.10.0",
    "date": "2026-12-14",
    "modifie": [
