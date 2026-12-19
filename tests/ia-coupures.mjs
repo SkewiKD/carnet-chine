@@ -376,9 +376,9 @@ await scenario('30. Erreur d\'une IA : une seule bulle, avec les actions de seco
   if (r === true && p.erreurs.length) r = 'erreurs JS : ' + p.erreurs.join(' | ');
   await ctx.close(); return r;
 });
-await scenario('31. Pastille du bouton IA en haut : seulement les réponses non lues, avec leur nombre', async () => {
+await scenario('31. Pastille de l’onglet IA : seulement les réponses non lues, avec leur nombre', async () => {
   const g = fauxGitHub(); const ctx = await contexte(g), p = await ouvrir(ctx);
-  const pastille = () => p.evaluate(() => { const b = document.querySelector('#iaHaut .tab-pt'); return { vue: getComputedStyle(b).display !== 'none', txt: b.textContent, aria: document.querySelector('#iaHaut').getAttribute('aria-label') }; });
+  const pastille = () => p.evaluate(() => { const b = document.querySelector('.tab[data-tab=ia] .tab-pt'); return { vue: getComputedStyle(b).display !== 'none', txt: b.textContent, aria: document.querySelector('.tab[data-tab=ia]').getAttribute('aria-label') }; });
   await p.evaluate(() => showTab('accueil')); await p.waitForTimeout(200);
   let a = await pastille(), r = a.vue ? 'pastille au premier lancement : ' + JSON.stringify(a) : true;
   if (r === true) {
@@ -406,7 +406,7 @@ await scenario('32. « Demander à l\'IA » : recherche vide, campus et carte pr
     if (!ok || !/Comment rentrer au campus de Chang’an/.test(t) || !j) r = 'campus : ' + JSON.stringify({ ok, t, j });
   }
   if (r === true) {
-    await p.evaluate(() => showTab('carte')); await p.waitForTimeout(600);
+    await p.evaluate(() => { S.station = '钟楼'; showTab('carte'); }); await p.waitForTimeout(600);   // depuis la v7.2 aucune station n'est choisie d'office
     const ok = await p.evaluate(() => { const b = document.querySelector('[data-ia-sugg="carte"] .pill'); if (b) b.click(); return !!b; });
     await p.waitForTimeout(300); const t = await texte();
     if (!ok || !/Un resto 清真 ouvert maintenant près de la station/.test(t)) r = 'carte : ' + JSON.stringify({ ok, t });

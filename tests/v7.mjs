@@ -34,11 +34,11 @@ ok('Ta photo reste sur le téléphone : affichée, absente de l\'export', mp.moi
 
 // 1. Barre d'onglets
 const tabs = await page.evaluate(() => [...document.querySelectorAll('.tabbar .tab')].map(b => b.dataset.tab || 'montrer'));
-ok('Barre : Aujourd\'hui, Semaine, Montrer, Explorer, Carnet', JSON.stringify(tabs) === JSON.stringify(['accueil', 'semaine', 'montrer', 'explorer', 'carnet']), tabs.join(','));
-const ia = await page.evaluate(async () => { const b = document.querySelector('#iaHaut'), vu = b && getComputedStyle(b).display !== 'none';
-  b.click(); await new Promise(z => setTimeout(z, 250)); const dans = S.tab === 'ia' && getComputedStyle(b).display === 'none';
-  document.querySelector('[data-ia-retour]').click(); await new Promise(z => setTimeout(z, 250)); return { vu, dans, retour: S.tab }; });
-ok('IA : bouton en haut, plein écran, retour vers l\'onglet d\'avant', ia.vu && ia.dans && ia.retour === 'accueil', JSON.stringify(ia));
+ok('Barre comme en v6.11 : Aujourd\'hui, Explorer, Montrer, IA, Carnet (plus d\'onglet Semaine)', JSON.stringify(tabs) === JSON.stringify(['accueil', 'explorer', 'montrer', 'ia', 'carnet']), tabs.join(','));
+const ia = await page.evaluate(async () => { const haut = !!document.querySelector('#iaHaut'); document.querySelector('.tab[data-tab=ia]').click(); await new Promise(z => setTimeout(z, 250));
+  const dans = S.tab === 'ia'; openFiche('xian-002'); await new Promise(z => setTimeout(z, 250)); const planif = [...document.querySelectorAll('[data-planifier]')].length; closeSheet(); showTab('accueil');
+  return { haut, dans, planif, planifAcc: document.querySelectorAll('#s-accueil [data-planifier]').length }; });
+ok('IA dans la barre du bas, plus de bouton en haut ; plus de bouton « Planifier »', !ia.haut && ia.dans && !ia.planif && !ia.planifAcc, JSON.stringify(ia));
 const nv = await page.evaluate(async () => { const avant = [...document.querySelectorAll('#s-ia [data-iavue]')].map(b => b.dataset.iavue); openVersion(); await new Promise(z => setTimeout(z, 200));
   const classique = !!document.querySelector('#sheet [data-classique]'); const b = [...document.querySelectorAll('#sheet .item')].find(x => /Nouveautés/.test(x.textContent)); b.click(); await new Promise(z => setTimeout(z, 250));
   const r = { vues: avant, sheet: !!document.querySelector('#sheet .nv'), classique }; closeSheet(); return r; });
@@ -52,7 +52,7 @@ const mo = await page.evaluate(async () => { openShow('halal'); const t = [...do
   closeShow(); return { t, q, l, vtc, deb }; });
 ok('Montrer : 清真 · Questions · Lieu · VTC · Rentrer · Phrases, chacun d\'un geste, rien ne déborde', mo.t.length === 5 && mo.q && mo.l && mo.vtc && mo.deb.length === 0, JSON.stringify(mo));
 
-// 3. Ma semaine : épingler, vérifications, retirer, annuler
+// 3. Données de l'ancienne « Ma semaine » (onglet retiré en v7.3) : toujours lues, exportées et fusionnées, vérifications, retirer, annuler
 const se = await page.evaluate(async () => { const T = todayISO(), id = 'xian-002';
   openPlanifier('f', id); await new Promise(z => setTimeout(z, 200)); const k = [...document.querySelectorAll('#sheet [data-pj-k] li')].map(x => x.textContent);
   document.querySelector('#sheet [data-pj-ok]').click(); await new Promise(z => setTimeout(z, 200));
