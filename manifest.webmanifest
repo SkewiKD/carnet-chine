@@ -5,8 +5,7 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#F3EDE1",
- "theme_color": "#F3EDE1",
+ "background_color": "#F5F0E6",
  "description": "Carnet de lieux en Chine, hors connexion : Xi'an, voyages, halal, cartons à montrer. Questions à l'IA quand le réseau passe.",
  "icons": [
   {
