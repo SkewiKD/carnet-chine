@@ -18,6 +18,20 @@ const page = await ctx.newPage(); const erreurs = []; page.on('pageerror', e => 
 await page.goto(BASE, { waitUntil: 'load' }); await page.waitForTimeout(1000);
 const att = ms => page.waitForTimeout(ms || 200);
 
+// Photos : le dossier photos/ ne contient que les photos libres listées dans PHOTOS (jamais tes photos perso),
+// et tes photos (IndexedDB) ne partent ni dans l'export ni dans la sauvegarde GitHub.
+{ const fs = require('fs'), path = require('path'); const dir = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'photos');
+  const surDisque = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => !f.startsWith('.')) : [];
+  const listees = await page.evaluate(() => Object.values(PHOTOS).map(p => p.f));
+  const enTrop = surDisque.filter(f => !listees.includes(f)), manquent = listees.filter(f => !surDisque.includes(f));
+  const sansCredit = await page.evaluate(() => Object.entries(PHOTOS).filter(([k, p]) => !p.a || !p.l || !p.u || !/^(CC|Public|PD)/.test(p.l)).map(([k]) => k));
+  ok('Photos du dépôt : uniquement les photos libres listées et créditées (aucune photo perso)', !enTrop.length && !manquent.length && !sansCredit.length, JSON.stringify({ enTrop, manquent, sansCredit })); }
+const mp = await page.evaluate(async () => { const c = document.createElement('canvas'); c.width = 40; c.height = 30; c.getContext('2d').fillRect(0, 0, 40, 30);
+  const b = await new Promise(z => c.toBlob(z, 'image/jpeg')); await lphMettre('xian-003', b); await lphCharger();
+  const info = lphInfo('xian-003'); const ex = JSON.stringify(exportObj());
+  return { moi: !!(info && info.moi), fuite: /blob:|data:image|carnet-chine-photos-lieux/.test(ex) }; });
+ok('Ta photo reste sur le téléphone : affichée, absente de l\'export', mp.moi && !mp.fuite, JSON.stringify(mp));
+
 // 1. Barre d'onglets
 const tabs = await page.evaluate(() => [...document.querySelectorAll('.tabbar .tab')].map(b => b.dataset.tab || 'montrer'));
 ok('Barre : Aujourd\'hui, Semaine, Montrer, Explorer, Carnet', JSON.stringify(tabs) === JSON.stringify(['accueil', 'semaine', 'montrer', 'explorer', 'carnet']), tabs.join(','));
@@ -95,7 +109,7 @@ ok('Sauvegarde : rien n\'est envoyé vers un dépôt public, et elle se désacti
 prive = true;
 const sv2 = await page.evaluate(async () => { sauvMettre({ on: true, prive: '', err: '' }); const a = await sauvGitHub(true); const b = await sauvGitHub(false); return { a, b }; });
 const contenu = ecrit ? JSON.parse(Buffer.from(ecrit, 'base64').toString('utf8')) : null;
-ok('Sauvegarde : écrite dans le dépôt privé, une seule fois tant que rien ne change, sans le jeton', sv2.a.ok && sv2.b.t === 'déjà à jour' && !!contenu && !!contenu.plan && !JSON.stringify(contenu).includes('"jeton"'), JSON.stringify(sv2));
+ok('Sauvegarde : écrite dans le dépôt privé, une seule fois tant que rien ne change, sans le jeton', sv2.a.ok && sv2.b.t === 'déjà à jour' && !!contenu && !!contenu.plan && !JSON.stringify(contenu).includes('"jeton"') && !/blob:|data:image/.test(JSON.stringify(contenu)), JSON.stringify(sv2));
 const rs = await page.evaluate(async () => { const T = todayISO(); P.plan = {}; P.statuts = {}; save(); await sauvRestaurer(); return { plan: Object.keys(P.plan).length, envie: statutOf('xian-003') }; });
 ok('Restaurer depuis GitHub : le carnet revient (fusion)', rs.plan >= 1 && rs.envie === 'envie', JSON.stringify(rs));
 

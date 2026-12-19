@@ -28,7 +28,7 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
   const { ctx, page, externes, erreurs } = await contexte();
   await page.goto(BASE, { waitUntil: 'load' }); await attendre(1500);
   const poids = (await (await page.request.get(BASE + 'index.html')).body()).length;
-  ok('Poids de index.html ≤ 1,95 Mo', poids <= 1950000, (poids / 1e6).toFixed(3) + ' Mo');
+  ok('Poids de index.html ≤ 2,2 Mo (v7.1 : la taille n\'est plus une contrainte, garde-fou contre un fichier gonflé par erreur)', poids <= 2200000, (poids / 1e6).toFixed(3) + ' Mo');
   ok('Aucune erreur au chargement', erreurs.length === 0, erreurs.slice(0, 3).join(' | '));
   ok('Aucune requête externe au chargement', externes.length === 0, externes.slice(0, 3).join(' | '));
   await ctx.close();
@@ -57,7 +57,7 @@ const ECRANS = [
   ['week-ends depuis aujourd\'hui', () => { closeSheet(); closeShow(); showTab('accueil'); depuisAccueil('guides'); }],
   ['aperçu de mars', () => { closeSheet(); closeShow(); showTab('accueil'); setSim('2027-03-23', '18:30'); }],
 ];
-const ROUGE_PERMIS = '.h1 em, .em, .stamp, .sceau, .stp, .tamp, .sbtn.on.envie, .visite, .cover .seal-big, .item.danger, .btn.efface, [data-danger], [data-rouge], .osm';
+const ROUGE_PERMIS = '.btn.primary, .tab.on, .ph-vide, .h1 em, .em, .stamp, .sceau, .stp, .tamp, .sbtn.on.envie, .visite, .cover .seal-big, .item.danger, .btn.efface, [data-danger], [data-rouge], .osm';
 async function scan(page, theme) {
   return page.evaluate(({ theme, ROUGE_PERMIS }) => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -67,7 +67,7 @@ async function scan(page, theme) {
     const fond = el => { let couches = []; for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c && c.a > 0) { couches.push(c); if (c.a >= .99) break; } } let r = { r: 255, g: 255, b: 255 }; for (const c of couches.reverse()) r = { r: c.r * c.a + r.r * (1 - c.a), g: c.g * c.a + r.g * (1 - c.a), b: c.b * c.a + r.b * (1 - c.a) }; return r; };
     const sceau = rgb(getComputedStyle(document.documentElement).getPropertyValue('--seal').trim().replace(/^#(..)(..)(..)$/, (m, a, b, c) => `rgb(${parseInt(a, 16)},${parseInt(b, 16)},${parseInt(c, 16)})`));
     const memeCouleur = (a, b) => a && b && a.a > .5 && Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) < 12;
-    const tailles = new Set([13, 15, 17, 20, 28, 34]), rayons = new Set([0, 8, 14, 999]);
+    const tailles = new Set([13, 15, 17, 20, 28, 34, 38]), rayons = new Set([0, 8, 14, 18, 999]);   // v7.1 : titres de 38, cartes de 18
     const pb = { taille: [], rayon: [], rouge: [], contraste: [], chevauche: [] };
     const nom = e => (e.id ? '#' + e.id : e.tagName.toLowerCase()) + (e.classList.length ? '.' + [...e.classList].slice(0, 2).join('.') : '') + ' « ' + (e.textContent || '').trim().slice(0, 24) + ' »';
     const opaciteEff = e => { let o = 1; for (let x = e; x && x !== document.documentElement; x = x.parentElement) o *= parseFloat(getComputedStyle(x).opacity); return o; };
@@ -77,7 +77,7 @@ async function scan(page, theme) {
       const s = getComputedStyle(e), texte = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
       if (texte) {
         const t = Math.round(px(s.fontSize)), dansCarton = !!e.closest('#show'), onglet = !!e.closest('.tabbar');
-        const permis = tailles.has(t) || (onglet && t === 12) || (dansCarton && [40, 150].includes(t));
+        const permis = tailles.has(t) || (onglet && t === 12) || (dansCarton && [40, 150].includes(t)) || !!e.closest('.ph-vide');   // v7.1 : caractères décoratifs à la place d'une photo
         if (!permis) pb.taille.push(t + ' px ' + nom(e));
         const c = rgb(s.color), f = fond(e); if (c) { const L1 = lum(c), L2 = lum(f); const ratio = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05); const grand = t >= 24 || (t >= 18.6 && +s.fontWeight >= 600); if (ratio < (grand ? 3 : 4.5) && c.a > .5) pb.contraste.push(ratio.toFixed(2) + ' ' + nom(e)); }
         if (memeCouleur(rgb(s.color), sceau) && !e.closest(ROUGE_PERMIS)) pb.rouge.push('texte ' + nom(e));
@@ -132,7 +132,7 @@ async function scan(page, theme) {
   }
   for (const k in total) total[k] = [...new Set(total[k])];
   ok('Tailles de texte dans l\'échelle', total.taille.length === 0, total.taille.length + ' écarts' + (total.taille.length ? ' : ' + total.taille.slice(0, 6).join(' | ') : ''));
-  ok('Rayons 8 / 14 / 999', total.rayon.length === 0, total.rayon.length + ' écarts' + (total.rayon.length ? ' : ' + total.rayon.slice(0, 6).join(' | ') : ''));
+  ok('Rayons 8 / 14 / 18 / 999', total.rayon.length === 0, total.rayon.length + ' écarts' + (total.rayon.length ? ' : ' + total.rayon.slice(0, 6).join(' | ') : ''));
   ok('Rouge réservé (sceau, marques actives, danger)', total.rouge.length === 0, total.rouge.length + ' écarts' + (total.rouge.length ? ' : ' + total.rouge.slice(0, 6).join(' | ') : ''));
   ok('Contraste du texte ≥ 4,5:1 (3:1 en grand)', total.contraste.length === 0, total.contraste.length + ' écarts' + (total.contraste.length ? ' : ' + total.contraste.slice(0, 6).join(' | ') : ''));
   ok('Aucun texte ne se chevauche', total.chevauche.length === 0, total.chevauche.length + ' cas' + (total.chevauche.length ? ' : ' + total.chevauche.slice(0, 8).join(' | ') : ''));
@@ -301,7 +301,8 @@ if (LOT >= 4) {
     for (const id of Object.keys(FICHES)) {
       const f = FICHES[id]; openFiche(id); await new Promise(z => setTimeout(z, 0));
       const sh = document.querySelector('#sheet'), fi = sh.querySelector('.fiche'), bar = sh.querySelector('.sheetbar'), bt = sh.querySelector('[data-act="montrer"]');
-      if (f.dest === 'xian') { r.xian++; if (bt && bar && bt.getBoundingClientRect().bottom <= bar.getBoundingClientRect().top + 1) r.montrer++; }
+      if (f.dest === 'xian') { r.xian++; const ph = sh.querySelector('.f-ph:not(.ph-vide)'), marge = ph ? ph.getBoundingClientRect().height : 0;   // v7.1 : une photo en tête décale d'autant
+        if (bt && bar && bt.getBoundingClientRect().bottom <= bar.getBoundingClientRect().top + 1 + marge) r.montrer++; }
       if (/Non trouvé|: manque|ticket n°|GCJ-02/.test(fi.innerText)) r.jargon.push(id);
       const tete = sh.querySelector('.f-prov'); if (!tete || tete.querySelectorAll('[data-niveau]').length !== 1 || tete.querySelectorAll('[data-verif-tete]').length > 1) r.fia.push(id);
       const av = sh.querySelector('[data-avis]'); if (av && (getComputedStyle(av).fontStyle === 'italic' || av.getBoundingClientRect().height > 3 * parseFloat(getComputedStyle(av).lineHeight) + 2)) r.avis.push(id);
