@@ -441,8 +441,8 @@ if (LOT >= 4) {
     const e2 = et(); r.zz = [...document.querySelectorAll('#s-guides .dest .zz')].map(e => e.textContent).filter(t => /[A-Za-z]/.test(t));
     document.querySelector('#s-guides [data-dest="chengdu"]').click(); await att(250); const e3 = et();
     r.weekends = e2.tab === 'guides' && e2.on === 'accueil' && e2.back === "Aujourd'hui" && e3.tab === 'voyages' && e3.on === 'accueil' && e3.back === 'Week-ends et voyages';
-    ongletClic('explorer'); xVue('guides'); await att(); document.querySelector('#s-guides [data-guide="campus"]').click(); await att();
-    const e4 = et(); r.explorer = e4.tab === 'npu' && e4.on === 'explorer' && e4.back === 'Guides';
+    ongletClic('explorer'); xVue('npu'); await att();
+    const e4 = et(); r.explorer = e4.tab === 'npu' && e4.on === 'explorer' && !!document.querySelector('#s-npu [data-xtete="npu"] [data-xvue="npu"].on');
     // règle du retour : la gare d'arrivée et son heure, jamais un départ supposé de Zhonglou
     const T = {}, gare = '西安国际医学中心';
     setSim('2027-03-24', '22:00'); showTab('npu'); npuVa(null); await att(250); T.maintenant = txt(document.querySelector('#s-npu [data-npu-now] .npu-rm'));
@@ -464,7 +464,7 @@ if (LOT >= 4) {
   ok('Aujourd\'hui : « Xi\'an dans N jours », « date à confirmer » tant que les dates ne sont pas confirmées', !!(L.titre && L.date));
   ok('Aujourd\'hui : une barre « Demander à l\'IA… », sans question suggérée ; elle ouvre la saisie et n\'envoie rien', !!(L.barre && L.sugg === 0 && L.ia) && externes.length === n0, JSON.stringify({ barre: L.barre, sugg: L.sugg, ia: L.ia }));
   ok('Depuis Aujourd\'hui : le campus et les week-ends restent dans Aujourd\'hui, retour « ‹ Aujourd\'hui » à la même place', !!(L.campus && L.retour && L.weekends), JSON.stringify({ campus: L.campus, retour: L.retour, weekends: L.weekends }));
-  ok('Depuis Explorer : Ma vie à NPU garde Explorer et « ‹ Guides »', !!L.explorer);
+  ok('Depuis Explorer : Ma vie à NPU est un onglet d\'Explorer (Lieux, Carte, Voyages, NPU)', !!L.explorer);
   ok('Retour avant minuit : la gare 西安国际医学中心 et « avant 23 h 15 », sans départ supposé de Zhonglou', L.rm.length === 0, L.rm.join(' | '));
   ok('Campus : chaque élément commence par sa réponse, les sources restent repliées', L.sansRep.length === 0 && L.srcVisible.length === 0, L.sansRep.concat(L.srcVisible).slice(0, 6).join(', '));
   ok('Destinations : les grands caractères restent sans lettres latines', L.zz.length === 0, L.zz.join(', '));
