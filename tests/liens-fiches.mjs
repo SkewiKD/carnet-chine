@@ -49,6 +49,9 @@ ok(await page.evaluate(() => { const d = document.createElement('div'); d.innerH
   return d.querySelectorAll('a.lien-fiche').length === 1 && a.textContent === "Grande Mosquée de Xi'an" && a.dataset.lienFiche === 'xian-123' && !d.textContent.includes('(xian-123)') && d.textContent.includes('(xian-999)'); }), 'nom + (code) : lien sur le nom, code caché ; code inconnu laissé');
 ok(await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = mdMini('Le Musée d’histoire du Shaanxi (code xian-001) ; `Mosquée (xian-123)`'); const a = d.querySelector('a.lien-fiche');
   return d.querySelectorAll('a.lien-fiche').length === 1 && a.textContent === 'Musée d’histoire du Shaanxi' && d.querySelector('code').textContent === 'Mosquée (xian-123)'; }), 'article hors du lien, rien dans le code');
+ok(await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = mdMini('Piscine du campus (xian-125-a), puis xian-126-e et lanzhou-D-H1 ; inconnu xian-125-zz.'); const L = [...d.querySelectorAll('a.lien-fiche')].map(a => a.textContent+'='+a.dataset.lienFiche);
+  return JSON.stringify(L) === JSON.stringify(['Piscine du campus=xian-125-a', 'xian-126-e=xian-126-e', 'lanzhou-D-H1=lanzhou-D-H1']) && !d.textContent.includes('-a)') && d.textContent.includes('xian-125-zz'); }), 'codes à plusieurs tirets : pris en entier, jamais coupés vers une autre fiche');
+ok(await page.evaluate(() => Object.keys(FICHES).every(id => { const d = document.createElement('div'); d.innerHTML = mdMini('Voir ('+id+')'); const a = d.querySelector('a.lien-fiche'); return a && a.dataset.lienFiche === id; })), 'chaque fiche (467) : son code mène à elle');
 ok(errs.length === 0, 'aucune erreur JS : ' + errs.join(' | '));
 await browser.close();
 console.log(n - echecs + '/' + n + ' vérifications OK'); process.exit(echecs ? 1 : 0);
