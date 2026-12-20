@@ -1,4 +1,4 @@
-// v7.4.7 : dans les réponses des IA, un lieu cité par son nom chinois (ou son code) ouvre sa fiche. Faux GitHub, aucun appel réel.
+// v7.4.7 (v7.5.1 : nom + code) : dans les réponses des IA, un lieu cité par son nom chinois (ou son code) ouvre sa fiche. Faux GitHub, aucun appel réel.
 // Usage : node tests/liens-fiches.mjs http://127.0.0.1:8765/  (Chrome et Playwright requis)
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -45,6 +45,10 @@ await page.screenshot({ path: process.env.CAPTURE || '/tmp/liens-fiches.png' });
 await page.evaluate(() => closeSheet()); await page.waitForTimeout(300);
 ok(await page.evaluate(() => !!document.querySelector('#rq-liste .bul.ia a.lien-fiche')), 'retour à la discussion');
 ok(await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = mdMini('KTV (纯K · 好乐迪) et 外滩'); return d.querySelectorAll('a.lien-fiche').length === 1 && d.querySelector('a.lien-fiche').textContent === '外滩'; }), 'nom porté par plusieurs fiches : pas de lien');
+ok(await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = mdMini("la fiche de la Grande Mosquée de Xi'an (xian-123). Et **Erli** (xian-999)."); const a = d.querySelector('a.lien-fiche');
+  return d.querySelectorAll('a.lien-fiche').length === 1 && a.textContent === "Grande Mosquée de Xi'an" && a.dataset.lienFiche === 'xian-123' && !d.textContent.includes('(xian-123)') && d.textContent.includes('(xian-999)'); }), 'nom + (code) : lien sur le nom, code caché ; code inconnu laissé');
+ok(await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = mdMini('Le Musée d’histoire du Shaanxi (code xian-001) ; `Mosquée (xian-123)`'); const a = d.querySelector('a.lien-fiche');
+  return d.querySelectorAll('a.lien-fiche').length === 1 && a.textContent === 'Musée d’histoire du Shaanxi' && d.querySelector('code').textContent === 'Mosquée (xian-123)'; }), 'article hors du lien, rien dans le code');
 ok(errs.length === 0, 'aucune erreur JS : ' + errs.join(' | '));
 await browser.close();
 console.log(n - echecs + '/' + n + ' vérifications OK'); process.exit(echecs ? 1 : 0);

@@ -2,6 +2,13 @@
   "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
   "versions": [
     {
+      "version": "7.5.1",
+      "date": "2026-12-20",
+      "modifie": [
+        "Discussion avec l'IA : quand une réponse écrit « Grande Mosquée de Xi'an (xian-123) », le lien est sur le nom du lieu et le code disparaît."
+      ]
+    },
+    {
       "version": "7.5.0",
       "date": "2026-12-20",
       "modifie": [
