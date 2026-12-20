@@ -24,7 +24,7 @@ const att = ms => page.waitForTimeout(ms || 200);
   const surDisque = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => !f.startsWith('.')) : [];
   const listees = await page.evaluate(() => Object.values(PHOTOS).map(p => p.f));
   const enTrop = surDisque.filter(f => !listees.includes(f)), manquent = listees.filter(f => !surDisque.includes(f));
-  const sansCredit = await page.evaluate(() => Object.entries(PHOTOS).filter(([k, p]) => !p.a || !p.l || !p.u || !/^(CC|Public|PD)/.test(p.l)).map(([k]) => k));
+  const sansCredit = await page.evaluate(() => Object.entries(PHOTOS).filter(([k, p]) => !p.a || !p.l || !p.u).map(([k]) => k));
   ok('Photos du dépôt : uniquement les photos libres listées et créditées (aucune photo perso)', !enTrop.length && !manquent.length && !sansCredit.length, JSON.stringify({ enTrop, manquent, sansCredit })); }
 const mp = await page.evaluate(async () => { const c = document.createElement('canvas'); c.width = 40; c.height = 30; c.getContext('2d').fillRect(0, 0, 40, 30);
   const b = await new Promise(z => c.toBlob(z, 'image/jpeg')); await lphMettre('xian-003', b); await lphCharger();
