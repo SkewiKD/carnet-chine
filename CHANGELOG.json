@@ -2,6 +2,17 @@
   "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
   "versions": [
     {
+      "version": "7.4.0",
+      "date": "2026-12-20",
+      "modifie": [
+        "Shanghai, Pékin, Chongqing et Canton : 121 nouvelles fiches (incontournables d'un premier voyage et « Pour s'amuser »), avec quartiers, statut halal et niveau de fiabilité.",
+        "Nouveau type « Pour s'amuser » (jeux, sensations, KTV, trucs marrants) dans toutes les destinations, Xi'an compris : parc à montagnes russes, parc d'attractions des Qinling, karting, plus 4 fiches existantes rangées dedans.",
+        "Aujourd'hui : les boutons « date », « d'où je pars » et « Affiner » ouvrent chacun leur propre réglage ; « Affiner » propose « Qu'est-ce que j'ai envie de faire » (manger, visiter, sortir, m'amuser…), en grisant ce qui est fermé à l'heure choisie.",
+        "Cartes de sortie : titre qui décrit toute la sortie, repas affiché comme une vraie étape, mini-chronologie avec heure fixe et heure estimée, petite photo par étape, nombre d'étapes plus lisible.",
+        "Montrer : réponses Oui/Non traduites en français dans les questions halal ; « Rentrer » devient « Rentrer au campus NPU »."
+      ]
+    },
+    {
       "version": "7.3.3",
       "date": "2026-12-20",
       "modifie": [
