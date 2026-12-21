@@ -226,3 +226,8 @@
 - Cartes : `PLANS_DEST` (Hong Kong). Pas de décalage GCJ-02 à Hong Kong : dans `VYC.hongkong`, `g` = `w` (WGS-84), `coord.crs` = `wgs84`. « Y aller » ouvre Plans sur iPhone (maps.apple.com) et Google Maps ailleurs (`plansLiens`, `plansAutour`, attribut `data-plans`, pas de message « Amap ne s'est pas ouvert ») ; Xi'an et les villes du continent gardent Amap.
 - Positions : 21 points d'OpenStreetMap (Overture 2026-11-18, lu le 21 déc. 2026), 13 « lieu » donnent un itinéraire, 8 « zone ». Restos sans élément OSM (Islam Food, Wu Zhi Jian, Marouf…) : sans position.
 - `sansIllu:true` sur une fiche : pas d'illustration générique (cour chinoise pour une auberge de Kowloon, marché de nuit pour le Star Ferry…).
+
+## v7.10.0 : classement des voyages et « J'ai X jours » (21 déc. 2026)
+- `DEST` est dans l'ordre du classement de Claude pour un premier voyage en Chine (`rang`), avec une ligne `pq` (la raison) affichée sous le nom dans la liste des destinations (`destListeHTML`). Pour changer l'ordre : déplacer la ligne et renuméroter `rang`.
+- `JX` (juste avant `destListeHTML`) : pour 2, 3, 4, 5 et 7 jours et plus, le créneau conseillé et trois destinations dans l'ordre (conseil, puis deux autres choix), avec raison et budget. `jxHTML()` dessine le bloc `#jx` en haut de la liste, `jxChoisir(k)` le redessine seul ; choix gardé dans `S.jx` (pas exporté). Une destination dont le séjour (`sejOf`) est terminé est « déjà faite » et passe la main.
+- Créneaux 2027 (gov.cn, 5 nov. 2026) : Qingming 3-5 avril ; 1er mai 1er-5 mai, sam. 8 mai travaillé ; Dragon Boat seulement le mer. 9 juin.
