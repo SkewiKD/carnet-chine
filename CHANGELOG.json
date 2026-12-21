@@ -2,6 +2,15 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.11.0",
+   "date": "2026-12-21",
+   "modifie": [
+    "Shanghai, version longue : Suzhou et son jardin avec une nuit puis le train de nuit direct vers Xi'an, et le bourg d'eau de Nanxun à 43 min de train.",
+    "Yangshuo : la randonnée le long de la rivière Li (全家洲 → Xingping, 12 km) et une initiation à l'escalade.",
+    "Pékin : la fondue au cuivre 清真 de Manhengji, le marché aux perles près du temple du Ciel et le marché de nuit de 大柳树."
+   ]
+  },
+  {
    "version": "7.10.0",
    "date": "2026-12-21",
    "modifie": [
