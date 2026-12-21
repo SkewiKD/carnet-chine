@@ -231,3 +231,7 @@
 - `DEST` est dans l'ordre du classement de Claude pour un premier voyage en Chine (`rang`), avec une ligne `pq` (la raison) affichée sous le nom dans la liste des destinations (`destListeHTML`). Pour changer l'ordre : déplacer la ligne et renuméroter `rang`.
 - `JX` (juste avant `destListeHTML`) : pour 2, 3, 4, 5 et 7 jours et plus, le créneau conseillé et trois destinations dans l'ordre (conseil, puis deux autres choix), avec raison et budget. `jxHTML()` dessine le bloc `#jx` en haut de la liste, `jxChoisir(k)` le redessine seul ; choix gardé dans `S.jx` (pas exporté). Une destination dont le séjour (`sejOf`) est terminé est « déjà faite » et passe la main.
 - Créneaux 2027 (gov.cn, 5 nov. 2026) : Qingming 3-5 avril ; 1er mai 1er-5 mai, sam. 8 mai travaillé ; Dragon Boat seulement le mer. 9 juin.
+
+## v7.12.0 : Shenzhen (21 déc. 2026)
+- Destination « avec dossier » comme Hong Kong (source : knowledge/claude/dossier-shenzhen.md) : `DEST` (rang 12), couverture citée, 9 fiches `shenzhen-…`, 3 quartiers (`sz-futian`, `sz-luohu`, `sz-nanshan`), `VYP.shenzhen`, 2 journées dans `VYD`, `RECH_VILLES`, `X_VILLES`, `VY_VILLE`, `CODE_FICHE`. Amap (GCJ-02) comme les autres villes du continent ; pas de positions relevées.
+- `JX` : une entrée peut porter `titre` (combinaison, ex. « Shenzhen puis Hong Kong ») ; le bouton ouvre la destination `id`. Jusqu'à 4 idées par durée.
