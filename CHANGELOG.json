@@ -1,815 +1,815 @@
 {
- "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
- "versions": [
-  {
-   "version": "7.8.0",
-   "date": "2026-12-21",
-   "modifie": [
-    "Hong Kong ajouté : guide complet (dossier du 21 décembre 2026) avec 38 fiches en 4 quartiers (Kowloon, l'île, Lantau, randos et îles) : 11 adresses pour manger et prier (dim sum et canard rôti halal, galettes de bœuf d'Islam Food…), 6 hébergements, 21 sorties.",
-    "Visa en tête du guide : Hong Kong, c'est sortir de Chine continentale. Demander 2 entrées au dépôt du visa en France, sinon une entrée supplémentaire à Xi'an (2 à 4 semaines, avant le 10 avril pour le 1er mai), et réserver le billet de retour avant la frontière.",
-    "Trajet économique conseillé : vol promo Xi'an → Shenzhen puis la frontière à pied ; le moins cher : train de nuit Z232 en couchette ; le train direct (un par jour, 11 h 04 → 21 h 22, ≈ 1 040 ¥) est le plus cher.",
-    "À savoir : Symphony of Lights arrêté depuis le 18 novembre 2026 ; Pâques à Hong Kong (26-29 mars), Art Basel (25-27 mars), Sevens (9-11 avril), pluies de mai-juin et typhons dans les alertes de tes dates.",
-    "Mode voyage : 6 journées à Hong Kong, la liste « À réserver » du dossier, et 13 lieux placés d'après OpenStreetMap. À Hong Kong, « Y aller » ouvre Plans sur iPhone ou Google Maps (pas Amap)."
-   ]
-  },
-  {
-   "version": "7.7.2",
-   "date": "2026-12-21",
-   "modifie": [
-    "Sorties : retrait de « Steak entre amis » et « Le Xi'an hui côté est », qui enchaînaient deux repas ; « Burgers et ruelles » et « Raviolis vapeur du matin » n'ont plus qu'un repas, les autres adresses sont citées en variante.",
-    "Adresses de Xi'an : 97 des 112 restaurants retrouvés dans Amap (adresse, lien et nom à chercher) ; 13 renvoient à une autre succursale, c'est écrit dans la fiche ; 2 introuvables."
-   ]
-  },
-  {
-   "version": "7.7.0",
-   "date": "2026-12-21",
-   "modifie": [
-    "Xi'an : 108 nouvelles adresses 清真 choisies sur Dianping (20 au plus par catégorie : spécialités, Nord-Ouest, fondues, grillades, Xinjiang, poisson, cuisines étrangères, sucré), sans doublon, statut « probablement adapté » et une image pour chacune.",
-    "Sorties : 26 sorties de Xi'an proposent maintenant un ou deux repas 清真 tout près, pris dans ces adresses ; 4 nouvelles sorties (burgers et ruelles, petit-déjeuner hui, steak entre amis, le Xi'an hui côté est).",
-    "Images : poisson, curry, steak et plats du Shaanxi ont leur photo d'illustration."
-   ]
-  },
-  {
-   "version": "7.6.1",
-   "date": "2026-12-21",
-   "modifie": [
-    "Fast-food : ce que disent les gens (Reddit, YouTube) ajouté dans chaque fiche « Fast-food et chaînes ». Dicos 德克士 passe en « à demander » : des musulmans disent que certains magasins servent du poulet halal, d'autres non.",
-    "Images : les fiches burgers, pizza, poulet frit, thé au lait, pâtisseries et nouilles reçoivent automatiquement la bonne photo."
-   ]
-  },
-  {
-   "version": "7.6.0",
-   "date": "2026-12-21",
-   "modifie": [
-    "Nouvelle catégorie « Fast-food et sucré » : un filtre dans Explorer, une envie dans Aujourd'hui, et la recherche comprend burger, KFC, pizza, thé au lait, café…",
-    "Xi'an : 9 adresses de burgers, pizzas, poulet frit et sushis 清真 (Dianping, probablement adaptées ; Verona à vérifier, odeur d'alcool signalée) et 2 fiches « ce qui est halal ou pas » pour les chaînes et les thés au lait.",
-    "Shanghai : 7 adresses (burgers 清真 Kouqing et Qudamah, turc, buffet, raviolis) ; une fiche « Fast-food et chaînes » dans chaque destination ; Zhangjiajie : les nouilles de Lanzhou de Wulingyuan.",
-    "Une photo pour chaque nouvelle fiche (Wikimedia Commons, crédits dans la fiche)."
-   ]
-  },
-  {
-   "version": "7.5.3",
-   "date": "2026-12-20",
-   "modifie": [
-    "Discussion avec l'IA : les liens vers les sous-fiches (piscine, gymnase et fitness du campus, adresses de Lanzhou…) mènent à la bonne fiche ; « Piscine du campus » entier devient le lien."
-   ]
-  },
-  {
-   "version": "7.5.2",
-   "date": "2026-12-20",
-   "modifie": [
-    "Recherche : Zhangye, Dunhuang, Dali, Guilin, Xingping et Linxia filtrent maintenant ces lieux-là (et non toute la destination parente) : « zhangye » ne montre plus les hôtels de Lanzhou."
-   ]
-  },
-  {
-   "version": "7.5.1",
-   "date": "2026-12-20",
-   "modifie": [
-    "Discussion avec l'IA : quand une réponse écrit « Grande Mosquée de Xi'an (xian-123) », le lien est sur le nom du lieu et le code disparaît."
-   ]
-  },
-  {
-   "version": "7.5.0",
-   "date": "2026-12-20",
-   "modifie": [
-    "Nouvelle recherche dans tout le carnet : chaque mot compte (« halal chengdu », « musée de Xi'an »), accents, pluriels et fautes de frappe tolérés (« nouiles », « mosque »), synonymes (« guerriers » trouve l'armée de terre cuite, « pao mo » le paomo), caractères et pinyin, noms de villes (filtre la ville), types de lieux (« resto », « hôtel », « bains »).",
-    "Résultats classés par pertinence : le mot dans le nom du lieu d'abord, l'expression exacte en tête, les simples mentions ensuite ; les résultats trop lointains sont écartés."
-   ]
-  },
-  {
-   "version": "7.4.7",
-   "date": "2026-12-20",
-   "modifie": [
-    "Discussion avec l'IA : un lieu cité par son nom chinois (ou son code, ex. xian-123) devient un lien ; un toucher ouvre directement sa fiche."
-   ]
-  },
-  {
-   "version": "7.4.6",
-   "date": "2026-12-20",
-   "modifie": [
-    "Recherche : les résultats sont classés par pertinence (le mot dans le nom du lieu ou son type avant les simples mentions), Xi'an en tête à égalité ; « mosquée » ou « prier » montre d'abord les mosquées, la Grande Mosquée de Xi'an en premier ; les fiches de Xi'an affichent « Xi'an » dans les résultats."
-   ]
-  },
-  {
-   "version": "7.4.5",
-   "date": "2026-12-20",
-   "modifie": [
-    "Grande Mosquée de Xi'an : texte de test de la v7.4.4 retiré (l'essai de correction automatique a réussi)."
-   ]
-  },
-  {
-   "version": "7.4.4",
-   "date": "2026-12-20",
-   "modifie": [
-    "Grande Mosquée de Xi'an : ajout d'un texte de test à la fin de la description, pour essayer la correction automatique."
-   ]
-  },
-  {
-   "version": "7.4.3",
-   "date": "2026-12-20",
-   "modifie": [
-    "« À réserver » mis à jour pour les lieux ajoutés en v7.4.0 : Shanghai (Disneyland, ERA, teamLab, escape game, jeu de Qibao), Pékin (Palais d'été, temple des Lamas, temple du Ciel, acrobaties, 德云社, Universal), Canton (grande roue, Chimelong), avec lien vers la fiche ; les réservations déjà listées renvoient aussi vers leur fiche."
-   ]
-  },
-  {
-   "version": "7.4.2",
-   "date": "2026-12-20",
-   "modifie": [
-    "Voir les étapes d'une sortie : le texte ne déborde plus à droite (la page ne défile plus de gauche à droite). Toutes les sorties vérifiées sur des écrans de 320 et 390 px."
-   ]
-  },
-  {
-   "version": "7.4.1",
-   "date": "2026-12-20",
-   "modifie": [
-    "124 nouvelles photos uniques vérifiées pour tous les lieux ajoutés en v7.4.0 (Shanghai, Pékin, Chongqing, Canton et Xi'an) : 467 fiches sur 467 ont désormais chacune leur propre photo distincte, sans aucun doublon binaire ni visuel (474 photos au total, cache photos-carnet-v4).",
-    "Vignettes photo compactes et discrètes ajoutées dans les listes auparavant purement textuelles : « Autres sorties possibles » sur Aujourd'hui, « Toutes les sorties possibles » (et sorties écartées), ainsi que l'onglet « Lieux » de chaque destination dans Voyage."
-   ]
-  },
-  {
-   "version": "7.4.0",
-   "date": "2026-12-20",
-   "modifie": [
-    "Shanghai, Pékin, Chongqing et Canton : 121 nouvelles fiches (incontournables d'un premier voyage et « Pour s'amuser »), avec quartiers, statut halal et niveau de fiabilité.",
-    "Nouveau type « Pour s'amuser » (jeux, sensations, KTV, trucs marrants) dans toutes les destinations, Xi'an compris : parc à montagnes russes, parc d'attractions des Qinling, karting, plus 4 fiches existantes rangées dedans.",
-    "Aujourd'hui : les boutons « date », « d'où je pars » et « Affiner » ouvrent chacun leur propre réglage ; « Affiner » propose « Qu'est-ce que j'ai envie de faire » (manger, visiter, sortir, m'amuser…), en grisant ce qui est fermé à l'heure choisie.",
-    "Cartes de sortie : titre qui décrit toute la sortie, repas affiché comme une vraie étape, mini-chronologie avec heure fixe et heure estimée, petite photo par étape, nombre d'étapes plus lisible.",
-    "Montrer : réponses Oui/Non traduites en français dans les questions halal ; « Rentrer » devient « Rentrer au campus NPU »."
-   ]
-  },
-  {
-   "version": "7.3.3",
-   "date": "2026-12-20",
-   "modifie": [
-    "Toutes les fiches ont désormais leur propre photo unique (343 sur 343) : remplacement des 192 photos partagées ou répétées (restaurants halal, hébergements, parcs, musées, marchés, temples et gares sur toutes les destinations) plus 2 doublons visuels préexistants (parc des pivoines de Xi'an et grotte d'Argent de Yangshuo).",
-    "Toutes les nouvelles photos ont été recherchées sur l'ensemble du web, vérifiées visuellement sur planches contact (sans filigrane, plats strictement adaptés) et contrôlées par empreinte binaire et perceptuelle (0 doublon).",
-    "Cache photo mis à jour (photos-carnet-v3) pour remplacer automatiquement les anciennes vignettes sur le téléphone à la mise à jour."
-   ]
-  },
-  {
-   "version": "7.3.2",
-   "date": "2026-12-20",
-   "modifie": [
-    "Campus NPU (12 fiches) : chaque rubrique du campus de Chang’an a désormais sa propre photo réelle vérifiée (porte principale de NPU, coucher de soleil sur le campus, bibliothèque et lac Qizhen, résidences, navette inter-campus, bus de Xi’an, hôpital NPU, hôtel Nanshanyuan, supermarché, colis Cainiao, carte SIM China Unicom et allée du campus).",
-    "Sport (8 fiches) : fini la photo d’escalade partout — piscine couverte et gymnase Aoxiang de NPU, salle de fitness, ski indoor de Xi’an, CBA All-Star, Chengdu Rongcheng FC, voie verte cyclable de Chengdu et supporters de Lanzhou ont chacun leur vraie photo dédiée (la photo d’escalade reste uniquement sur la salle de bloc Rocher 13)."
-   ]
-  },
-  {
-   "version": "7.3.1",
-   "date": "2026-12-20",
-   "modifie": [
-    "IA : la barre du haut (IA · Historique · + Nouvelle) reste désormais fixe avec un fond flouté translucide, accessible en un geste même tout en bas d’une longue réponse."
-   ]
-  },
-  {
-   "version": "7.3.0",
-   "date": "2026-12-20",
-   "modifie": [
-    "Onglet Semaine retiré : la barre du bas redevient celle de la v6.11 (Aujourd'hui, Explorer, 清真 Montrer, IA, Carnet).",
-    "L'IA revient dans la barre du bas, avec sa pastille de réponses non lues ; le bouton IA en haut de l'écran disparaît.",
-    "Les boutons « Planifier » et le bloc « Prévu aujourd'hui » disparaissent ; « Cette semaine » reste sur l'accueil. Les jours déjà épinglés restent dans tes données et dans l'export."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "7.2.2",
-   "date": "2026-12-19",
-   "modifie": [
-    "Aujourd’hui : les 4 meilleures sorties du moment se parcourent maintenant en slider horizontal (avec photos), et les autres restent en liste juste en dessous.",
-    "Lien Semaine → Aujourd’hui : ce que tu épingles sur un jour dans Semaine s’affiche automatiquement en tête d’Aujourd’hui le jour J (bloc « Prévu aujourd’hui »).",
-    "Semaine : les boutons d’ajout affichent la date sélectionnée (+ jeu. 25, + ven. 26…) pour voir immédiatement quel jour tu remplis.",
-    "Mode sombre iOS : la barre de statut tout en haut (heure, batterie, Dynamic Island) passe bien en sombre (#111317) au lieu de rester beige."
-   ]
-  },
-  {
-   "version": "7.2.1",
-   "date": "2026-12-19",
-   "modifie": [
-    "Voyages : les boutons voiture (adresse au chauffeur) s’affichent désormais en français clair au lieu de caractères chinois seuls.",
-    "Fiches : la photo d’en-tête occupe toute la largeur avec un dégradé doux vers le fond papier et le bouton fermer flottant au-dessus.",
-    "Accueil : espacement corrigé autour du bouton « Voir mon carnet » une fois les 20 incontournables triés."
-   ]
-  },
-  {
-   "version": "7.2.0",
-   "date": "2026-12-19",
-   "modifie": [
-    "Photos : 139 photos vérifiées visuellement couvrant les 10 destinations et les 343 fiches (monuments, campus NPU, plats halal et ambiances), gardées hors connexion.",
-    "Images épurées : suppression des bandeaux de source en bas à droite des photos (les crédits restent dans Carnet › Mes données › Photos › Crédits).",
-    "Carte de Xi'an : plus aucun lieu sélectionné d'office à l'ouverture, bouton ✕ pour fermer l'aperçu, fermeture fiable en touchant le fond de carte, boutons zoom et actions dégagés au-dessus du carton, et relief cartographique affiné (remparts, voies rapides, lignes de métro et lacs)."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "7.1.0",
-   "date": "2026-12-19",
-   "modifie": [
-    "Nouveau style « carnet » : papier crème, rouge sceau, grands titres, cartes arrondies ; thème sombre « encre de nuit ».",
-    "Photos : 15 photos libres de droits (Wikimedia Commons) pour les grands sites, les villes et quelques plats, gardées hors connexion. Crédits dans Mes données › Photos.",
-    "Tes photos : « Ajouter ma photo » dans le pli « Ma visite » d'une fiche, ou plusieurs d'un coup dans Mes données › Photos (fichiers nommés par l'id de la fiche). Elles restent sur le téléphone, jamais dans l'export ni la sauvegarde GitHub ; sauvegarde à part en fichier.",
-    "Fiche plus aérée : l'essentiel en haut, le reste dans « Tout savoir ».",
-    "Carte de Xi'an façon carnet : remparts en vermillon, sceaux rouges, carte du lieu en bas de l'écran.",
-    "Accueil : un seul bouton « Affiner » regroupe les filtres.",
-    "La v6.11 reste disponible : Carnet › Version › Version classique."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "7.0.0",
-   "date": "2026-12-19",
-   "modifie": [
-    "Nouvelle barre : Aujourd'hui, Semaine, 清真 Montrer, Explorer, Carnet. L'IA passe dans un bouton en haut de l'écran, avec la pastille des réponses non lues ; « Demander à l'IA sur ce lieu » reste sur chaque fiche.",
-    "Ma semaine : épingle un lieu ou une sortie sur un jour (bouton « Planifier »). L'app vérifie l'ouverture ce jour-là, le halal et rappelle l'heure du dernier métro pour rentrer ; en voyage, le retour à l'hébergement. « À réserver et à savoir » y est en entier.",
-    "Montrer : cinq onglets d'un geste (清真, 5 questions, Lieu · VTC, Rentrer, Phrases).",
-    "Explorer : Lieux, Carte, Voyages et NPU au même niveau ; les programmes des 10 destinations se lisent dès la préparation.",
-    "Carnet : dépenses du jour tout en haut, check-list cochable (avant le départ, puis à ton arrivée). Nouveautés passent dans Carnet › Version.",
-    "Sauvegarde automatique, à activer dans Mes données : le carnet se recopie dans ton dépôt GitHub privé dès qu'il change et que le réseau passe ; « Restaurer depuis GitHub » le fusionne. Rien n'est envoyé si le dépôt est public.",
-    "La v6.11 reste disponible telle quelle : Carnet › Version › Version classique, avec les mêmes données."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.11.0",
-   "date": "2026-12-17",
-   "modifie": [
-    "IA › Qui répond ? : Claude peut répondre avec ton abonnement Max ou avec tes crédits API. Trois choix : Max puis crédits API si Max ne peut pas (quota atteint), Max seulement, crédits API seulement. Gardé sur ce téléphone.",
-    "Une réponse venue des crédits API porte le nom « Claude (crédits API) » et son coût estimé. « Qui répond ? » affiche les dépenses du mois et une estimation du nombre de réponses restantes."
-   ]
-  },
-  {
-   "version": "6.10.0",
-   "date": "2026-12-14",
-   "modifie": [
-    "Recherche : elle trouve aussi les phrases à montrer, en français, en pinyin ou en caractères (« toilettes », « xiexie », « 谢谢 »). Une phrase touchée s'ouvre en grand dans Montrer.",
-    "Montrer › Phrases utiles : chaque phrase se touche pour s'afficher en grand, avec son pinyin ; le retour rouvre son groupe.",
-    "Mes données : la date de ta dernière copie et ce qui a changé depuis. Après deux semaines sans copie, le Carnet te le rappelle en ocre. La protection du stockage est lue en direct, avec un bouton pour la demander.",
-    "Version : la dernière vérification réussie reste notée, avec un conseil pour mettre l'app à jour depuis la Chine (données mobiles de ta carte française).",
-    "Plus de notes de coulisses (« à ta demande », « ancienne note », « recopiés des dossiers »…). Une info sans source retrouvée s'appelle maintenant « simple idée ».",
-    "Typographie française : espaces insécables devant : ; ! ? et dans « », entre un nombre et son unité (8 h 30, 25 ¥) ; césure des paragraphes.",
-    "Sur iPad ou iPhone couché : une colonne centrée. La carte et le carton Montrer gardent toute la largeur.",
-    "Petits boutons (segments, puces, « Sources ») : une zone de toucher d'au moins 44 px, sans changer leur dessin.",
-    "Barre d'onglets : « Montrer » devient un sceau rectangulaire posé dans la barre, aligné sur les autres onglets ; rien ne dépasse, même sur un petit iPhone.",
-    "Lecteurs d'écran : sur la carte et dans « Ma vie à NPU », le nom lu commence par le texte affiché. Les bulles de la carte ne touchent plus les anneaux 清真.",
-    "Tests : 13 nouveaux garde-fous."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.9.0",
-   "date": "2026-12-14",
-   "modifie": [
-    "Aujourd'hui, avant le départ : le titre compte les jours, « Xi'an dans 76 jours ». Juste dessous, « date à confirmer » reste tant que tu n'as pas coché « Dates confirmées ».",
-    "Une barre « Demander à l'IA… » sur Aujourd'hui : elle ouvre la discussion, saisie prête. Rien ne part sans « Envoyer ».",
-    "Rentrer avant minuit, d'où que tu partes : « sois au métro Guoji Yixue Zhongxin 西安国际医学中心 avant 23 h 15 », puis DiDi (estimation). Les stations connues deviennent des repères. Sur le campus, le carton Rentrer, Aujourd'hui et le repère.",
-    "Ma vie à NPU : dans chaque rubrique, la réponse vient en premier, en gras ; détails et sources sont repliés.",
-    "Depuis Aujourd'hui, « Ma vie à NPU » et les idées de week-end s'ouvrent sans quitter l'onglet ; « ‹ Aujourd'hui » te ramène là où tu étais.",
-    "Corrigé : dans la liste des voyages, le nom latin s'ajoutait aux grands caractères (« Chengdu 成都 ») et débordait sur le nom.",
-    "Tests : 7 nouveaux garde-fous."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.8.0",
-   "date": "2026-12-14",
-   "modifie": [
-    "Tes questions halal (écran « 清真 », « Phrases ») : dès qu'une réponse pose problème, le bilan le dit en rouge, « ✕ À éviter ». « Noter sur ce lieu » ou « Noter dans un lieu » l'enregistre, daté, sur la fiche.",
-    "Un lieu noté « à éviter » l'est partout : fiche, listes, carte (il perd son « 清 ») et Aujourd'hui, où il n'est plus proposé pour manger. Il passe en bas des listes. « Annuler », sur la fiche, rend le statut d'avant.",
-    "Un bilan rassurant se note aussi, mais ne change jamais le statut halal : seule l'enseigne 清真 compte.",
-    "Tes propres lieux ont une vraie fiche : « Montrer ce lieu », « Y aller », « Demander à l'IA » et « Faire vérifier et compléter ». « Supprimer ce lieu » devient un lien rouge à part, avec « Annuler ».",
-    "Un partage Amap ou Dianping collé est nettoyé : il ne reste que le nom et l'adresse, sans téléphone, horaires, note ni lien.",
-    "Tests : 7 nouveaux garde-fous (questions halal, tes lieux, collage, export et import)."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.7.0",
-   "date": "2026-12-14",
-   "modifie": [
-    "La fiche commence par ce qui sert à décider : le nom court et le chinois, puis le halal, ouvert ou fermé maintenant (sur place, quand les horaires sont simples), le prix et la station. « Montrer ce lieu » arrive juste après : au premier écran pour 155 des 169 fiches de Xi'an.",
-    "Une seule ligne de fiabilité en tête : le niveau, puis la vérification la plus récente avec son origine (dossier, IA ou ton passage). Les sources, datées point par point, sont réunies dans le pli « Sources et fiabilité ».",
-    "Le résumé passe en romain, sur 3 lignes (un toucher l'ouvre). Les 17 résumés qui citaient leurs sources les laissent dans le pli.",
-    "Vérification par une IA : la réponse est demandée et affichée point par point (halal, horaires, prix, adresse). Un point changé s'affiche sous la ligne concernée de la fiche.",
-    "Moins de jargon : « pas encore relevé » au lieu de « Non trouvé » et de « manque », plus de numéro de ticket, ni de coordonnées GCJ-02 au premier plan, ni d'« export de la V5 ».",
-    "Les noms écrits seulement en caractères chinois ont maintenant leurs lettres latines : le tri « près du métro Zhonglou, tour de la Cloche » au lieu de « près de 钟楼 », les stations des listes, de la carte, des sorties et des trains, les quartiers, rues, plats et sources les plus cités. 35 restaurants et 33 adresses des dossiers de voyage au nom chinois seul ont un nom français partout, les caractères restent sur la ligne d'en dessous et sur les cartons. Le bus « 346区间 » s'écrit « 346 court ».",
-    "Tests : de nouveaux garde-fous vérifient la fiche sur les 343 lieux et qu'aucun choix de tri, nom de lieu, repas ou station de la carte ne reste en caractères seuls ; un scénario vérifie la vérification point par point."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.6.0",
-   "date": "2026-12-14",
-   "modifie": [
-    "Un signe, un sens : le rond (plein, à moitié ou vide) ne dit plus que la fiabilité, toujours suivi de son mot (confirmé, envisagé, simple idée, ta règle). Le halal s'écrit en toutes lettres (« 清真 confirmé », « 清真 probable », « halal non vérifié »), l'ouverture aussi (« ouvert jusqu'à 21 h »).",
-    "Explorer : chaque lieu tient sur deux lignes, le nom court puis halal, station, prix et ★ ; cinq lieux entiers tiennent à l'écran au lieu d'un. Le tri est écrit au-dessus de la liste (recommandés, ou près d'une station) et la légende disparaît. Le nom chinois reste dans la fiche.",
-    "Carte de Xi'an : elle s'annonce « Lieux par station de métro », montre d'une punaise les adresses relevées, et sa légende tient en 3 signes derrière « ? ».",
-    "« Comment lire les fiches » devient « Signes et sources » : fiabilité, halal, ouverture, ★, signes de la carte, et les détails techniques des coordonnées (GCJ-02, WGS-84).",
-    "Les ★ sont lues « incontournable, 3 étoiles sur 3, avis de Claude » par la lecture d'écran.",
-    "Tests : de nouveaux garde-fous refusent un rond sans mot et vérifient la liste en deux lignes."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.5.0",
-   "date": "2026-12-14",
-   "modifie": [
-    "IA, pastille : celle de l'onglet IA ne s'allume plus que pour les réponses non lues, avec leur nombre, et plus pour une nouvelle version. Une réponse de vérification lue sur sa fiche compte comme lue.",
-    "IA, messages éphémères : plus de bandeau sur le champ de saisie après un envoi ; l'état est écrit sous ta bulle et clignote quand il change. Ailleurs, le bandeau se pose au-dessus de la zone d'action (ou d'une feuille courte) et reste selon sa longueur.",
-    "IA, choix de l'IA : une seule puce « IA : … », dans la discussion et sur la fiche, qui ouvre « Qui répond ? ». Chaque IA y est décrite par ce qu'elle est pour toi, son délai de première réponse mesuré sur ce téléphone et sa dernière réponse. « Transférer » montre les mêmes lignes ; depuis une fiche, on revient à la fiche.",
-    "IA, actions de secours : « Envoyer maintenant », « Réessayer », « Régler GitHub », « Vérifier maintenant », « Actualiser » et « Transférer » deviennent de vrais boutons ; « Retirer » est mis à l'écart.",
-    "IA, erreurs : un jeton GitHub refusé est annoncé tout de suite, dans le bandeau et sous chaque message en attente, sans promettre de nouvel essai, même derrière un envoi à confirmer. Une erreur d'IA ne donne plus qu'une bulle, avec les actions dessous.",
-    "« Demander à l'IA » là où naît la question : dans une recherche sans résultat, sous « Près de [station] » sur la carte et dans Ma vie à NPU (fiche du campus jointe). La question est préremplie ; rien ne part sans « Envoyer ».",
-    "Tests : 32 scénarios pour la chaîne IA, dont 4 nouveaux."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.4.3",
-   "date": "2026-12-14",
-   "modifie": [
-    "Vérification par une IA : « Vérifiée » seulement si la réponse cite au moins une source (un lien, ou une ligne « Sources : … ») ; sinon « Réponse sans source », et la date de vérification de la fiche ne bouge pas. « Terminé » ne vaut plus « vérifié ».",
-    "La date de vérification est le jour où la réponse arrive, à ton heure : elle ne peut plus précéder la demande. La demande envoyée à l'IA réclame une ligne « Sources : … ». 28 scénarios testés."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.4.2",
-   "date": "2026-12-14",
-   "modifie": [
-    "Discussion IA : un premier message écrit avant de régler GitHub reste à l'écran une fois le réglage fait, puis sa réponse s'affiche dans la même discussion, sans passer par « Historique ». 27 scénarios testés.",
-    "Explorer : le chiffre sans légende qui apparaissait dans les lignes de la liste a disparu.",
-    "Aujourd'hui : « Rentrer » et les boutons forment un seul pied de carte ; plus aucune ligne ne passe à moitié dessous. L'explication « Comment je choisis » vient juste avant.",
-    "Mêmes mots partout pour l'IA : « Demander à l'IA », « Faire vérifier », « Actualiser », « Oublier le dépôt et le jeton », « Demande de vérification envoyée ». « Envoyer » paraît grisé tant que le champ est vide.",
-    "Finitions : marges égales dans « Envie », « Plus tard » et « Pas pour moi » ; bordure des champs plus visible ; noms lus par VoiceOver corrigés (Montrer, Tamponner, fichier d'import)."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.4.1",
-   "date": "2026-12-13",
-   "modifie": [
-    "Discussion IA : si la connexion coupe juste après que GitHub a reçu ton message, un navigateur peut le renvoyer de lui-même (Chrome le fait). L'app repère le double et le retire, commentaire supprimé ou ticket fermé, sans jamais toucher à l'original. 25 scénarios de coupure testés."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.4",
-   "date": "2026-12-13",
-   "modifie": [
-    "Carte : l'explication s'affiche une fois, puis derrière « ? ». « Me situer » n'apparaît qu'après un test concluant sur ton iPhone : « ? » › « Faire le test », puis « Oui, c'est juste » ou « Non, décalé ». À faire à Xi'an.",
-    "Listes (Explorer, Carnet, lieux des destinations) : la légende des points en tête (清真 confirmé, probablement adapté, non vérifié).",
-    "Carnet : les listes vides tiennent en une ligne, avec quoi faire ; « Dernier export : le 13 décembre 2026 » (la coquille « déc.. » est corrigée).",
-    "Importer : un message exact (« Ce texte ne ressemble pas à un export du carnet… Rien n'a changé. ») et les dépenses toujours citées dans le résumé.",
-    "« Vérifier les mises à jour » lit un petit fichier de version au lieu de retélécharger toute l'app.",
-    "Petits écrans : rien ne déborde à 320 px (IA, destinations) ; tests automatiques à 320, 375, 390 et 430 px et cartons en paysage."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.3",
-   "date": "2026-12-13",
-   "modifie": [
-    "Ma vie à NPU : six rubriques en tuiles (sport, manger, transports, résidence, commerces, université), chacune sur sa page, avec « ‹ Ma vie à NPU » et les autres rubriques en bas. La navette et « Maintenant » restent en tête.",
-    "Destinations : le nom en grand (成都 Chengdu), la durée, le train et le halal en une ligne, puis la carte « Mon voyage » et quatre onglets : Programme (ou L'essentiel), À réserver avec le nombre de choses à faire, Lieux, Infos.",
-    "Mon voyage : « Choisir mes dates » ouvre le formulaire, « Plus tard » le referme ; une fois confirmé, les dates, « Modifier » et « Annuler le voyage ». La liste à réserver s'affiche aussi avant de confirmer, calculée sur les dates du moment.",
-    "Lanzhou : la version du voyage (2, 4 ou 5 jours) suit tes dates, sauf si tu en choisis une autre pour ces mêmes dates.",
-    "Un pont ou un jour férié s'affiche « Foule » au lieu de « À éviter », sauf quand le dossier dit de l'éviter.",
-    "Mode voyage : « Ta journée » en titre ; « Il pleut ? » dit ce qu'il remplace, ou que ta journée est déjà à l'abri, et s'en souvient jusqu'au soir. Ce qui est fermé ce jour-là passe sous « Autres jours »."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.2",
-   "date": "2026-12-13",
-   "modifie": [
-    "Aujourd'hui, avant l'arrivée : un titre, une ligne « Ta préparation » (tri, installation, export) et les incontournables un par un avec « 4 / 20 ». Les billets de la semaine n'y sont plus : ils reviennent sur place.",
-    "Aujourd'hui, sur place : la date, « Ce soir », puis une rangée de puces (quand, d'où tu pars, secteur, temps, nouveaux). Tous les réglages sont dans une seule feuille « Ta proposition ». La carte dit pourquoi elle est en tête, avec « Comment je choisis ».",
-    "Fiche : une ligne de provenance (● confirmé, ◐ envisagé, ○ simple idée, date de la dernière vérification, sources), seulement les valeurs connues puis « Non trouvé : … », « Montrer ce lieu », « Y aller », « Demander à l'IA ». En bas : « Tamponner » et un seul choix (À découvrir, Envie, Plus tard, Habitué, Pas pour moi).",
-    "Vérification par une IA : l'état et le bouton sur la même ligne.",
-    "Carton : onglets 清真, Ce lieu, Rentrer, Phrases. Depuis une fiche, « ‹ Fiche » y ramène. Le nom en grand, puis l'adresse et la phrase ; la traduction sous un filet. Les 5 questions halal une par une, puis un résumé et un avis prudent. En paysage, le texte s'agrandit.",
-    "Carton : l'écran reste allumé quand le téléphone le permet (iOS 18.4 et plus, app installée) ; « Écran maintenu allumé » ne s'affiche que si c'est le cas.",
-    "Chengdu : le programme suit les dates du voyage (confirmé, sinon le formulaire « Partir », avec les départs suggérés).",
-    "Carnet plus léger : 95 Ko de moins, sans rien perdre."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.1.1",
-   "date": "2026-12-13",
-   "modifie": [
-    "Voyages : « Modifier » et « Annuler le voyage » sont sous les dates (avant, l'annulation était tout en bas). En modifiant, « Garder les dates actuelles » remet tout comme avant : rien ne change tant que tu ne confirmes pas.",
-    "Corrigé : les dates d'un voyage confirmé s'affichaient en tout petit."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.1",
-   "date": "2026-12-13",
-   "modifie": [
-    "V6, 2e étape : cinq onglets (Aujourd'hui, Explorer, 清真 Montrer, IA, Carnet). Le menu disparaît, son contenu est dans les onglets.",
-    "Onglet IA : discussion, vérifications et nouveautés réunies ; « Répond : … » sous le champ pour choisir l'IA ; ton brouillon est gardé.",
-    "Envoi sans perte ni doublon : chaque message laisse une trace avant de partir ; après une coupure ou une erreur, l'app le cherche sur GitHub et ne le renvoie que s'il n'y est pas. Nouvel essai automatique, au retour du réseau et à l'ouverture.",
-    "Corrigé : après un redémarrage, un message en attente partait vers GPT principal au lieu de l'IA choisie.",
-    "Explorer : Lieux, Carte et Guides sous une même recherche, filtres en puces. Guides : Ma vie à NPU, Repères, À ton arrivée et les dix destinations.",
-    "Sur place, Aujourd'hui commence par le campus du moment (cantine 清真, navette, bus) en tableau.",
-    "Carnet : listes, voyages, dépenses et réglages, dont tes dates de séjour."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "6.0",
-   "date": "2026-12-13",
-   "modifie": [
-    "V6, 1re étape : les fondations. Rien ne change encore de place ; la nouvelle organisation (cinq onglets, onglet IA) arrive à l'étape suivante.",
-    "Texte plus grand et plus lisible : corps de 17 px qui suit la taille de texte réglée sur l'iPhone, six tailles seulement dans toute l'app. Boutons, puces et sélecteurs ont chacun une seule forme.",
-    "Le rouge est réservé au sceau, à tes marques (tampon, Envie choisie) et à ce qui efface. Les mises en garde passent en ocre ; nouveautés et date simulée en bleu encre.",
-    "Halal écrit en toutes lettres sur une puce (清真 confirmé, probablement adapté, non vérifié) ; les niveaux de fiabilité ● ◐ ○ sont dessinés pareil partout.",
-    "Feuilles : le titre reste en haut quand tu fais défiler ; l'écran derrière une feuille ouverte est inactif. Messages en bas d'écran à une seule place : 4 s, 8 s quand ils proposent « Annuler », puis « Rétabli ».",
-    "Le chinois est balisé comme tel : VoiceOver le lit avec la bonne prononciation."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.44",
-   "date": "2026-12-13",
-   "modifie": [
-    "Ta journée : les distances et durées sont maintenant calculées quand les deux lieux ont une position (marquées « calculé »), par exemple de l'opéra 蜀风雅韵 aux restos de la mosquée 皇城 : 1,9 km à vol d'oiseau, DiDi ≈ 15 min. Ailleurs, l'estimation de la v5.43 reste, marquée « estimé ».",
-    "« Y aller » ouvre l'itinéraire Amap pour 74 lieux hors de Xi'an (fiches et adresses des journées) ; « Et après ? » indique la distance à la journée."
-   ],
-   "trouve": [
-    "93 des 171 lieux des journées ont une position tirée d'OpenStreetMap (lu le 13 déc. 2026 via Overture Maps), convertie en GCJ-02. 19 sont approximatives (grands sites, quartiers) : distance arrondie et pas d'itinéraire direct. Les 78 autres, surtout des restaurants absents d'OpenStreetMap, restent sans position plutôt qu'inventées."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.43",
-   "date": "2026-12-13",
-   "modifie": [
-    "Ta journée : distances et durées de trajet ajoutées, entre les choix d'un même moment (« ↔ les trois restos autour de la mosquée : ≈ 300 m ») et depuis le moment d'avant quand le trajet compte (« ↳ opéra → restos de la mosquée : ≈ 3 km, DiDi 10-15 min »). Les journées ne sont pas réorganisées."
-   ],
-   "trouve": [
-    "Ces distances sont estimées d'après les adresses des dossiers, pas mesurées : l'app n'a pas de coordonnées hors de Xi'an. Vérifie le trajet dans Amap avant de partir."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.42",
-   "date": "2026-12-13",
-   "modifie": [
-    "Mode voyage : l'accueil propose « Ta journée », un programme du coin pour aujourd'hui (matin, midi, après-midi, soir). Chaque journée tient autour d'une ou deux choses qui valent le déplacement ; aux repas, 2 ou 3 adresses halal proches pour goûter plusieurs plats ; des options shopping ou balade dans le même coin. Rien n'est obligatoire.",
-    "« Autre journée » change le programme d'un geste ; « Il pleut » fait passer les journées en plein air après. Les journées fermées ce jour-là (Cité interdite le lundi) sont sautées.",
-    "« Et après ? » : le reste du même quartier, sans ce qui est fermé aujourd'hui, avec 清真 et « À voir » autour de toi dans Amap.",
-    "40 journées pour les 10 destinations, tirées des dossiers, avec ce qui manque écrit en clair (pique-nique quand rien de 清真 n'est vérifié). La réserve complète reste dépliable."
-   ],
-   "trouve": [
-    "L'app n'a pas la position des lieux hors de Xi'an : « proche » veut dire même quartier d'après le dossier ; pour « à 15 minutes », Amap autour de toi."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.41",
-   "date": "2026-12-13",
-   "modifie": [
-    "Voyages : chaque destination a un bloc « Partir ». Tu choisis le départ et le nombre de jours, puis tu confirmes. L'app liste alors ce qu'il faut réserver, rangé selon tes dates : trains aller et retour (ventes 12306 ouvertes 15 jours avant), logement qui accepte les passeports, activités à réserver à l'avance. Chaque ligne dit quand la vente ouvre, et tu la coches une fois faite.",
-    "Les dates sont croisées avec les jours fériés, ponts et fêtes, les périodes à éviter du dossier (foire de Canton, 三月三, pluies…), les fermetures connues (Cité interdite le lundi…) et les jours de cours probables. Le budget prévu du dossier s'affiche à côté de ce que tu as déjà noté pour ce voyage.",
-    "Mode voyage : le jour du départ, l'accueil, la carte et le budget passent sur la ville, avec le bandeau « En voyage à … · jour n/N ». « Retour à Xi'an » le coupe en un geste ; l'app revient seule sur Xi'an après la date de fin.",
-    "Sur place, pas de planning : la réserve d'activités est triée (incontournables, près de ton hébergement, tes envies, ouvert ce jour-là). Les lieux à réserver sont signalés, et « Il pleut » fait passer le plein air après."
-   ],
-   "trouve": [
-    "Rien n'est réservé ni envoyé : l'app rappelle seulement les dates. Les dates du voyage partent dans l'export et sont fusionnées à l'import.",
-    "Pas de carte hors connexion pour les autres villes, ni de prévision météo : des listes, et Amap depuis chaque fiche."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.40",
-   "date": "2026-12-13",
-   "modifie": [
-    "Menu > Budget : note une dépense en deux gestes, le montant puis la catégorie (repas, transport, logement, sorties, achats, autre), en ¥ ou en €. La date se change pour noter après coup.",
-    "Chaque dépense peut être rattachée à un voyage (une des destinations, « Avant le départ » pour le vol, le visa ou l'assurance, ou « Autre voyage ») ; sans choix, elle compte pour Xi'an.",
-    "Une seule ligne en haut : dépensé et reste sur ton budget (5 100 € au départ, à ajuster). Le détail par voyage, la liste et le taux 1 € = 7,20 ¥ (modifiable hors connexion) sont pliés. Rien n'apparaît à l'accueil."
-   ],
-   "trouve": [
-    "Les dépenses et le budget restent sur le téléphone et partent dans l'export ; l'import les fusionne. Les données déjà enregistrées ne changent pas."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.39",
-   "date": "2026-12-13",
-   "modifie": [
-    "Fiches : nouveau bouton « Habitué » pour les lieux où tu reviens souvent (quartier musulman, une cantine…). Ils ont leur section « Mes habitués » dans le Carnet, avec le dernier tampon, et un filtre dans l'Explorer.",
-    "Accueil : un lieu tamponné garde sa place normale, avec la marque « fait le … ». Un seul tampon suffit, rien à refaire.",
-    "Accueil : nouveau choix « Tous les lieux · seulement les nouveaux ». « Seulement les nouveaux » masque les lieux déjà tamponnés (habitués compris) ; ils restent listés dans « Classement », avec la raison.",
-    "Accueil : chaque jour, une sortie du bas de liste jamais mise en avant remonte en troisième « Ou bien », marquée « à redécouvrir »."
-   ],
-   "trouve": [
-    "Les données déjà sur le téléphone ne changent pas. La mémoire des sorties déjà mises en avant reste sur le téléphone, hors export."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.38",
-   "date": "2026-12-13",
-   "modifie": [
-    "Fiches : « Y aller » ouvre l'itinéraire en transports dans l'app Amap (高德地图) quand la position du lieu est relevée ; sinon « Amap » cherche le nom dans la bonne ville (Chengdu, Kunming, Yangshuo… et plus seulement Xi'an).",
-    "Sur iPhone, les boutons Amap ouvrent directement l'app (lien officiel iosamap://). Si elle ne s'ouvre pas, un bouton « Version web » apparaît.",
-    "Carte : « Aller à la station avec Amap » sous chaque station ; « 清真 autour de moi » et « autour de la station » ouvrent aussi l'app.",
-    "« Au chauffeur » et « Rentrer au campus » : même bouton, avec l'itinéraire jusqu'au campus."
-   ],
-   "trouve": [
-    "Coordonnées vérifiées : celles des fiches sont en GCJ-02 (relevées dans Amap ou 360地图), transmises telles quelles ; celles des stations (OpenStreetMap, WGS-84) sont converties avant l'envoi.",
-    "Pas encore essayé sur un vrai iPhone avec Amap installé : iOS peut demander « Ouvrir dans 高德地图 ? » la première fois."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.37",
-   "date": "2026-12-13",
-   "modifie": [
-    "Fiches : le choix de l'IA (GPT principal, GPT secondaire, Claude Max) est aussi juste au-dessus de « Vérifier les informations ». C'est le même réglage que dans la discussion."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.36",
-   "date": "2026-12-13",
-   "modifie": [
-    "Discussion : choisis sous le champ l'IA qui répond (GPT principal, GPT secondaire ou Claude Max). Le choix reste sur le téléphone et n'envoie rien ; seule l'IA choisie est déclenchée, par un routeur GitHub sans IA.",
-    "Chaque réponse affiche le nom de l'IA qui l'a écrite. Tu peux changer d'IA au milieu d'une discussion : toutes relisent tout le fil.",
-    "Tes messages montrent leur état : en attente d'envoi, envoyée, transmise, en cours de traitement (Claude), réponse reçue ou erreur.",
-    "Demande sans réponse : « Transférer à » l'envoie à une autre IA (ou la relance) sans la réécrire, fiche et photos comprises. Aussi sur les vérifications de fiche."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.35",
-   "date": "2026-12-12",
-   "modifie": [
-    "La discussion devient un chat avec historique : bouton « Historique » pour retrouver et rouvrir tes anciennes discussions, « ＋ Nouvelle » pour en commencer une.",
-    "Photos : le bouton appareil photo joint jusqu'à 4 photos (appareil ou galerie). Elles sont réduites sur le téléphone, attendent hors connexion si besoin, puis partent dans ton dépôt privé avec le message. Il faut que ton jeton GitHub ait aussi « Contents : lecture et écriture »."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.34",
-   "date": "2026-12-12",
-   "modifie": [
-    "Discussion : « Actualiser » et « Nouvelle discussion » sont juste au-dessus du champ de message (et « Actualiser » dans la bulle d'attente). « Nouvelle discussion » demande confirmation."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.33",
-   "date": "2026-12-12",
-   "modifie": [
-    "iPhone : la zone de message de la discussion est maintenant un champ que Safari ne préremplit pas (plus de « Préremplir le contact »)."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.32",
-   "date": "2026-12-12",
-   "modifie": [
-    "iPhone : la discussion ne propose plus « Préremplir le contact ». Les réglages GitHub (dépôt et jeton) passent sur une page à part, « Envoi GitHub », en bas de la discussion."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.31",
-   "date": "2026-12-12",
-   "modifie": [
-    "iPhone : le champ de la discussion (et les notes des fiches et des visites) n'est plus pris pour un champ d'adresse ; l'autocorrection revient."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.30",
-   "date": "2026-12-12",
-   "modifie": [
-    "Discussion continue : tant que tu ne touches pas « Nouvelle discussion », tes messages s'ajoutent au même ticket et ton IA relit tout le fil avant de répondre.",
-    "Bouton « En discuter » sur chaque fiche : la fiche (nom, pourquoi elle est là, halal, prix, horaires, adresse, accès, lieux du même secteur) part avec ta question.",
-    "Les « Échanges précédents » ne sont plus joints : le fil du ticket les remplace."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.29",
-   "date": "2026-12-12",
-   "modifie": [
-    "« Nouveautés » s'ouvre directement sur le journal des versions : la section « Réponses à tes messages » est retirée, les réponses sont dans la discussion (bouton bulle), anciennes comprises.",
-    "Pastilles : le point sur le menu signale une nouvelle version, celui sur la bulle une nouvelle réponse."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.28",
-   "date": "2026-12-12",
-   "modifie": [
-    "« Mes remarques » devient une discussion : bouton bulle en haut de chaque écran, à côté du menu, avec une pastille quand une réponse arrive. Tes messages à droite, les réponses de ton IA à gauche (mises en forme), « En attente de la réponse… » tant qu'elle n'a pas répondu, et le bouton « Actualiser ».",
-    "Fonctionnement inchangé : chaque message crée un ticket GitHub, part dès qu'il y a du réseau et attend sur le téléphone sinon. Les 3 derniers échanges sont joints automatiquement à chaque message, pour que ton IA sache de quoi tu parles.",
-    "La vérification des fiches ne change pas."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.27",
-   "date": "2026-12-12",
-   "modifie": [
-    "Yangshuo, Zhangjiajie, Kunming et Dali, Xiahe et Linxia ont maintenant leurs fiches de lieux : 22 pour Yangshuo, 14 pour Zhangjiajie, 32 pour Kunming et Dali, 18 pour Xiahe et Linxia. Nom en caractères, prix, horaires, halal, accès, fiabilité et bouton « Au chauffeur » (adresse en caractères quand le dossier la donne, sinon le nom à chercher dans Amap).",
-    "Ces quatre villes apparaissent aussi dans Explorer, avec leurs quartiers."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.26",
-   "date": "2026-12-12",
-   "modifie": [
-    "Les réponses (vérifications et remarques) s'affichent mises en forme : gras, italique, listes, liens et paragraphes, au lieu des astérisques bruts."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.25",
-   "date": "2026-12-12",
-   "modifie": [
-    "Vérification d'une fiche : un message sans ligne « Statut : » (par exemple « Reçu, en cours ») s'affiche comme « Vérification en cours », et non plus comme « partielle ou impossible ». Seul un message qui commence par « Statut : vérifié, partiel ou impossible » termine la vérification.",
-    "Le bouton « Actualiser » reste disponible après un résultat, pour relire la dernière réponse."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.24",
-   "date": "2026-12-12",
-   "modifie": [
-    "« Renvoyer la demande » est proposé dès qu'une vérification est envoyée, sans attendre une heure, avec une confirmation avant de créer le nouveau ticket."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.23",
-   "date": "2026-12-12",
-   "modifie": [
-    "Demande « Vérifier les informations » plus courte : ce qu'il faut faire et le format de réponse sont en tête, et elle demande de répondre seulement dans le ticket, sans toucher au site.",
-    "Une demande restée sans réponse plus d'une heure peut être renvoyée depuis la fiche (« Renvoyer la demande »). L'ancienne reste dans « Mes remarques »."
-   ],
-   "trouve": [
-    "Le ticket de vérification n° 12 n'a reçu aucune réponse, alors que les tickets simples en reçoivent une."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.22",
-   "date": "2026-12-12",
-   "modifie": [
-    "Chaque fiche a un bouton « Vérifier les informations » : il envoie tout seul une demande dans ton dépôt privé de remarques (identifiant, nom, ce que dit la fiche, date, ce qu'il faut vérifier). La fiche affiche ensuite « jamais vérifié », « en attente », « terminée » ou « partielle ou impossible », la date de la dernière vérification effective et le résultat. Une seule demande en attente par lieu.",
-    "Quatre destinations ajoutées dans Voyages : Yangshuo, Kunming et Dali, Xiahe et Linxia, Zhangjiajie (trajet, l'essentiel, halal, période, budget, tirés des dossiers).",
-    "Menu : « Nouveautés », « Mes remarques » et « Apparence : clair ou sombre » sont en tête. Un point rouge sur le bouton Menu signale une nouvelle version ou une nouvelle réponse."
-   ],
-   "trouve": [
-    "Aucune requête n'est faite à l'ouverture d'une fiche : la réponse se lit dans « Mes remarques » ou avec « Voir s'il y a une réponse » sur la fiche.",
-    "Les quatre nouvelles destinations n'ont pas encore de fiches de lieux ni d'adresses « au chauffeur » : des listes tirées des dossiers."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.21",
-   "date": "2026-12-12",
-   "modifie": [
-    "Les réponses du propriétaire du dépôt s’affichent dans « Nouveautés » et sous chaque remarque envoyée depuis ce carnet, même sans nouvelle version de l’app.",
-    "Vérification à l’ouverture, au retour en ligne et toutes les 45 secondes tant que la rubrique est visible. Le bouton « Actualiser » permet de vérifier tout de suite.",
-    "La dernière réponse à chaque remarque reste lisible hors connexion sur ce téléphone. Elle est exclue de l’export et effacée quand tu oublies le jeton."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.20",
-   "date": "2026-12-12",
-   "modifie": [
-    "Réglages : « Vérifier les mises à jour » montre la version installée et la version en ligne, et recharge l'app si une nouvelle version existe (tes données restent).",
-    "À l'installation d'une version, les fichiers sont relus sur le réseau : avant, une nouvelle version pouvait garder l'ancienne page en cache.",
-    "L'app cherche aussi une mise à jour quand tu y reviens (au plus toutes les 30 minutes)."
-   ],
-   "trouve": [
-    "Cause probable du retard de la v5.19 : sur iPhone, rouvrir l'app la reprend souvent sans la recharger, donc sans chercher de mise à jour ; et les fichiers peuvent rester quelques minutes dans le cache du navigateur."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.19",
-   "date": "2026-12-12",
-   "modifie": [
-    "Aucun changement dans l'app : test du retour des remarques."
-   ],
-   "trouve": [],
-   "remarques": [
+  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
+  "versions": [
     {
-     "issue": 1,
-     "reponse": "appliquée",
-     "texte": "Test bien reçu : l'envoi depuis l'app et la réponse par « Nouveautés » fonctionnent."
+      "version": "7.8.0",
+      "date": "2026-12-21",
+      "modifie": [
+        "Hong Kong ajouté : guide complet (dossier du 21 décembre 2026) avec 38 fiches en 4 quartiers (Kowloon, l'île, Lantau, randos et îles) : 11 adresses pour manger et prier (dim sum et canard rôti halal, galettes de bœuf d'Islam Food…), 6 hébergements, 21 sorties.",
+        "Visa en tête du guide : Hong Kong, c'est sortir de Chine continentale. Demander 2 entrées au dépôt du visa en France, sinon une entrée supplémentaire à Xi'an (2 à 4 semaines, avant le 10 avril pour le 1er mai), et réserver le billet de retour avant la frontière.",
+        "Trajet économique conseillé : vol promo Xi'an → Shenzhen puis la frontière à pied ; le moins cher : train de nuit Z232 en couchette ; le train direct (un par jour, 11 h 04 → 21 h 22, ≈ 1 040 ¥) est le plus cher.",
+        "À savoir : Symphony of Lights arrêté depuis le 18 novembre 2026 ; Pâques à Hong Kong (26-29 mars), Art Basel (25-27 mars), Sevens (9-11 avril), pluies de mai-juin et typhons dans les alertes de tes dates.",
+        "Mode voyage : 6 journées à Hong Kong, la liste « À réserver » du dossier, et 13 lieux placés d'après OpenStreetMap. À Hong Kong, « Y aller » ouvre Plans sur iPhone ou Google Maps (pas Amap)."
+      ]
+    },
+    {
+      "version": "7.7.2",
+      "date": "2026-12-21",
+      "modifie": [
+        "Sorties : retrait de « Steak entre amis » et « Le Xi'an hui côté est », qui enchaînaient deux repas ; « Burgers et ruelles » et « Raviolis vapeur du matin » n'ont plus qu'un repas, les autres adresses sont citées en variante.",
+        "Adresses de Xi'an : 97 des 112 restaurants retrouvés dans Amap (adresse, lien et nom à chercher) ; 13 renvoient à une autre succursale, c'est écrit dans la fiche ; 2 introuvables."
+      ]
+    },
+    {
+      "version": "7.7.0",
+      "date": "2026-12-21",
+      "modifie": [
+        "Xi'an : 108 nouvelles adresses 清真 choisies sur Dianping (20 au plus par catégorie : spécialités, Nord-Ouest, fondues, grillades, Xinjiang, poisson, cuisines étrangères, sucré), sans doublon, statut « probablement adapté » et une image pour chacune.",
+        "Sorties : 26 sorties de Xi'an proposent maintenant un ou deux repas 清真 tout près, pris dans ces adresses ; 4 nouvelles sorties (burgers et ruelles, petit-déjeuner hui, steak entre amis, le Xi'an hui côté est).",
+        "Images : poisson, curry, steak et plats du Shaanxi ont leur photo d'illustration."
+      ]
+    },
+    {
+      "version": "7.6.1",
+      "date": "2026-12-21",
+      "modifie": [
+        "Fast-food : ce que disent les gens (Reddit, YouTube) ajouté dans chaque fiche « Fast-food et chaînes ». Dicos 德克士 passe en « à demander » : des musulmans disent que certains magasins servent du poulet halal, d'autres non.",
+        "Images : les fiches burgers, pizza, poulet frit, thé au lait, pâtisseries et nouilles reçoivent automatiquement la bonne photo."
+      ]
+    },
+    {
+      "version": "7.6.0",
+      "date": "2026-12-21",
+      "modifie": [
+        "Nouvelle catégorie « Fast-food et sucré » : un filtre dans Explorer, une envie dans Aujourd'hui, et la recherche comprend burger, KFC, pizza, thé au lait, café…",
+        "Xi'an : 9 adresses de burgers, pizzas, poulet frit et sushis 清真 (Dianping, probablement adaptées ; Verona à vérifier, odeur d'alcool signalée) et 2 fiches « ce qui est halal ou pas » pour les chaînes et les thés au lait.",
+        "Shanghai : 7 adresses (burgers 清真 Kouqing et Qudamah, turc, buffet, raviolis) ; une fiche « Fast-food et chaînes » dans chaque destination ; Zhangjiajie : les nouilles de Lanzhou de Wulingyuan.",
+        "Une photo pour chaque nouvelle fiche (Wikimedia Commons, crédits dans la fiche)."
+      ]
+    },
+    {
+      "version": "7.5.3",
+      "date": "2026-12-20",
+      "modifie": [
+        "Discussion avec l'IA : les liens vers les sous-fiches (piscine, gymnase et fitness du campus, adresses de Lanzhou…) mènent à la bonne fiche ; « Piscine du campus » entier devient le lien."
+      ]
+    },
+    {
+      "version": "7.5.2",
+      "date": "2026-12-20",
+      "modifie": [
+        "Recherche : Zhangye, Dunhuang, Dali, Guilin, Xingping et Linxia filtrent maintenant ces lieux-là (et non toute la destination parente) : « zhangye » ne montre plus les hôtels de Lanzhou."
+      ]
+    },
+    {
+      "version": "7.5.1",
+      "date": "2026-12-20",
+      "modifie": [
+        "Discussion avec l'IA : quand une réponse écrit « Grande Mosquée de Xi'an (xian-123) », le lien est sur le nom du lieu et le code disparaît."
+      ]
+    },
+    {
+      "version": "7.5.0",
+      "date": "2026-12-20",
+      "modifie": [
+        "Nouvelle recherche dans tout le carnet : chaque mot compte (« halal chengdu », « musée de Xi'an »), accents, pluriels et fautes de frappe tolérés (« nouiles », « mosque »), synonymes (« guerriers » trouve l'armée de terre cuite, « pao mo » le paomo), caractères et pinyin, noms de villes (filtre la ville), types de lieux (« resto », « hôtel », « bains »).",
+        "Résultats classés par pertinence : le mot dans le nom du lieu d'abord, l'expression exacte en tête, les simples mentions ensuite ; les résultats trop lointains sont écartés."
+      ]
+    },
+    {
+      "version": "7.4.7",
+      "date": "2026-12-20",
+      "modifie": [
+        "Discussion avec l'IA : un lieu cité par son nom chinois (ou son code, ex. xian-123) devient un lien ; un toucher ouvre directement sa fiche."
+      ]
+    },
+    {
+      "version": "7.4.6",
+      "date": "2026-12-20",
+      "modifie": [
+        "Recherche : les résultats sont classés par pertinence (le mot dans le nom du lieu ou son type avant les simples mentions), Xi'an en tête à égalité ; « mosquée » ou « prier » montre d'abord les mosquées, la Grande Mosquée de Xi'an en premier ; les fiches de Xi'an affichent « Xi'an » dans les résultats."
+      ]
+    },
+    {
+      "version": "7.4.5",
+      "date": "2026-12-20",
+      "modifie": [
+        "Grande Mosquée de Xi'an : texte de test de la v7.4.4 retiré (l'essai de correction automatique a réussi)."
+      ]
+    },
+    {
+      "version": "7.4.4",
+      "date": "2026-12-20",
+      "modifie": [
+        "Grande Mosquée de Xi'an : ajout d'un texte de test à la fin de la description, pour essayer la correction automatique."
+      ]
+    },
+    {
+      "version": "7.4.3",
+      "date": "2026-12-20",
+      "modifie": [
+        "« À réserver » mis à jour pour les lieux ajoutés en v7.4.0 : Shanghai (Disneyland, ERA, teamLab, escape game, jeu de Qibao), Pékin (Palais d'été, temple des Lamas, temple du Ciel, acrobaties, 德云社, Universal), Canton (grande roue, Chimelong), avec lien vers la fiche ; les réservations déjà listées renvoient aussi vers leur fiche."
+      ]
+    },
+    {
+      "version": "7.4.2",
+      "date": "2026-12-20",
+      "modifie": [
+        "Voir les étapes d'une sortie : le texte ne déborde plus à droite (la page ne défile plus de gauche à droite). Toutes les sorties vérifiées sur des écrans de 320 et 390 px."
+      ]
+    },
+    {
+      "version": "7.4.1",
+      "date": "2026-12-20",
+      "modifie": [
+        "124 nouvelles photos uniques vérifiées pour tous les lieux ajoutés en v7.4.0 (Shanghai, Pékin, Chongqing, Canton et Xi'an) : 467 fiches sur 467 ont désormais chacune leur propre photo distincte, sans aucun doublon binaire ni visuel (474 photos au total, cache photos-carnet-v4).",
+        "Vignettes photo compactes et discrètes ajoutées dans les listes auparavant purement textuelles : « Autres sorties possibles » sur Aujourd'hui, « Toutes les sorties possibles » (et sorties écartées), ainsi que l'onglet « Lieux » de chaque destination dans Voyage."
+      ]
+    },
+    {
+      "version": "7.4.0",
+      "date": "2026-12-20",
+      "modifie": [
+        "Shanghai, Pékin, Chongqing et Canton : 121 nouvelles fiches (incontournables d'un premier voyage et « Pour s'amuser »), avec quartiers, statut halal et niveau de fiabilité.",
+        "Nouveau type « Pour s'amuser » (jeux, sensations, KTV, trucs marrants) dans toutes les destinations, Xi'an compris : parc à montagnes russes, parc d'attractions des Qinling, karting, plus 4 fiches existantes rangées dedans.",
+        "Aujourd'hui : les boutons « date », « d'où je pars » et « Affiner » ouvrent chacun leur propre réglage ; « Affiner » propose « Qu'est-ce que j'ai envie de faire » (manger, visiter, sortir, m'amuser…), en grisant ce qui est fermé à l'heure choisie.",
+        "Cartes de sortie : titre qui décrit toute la sortie, repas affiché comme une vraie étape, mini-chronologie avec heure fixe et heure estimée, petite photo par étape, nombre d'étapes plus lisible.",
+        "Montrer : réponses Oui/Non traduites en français dans les questions halal ; « Rentrer » devient « Rentrer au campus NPU »."
+      ]
+    },
+    {
+      "version": "7.3.3",
+      "date": "2026-12-20",
+      "modifie": [
+        "Toutes les fiches ont désormais leur propre photo unique (343 sur 343) : remplacement des 192 photos partagées ou répétées (restaurants halal, hébergements, parcs, musées, marchés, temples et gares sur toutes les destinations) plus 2 doublons visuels préexistants (parc des pivoines de Xi'an et grotte d'Argent de Yangshuo).",
+        "Toutes les nouvelles photos ont été recherchées sur l'ensemble du web, vérifiées visuellement sur planches contact (sans filigrane, plats strictement adaptés) et contrôlées par empreinte binaire et perceptuelle (0 doublon).",
+        "Cache photo mis à jour (photos-carnet-v3) pour remplacer automatiquement les anciennes vignettes sur le téléphone à la mise à jour."
+      ]
+    },
+    {
+      "version": "7.3.2",
+      "date": "2026-12-20",
+      "modifie": [
+        "Campus NPU (12 fiches) : chaque rubrique du campus de Chang’an a désormais sa propre photo réelle vérifiée (porte principale de NPU, coucher de soleil sur le campus, bibliothèque et lac Qizhen, résidences, navette inter-campus, bus de Xi’an, hôpital NPU, hôtel Nanshanyuan, supermarché, colis Cainiao, carte SIM China Unicom et allée du campus).",
+        "Sport (8 fiches) : fini la photo d’escalade partout — piscine couverte et gymnase Aoxiang de NPU, salle de fitness, ski indoor de Xi’an, CBA All-Star, Chengdu Rongcheng FC, voie verte cyclable de Chengdu et supporters de Lanzhou ont chacun leur vraie photo dédiée (la photo d’escalade reste uniquement sur la salle de bloc Rocher 13)."
+      ]
+    },
+    {
+      "version": "7.3.1",
+      "date": "2026-12-20",
+      "modifie": [
+        "IA : la barre du haut (IA · Historique · + Nouvelle) reste désormais fixe avec un fond flouté translucide, accessible en un geste même tout en bas d’une longue réponse."
+      ]
+    },
+    {
+      "version": "7.3.0",
+      "date": "2026-12-20",
+      "modifie": [
+        "Onglet Semaine retiré : la barre du bas redevient celle de la v6.11 (Aujourd'hui, Explorer, 清真 Montrer, IA, Carnet).",
+        "L'IA revient dans la barre du bas, avec sa pastille de réponses non lues ; le bouton IA en haut de l'écran disparaît.",
+        "Les boutons « Planifier » et le bloc « Prévu aujourd'hui » disparaissent ; « Cette semaine » reste sur l'accueil. Les jours déjà épinglés restent dans tes données et dans l'export."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "7.2.2",
+      "date": "2026-12-19",
+      "modifie": [
+        "Aujourd’hui : les 4 meilleures sorties du moment se parcourent maintenant en slider horizontal (avec photos), et les autres restent en liste juste en dessous.",
+        "Lien Semaine → Aujourd’hui : ce que tu épingles sur un jour dans Semaine s’affiche automatiquement en tête d’Aujourd’hui le jour J (bloc « Prévu aujourd’hui »).",
+        "Semaine : les boutons d’ajout affichent la date sélectionnée (+ jeu. 25, + ven. 26…) pour voir immédiatement quel jour tu remplis.",
+        "Mode sombre iOS : la barre de statut tout en haut (heure, batterie, Dynamic Island) passe bien en sombre (#111317) au lieu de rester beige."
+      ]
+    },
+    {
+      "version": "7.2.1",
+      "date": "2026-12-19",
+      "modifie": [
+        "Voyages : les boutons voiture (adresse au chauffeur) s’affichent désormais en français clair au lieu de caractères chinois seuls.",
+        "Fiches : la photo d’en-tête occupe toute la largeur avec un dégradé doux vers le fond papier et le bouton fermer flottant au-dessus.",
+        "Accueil : espacement corrigé autour du bouton « Voir mon carnet » une fois les 20 incontournables triés."
+      ]
+    },
+    {
+      "version": "7.2.0",
+      "date": "2026-12-19",
+      "modifie": [
+        "Photos : 139 photos vérifiées visuellement couvrant les 10 destinations et les 343 fiches (monuments, campus NPU, plats halal et ambiances), gardées hors connexion.",
+        "Images épurées : suppression des bandeaux de source en bas à droite des photos (les crédits restent dans Carnet › Mes données › Photos › Crédits).",
+        "Carte de Xi'an : plus aucun lieu sélectionné d'office à l'ouverture, bouton ✕ pour fermer l'aperçu, fermeture fiable en touchant le fond de carte, boutons zoom et actions dégagés au-dessus du carton, et relief cartographique affiné (remparts, voies rapides, lignes de métro et lacs)."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "7.1.0",
+      "date": "2026-12-19",
+      "modifie": [
+        "Nouveau style « carnet » : papier crème, rouge sceau, grands titres, cartes arrondies ; thème sombre « encre de nuit ».",
+        "Photos : 15 photos libres de droits (Wikimedia Commons) pour les grands sites, les villes et quelques plats, gardées hors connexion. Crédits dans Mes données › Photos.",
+        "Tes photos : « Ajouter ma photo » dans le pli « Ma visite » d'une fiche, ou plusieurs d'un coup dans Mes données › Photos (fichiers nommés par l'id de la fiche). Elles restent sur le téléphone, jamais dans l'export ni la sauvegarde GitHub ; sauvegarde à part en fichier.",
+        "Fiche plus aérée : l'essentiel en haut, le reste dans « Tout savoir ».",
+        "Carte de Xi'an façon carnet : remparts en vermillon, sceaux rouges, carte du lieu en bas de l'écran.",
+        "Accueil : un seul bouton « Affiner » regroupe les filtres.",
+        "La v6.11 reste disponible : Carnet › Version › Version classique."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "7.0.0",
+      "date": "2026-12-19",
+      "modifie": [
+        "Nouvelle barre : Aujourd'hui, Semaine, 清真 Montrer, Explorer, Carnet. L'IA passe dans un bouton en haut de l'écran, avec la pastille des réponses non lues ; « Demander à l'IA sur ce lieu » reste sur chaque fiche.",
+        "Ma semaine : épingle un lieu ou une sortie sur un jour (bouton « Planifier »). L'app vérifie l'ouverture ce jour-là, le halal et rappelle l'heure du dernier métro pour rentrer ; en voyage, le retour à l'hébergement. « À réserver et à savoir » y est en entier.",
+        "Montrer : cinq onglets d'un geste (清真, 5 questions, Lieu · VTC, Rentrer, Phrases).",
+        "Explorer : Lieux, Carte, Voyages et NPU au même niveau ; les programmes des 10 destinations se lisent dès la préparation.",
+        "Carnet : dépenses du jour tout en haut, check-list cochable (avant le départ, puis à ton arrivée). Nouveautés passent dans Carnet › Version.",
+        "Sauvegarde automatique, à activer dans Mes données : le carnet se recopie dans ton dépôt GitHub privé dès qu'il change et que le réseau passe ; « Restaurer depuis GitHub » le fusionne. Rien n'est envoyé si le dépôt est public.",
+        "La v6.11 reste disponible telle quelle : Carnet › Version › Version classique, avec les mêmes données."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.11.0",
+      "date": "2026-12-17",
+      "modifie": [
+        "IA › Qui répond ? : Claude peut répondre avec ton abonnement Max ou avec tes crédits API. Trois choix : Max puis crédits API si Max ne peut pas (quota atteint), Max seulement, crédits API seulement. Gardé sur ce téléphone.",
+        "Une réponse venue des crédits API porte le nom « Claude (crédits API) » et son coût estimé. « Qui répond ? » affiche les dépenses du mois et une estimation du nombre de réponses restantes."
+      ]
+    },
+    {
+      "version": "6.10.0",
+      "date": "2026-12-14",
+      "modifie": [
+        "Recherche : elle trouve aussi les phrases à montrer, en français, en pinyin ou en caractères (« toilettes », « xiexie », « 谢谢 »). Une phrase touchée s'ouvre en grand dans Montrer.",
+        "Montrer › Phrases utiles : chaque phrase se touche pour s'afficher en grand, avec son pinyin ; le retour rouvre son groupe.",
+        "Mes données : la date de ta dernière copie et ce qui a changé depuis. Après deux semaines sans copie, le Carnet te le rappelle en ocre. La protection du stockage est lue en direct, avec un bouton pour la demander.",
+        "Version : la dernière vérification réussie reste notée, avec un conseil pour mettre l'app à jour depuis la Chine (données mobiles de ta carte française).",
+        "Plus de notes de coulisses (« à ta demande », « ancienne note », « recopiés des dossiers »…). Une info sans source retrouvée s'appelle maintenant « simple idée ».",
+        "Typographie française : espaces insécables devant : ; ! ? et dans « », entre un nombre et son unité (8 h 30, 25 ¥) ; césure des paragraphes.",
+        "Sur iPad ou iPhone couché : une colonne centrée. La carte et le carton Montrer gardent toute la largeur.",
+        "Petits boutons (segments, puces, « Sources ») : une zone de toucher d'au moins 44 px, sans changer leur dessin.",
+        "Barre d'onglets : « Montrer » devient un sceau rectangulaire posé dans la barre, aligné sur les autres onglets ; rien ne dépasse, même sur un petit iPhone.",
+        "Lecteurs d'écran : sur la carte et dans « Ma vie à NPU », le nom lu commence par le texte affiché. Les bulles de la carte ne touchent plus les anneaux 清真.",
+        "Tests : 13 nouveaux garde-fous."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.9.0",
+      "date": "2026-12-14",
+      "modifie": [
+        "Aujourd'hui, avant le départ : le titre compte les jours, « Xi'an dans 76 jours ». Juste dessous, « date à confirmer » reste tant que tu n'as pas coché « Dates confirmées ».",
+        "Une barre « Demander à l'IA… » sur Aujourd'hui : elle ouvre la discussion, saisie prête. Rien ne part sans « Envoyer ».",
+        "Rentrer avant minuit, d'où que tu partes : « sois au métro Guoji Yixue Zhongxin 西安国际医学中心 avant 23 h 15 », puis DiDi (estimation). Les stations connues deviennent des repères. Sur le campus, le carton Rentrer, Aujourd'hui et le repère.",
+        "Ma vie à NPU : dans chaque rubrique, la réponse vient en premier, en gras ; détails et sources sont repliés.",
+        "Depuis Aujourd'hui, « Ma vie à NPU » et les idées de week-end s'ouvrent sans quitter l'onglet ; « ‹ Aujourd'hui » te ramène là où tu étais.",
+        "Corrigé : dans la liste des voyages, le nom latin s'ajoutait aux grands caractères (« Chengdu 成都 ») et débordait sur le nom.",
+        "Tests : 7 nouveaux garde-fous."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.8.0",
+      "date": "2026-12-14",
+      "modifie": [
+        "Tes questions halal (écran « 清真 », « Phrases ») : dès qu'une réponse pose problème, le bilan le dit en rouge, « ✕ À éviter ». « Noter sur ce lieu » ou « Noter dans un lieu » l'enregistre, daté, sur la fiche.",
+        "Un lieu noté « à éviter » l'est partout : fiche, listes, carte (il perd son « 清 ») et Aujourd'hui, où il n'est plus proposé pour manger. Il passe en bas des listes. « Annuler », sur la fiche, rend le statut d'avant.",
+        "Un bilan rassurant se note aussi, mais ne change jamais le statut halal : seule l'enseigne 清真 compte.",
+        "Tes propres lieux ont une vraie fiche : « Montrer ce lieu », « Y aller », « Demander à l'IA » et « Faire vérifier et compléter ». « Supprimer ce lieu » devient un lien rouge à part, avec « Annuler ».",
+        "Un partage Amap ou Dianping collé est nettoyé : il ne reste que le nom et l'adresse, sans téléphone, horaires, note ni lien.",
+        "Tests : 7 nouveaux garde-fous (questions halal, tes lieux, collage, export et import)."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.7.0",
+      "date": "2026-12-14",
+      "modifie": [
+        "La fiche commence par ce qui sert à décider : le nom court et le chinois, puis le halal, ouvert ou fermé maintenant (sur place, quand les horaires sont simples), le prix et la station. « Montrer ce lieu » arrive juste après : au premier écran pour 155 des 169 fiches de Xi'an.",
+        "Une seule ligne de fiabilité en tête : le niveau, puis la vérification la plus récente avec son origine (dossier, IA ou ton passage). Les sources, datées point par point, sont réunies dans le pli « Sources et fiabilité ».",
+        "Le résumé passe en romain, sur 3 lignes (un toucher l'ouvre). Les 17 résumés qui citaient leurs sources les laissent dans le pli.",
+        "Vérification par une IA : la réponse est demandée et affichée point par point (halal, horaires, prix, adresse). Un point changé s'affiche sous la ligne concernée de la fiche.",
+        "Moins de jargon : « pas encore relevé » au lieu de « Non trouvé » et de « manque », plus de numéro de ticket, ni de coordonnées GCJ-02 au premier plan, ni d'« export de la V5 ».",
+        "Les noms écrits seulement en caractères chinois ont maintenant leurs lettres latines : le tri « près du métro Zhonglou, tour de la Cloche » au lieu de « près de 钟楼 », les stations des listes, de la carte, des sorties et des trains, les quartiers, rues, plats et sources les plus cités. 35 restaurants et 33 adresses des dossiers de voyage au nom chinois seul ont un nom français partout, les caractères restent sur la ligne d'en dessous et sur les cartons. Le bus « 346区间 » s'écrit « 346 court ».",
+        "Tests : de nouveaux garde-fous vérifient la fiche sur les 343 lieux et qu'aucun choix de tri, nom de lieu, repas ou station de la carte ne reste en caractères seuls ; un scénario vérifie la vérification point par point."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.6.0",
+      "date": "2026-12-14",
+      "modifie": [
+        "Un signe, un sens : le rond (plein, à moitié ou vide) ne dit plus que la fiabilité, toujours suivi de son mot (confirmé, envisagé, simple idée, ta règle). Le halal s'écrit en toutes lettres (« 清真 confirmé », « 清真 probable », « halal non vérifié »), l'ouverture aussi (« ouvert jusqu'à 21 h »).",
+        "Explorer : chaque lieu tient sur deux lignes, le nom court puis halal, station, prix et ★ ; cinq lieux entiers tiennent à l'écran au lieu d'un. Le tri est écrit au-dessus de la liste (recommandés, ou près d'une station) et la légende disparaît. Le nom chinois reste dans la fiche.",
+        "Carte de Xi'an : elle s'annonce « Lieux par station de métro », montre d'une punaise les adresses relevées, et sa légende tient en 3 signes derrière « ? ».",
+        "« Comment lire les fiches » devient « Signes et sources » : fiabilité, halal, ouverture, ★, signes de la carte, et les détails techniques des coordonnées (GCJ-02, WGS-84).",
+        "Les ★ sont lues « incontournable, 3 étoiles sur 3, avis de Claude » par la lecture d'écran.",
+        "Tests : de nouveaux garde-fous refusent un rond sans mot et vérifient la liste en deux lignes."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.5.0",
+      "date": "2026-12-14",
+      "modifie": [
+        "IA, pastille : celle de l'onglet IA ne s'allume plus que pour les réponses non lues, avec leur nombre, et plus pour une nouvelle version. Une réponse de vérification lue sur sa fiche compte comme lue.",
+        "IA, messages éphémères : plus de bandeau sur le champ de saisie après un envoi ; l'état est écrit sous ta bulle et clignote quand il change. Ailleurs, le bandeau se pose au-dessus de la zone d'action (ou d'une feuille courte) et reste selon sa longueur.",
+        "IA, choix de l'IA : une seule puce « IA : … », dans la discussion et sur la fiche, qui ouvre « Qui répond ? ». Chaque IA y est décrite par ce qu'elle est pour toi, son délai de première réponse mesuré sur ce téléphone et sa dernière réponse. « Transférer » montre les mêmes lignes ; depuis une fiche, on revient à la fiche.",
+        "IA, actions de secours : « Envoyer maintenant », « Réessayer », « Régler GitHub », « Vérifier maintenant », « Actualiser » et « Transférer » deviennent de vrais boutons ; « Retirer » est mis à l'écart.",
+        "IA, erreurs : un jeton GitHub refusé est annoncé tout de suite, dans le bandeau et sous chaque message en attente, sans promettre de nouvel essai, même derrière un envoi à confirmer. Une erreur d'IA ne donne plus qu'une bulle, avec les actions dessous.",
+        "« Demander à l'IA » là où naît la question : dans une recherche sans résultat, sous « Près de [station] » sur la carte et dans Ma vie à NPU (fiche du campus jointe). La question est préremplie ; rien ne part sans « Envoyer ».",
+        "Tests : 32 scénarios pour la chaîne IA, dont 4 nouveaux."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.4.3",
+      "date": "2026-12-14",
+      "modifie": [
+        "Vérification par une IA : « Vérifiée » seulement si la réponse cite au moins une source (un lien, ou une ligne « Sources : … ») ; sinon « Réponse sans source », et la date de vérification de la fiche ne bouge pas. « Terminé » ne vaut plus « vérifié ».",
+        "La date de vérification est le jour où la réponse arrive, à ton heure : elle ne peut plus précéder la demande. La demande envoyée à l'IA réclame une ligne « Sources : … ». 28 scénarios testés."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.4.2",
+      "date": "2026-12-14",
+      "modifie": [
+        "Discussion IA : un premier message écrit avant de régler GitHub reste à l'écran une fois le réglage fait, puis sa réponse s'affiche dans la même discussion, sans passer par « Historique ». 27 scénarios testés.",
+        "Explorer : le chiffre sans légende qui apparaissait dans les lignes de la liste a disparu.",
+        "Aujourd'hui : « Rentrer » et les boutons forment un seul pied de carte ; plus aucune ligne ne passe à moitié dessous. L'explication « Comment je choisis » vient juste avant.",
+        "Mêmes mots partout pour l'IA : « Demander à l'IA », « Faire vérifier », « Actualiser », « Oublier le dépôt et le jeton », « Demande de vérification envoyée ». « Envoyer » paraît grisé tant que le champ est vide.",
+        "Finitions : marges égales dans « Envie », « Plus tard » et « Pas pour moi » ; bordure des champs plus visible ; noms lus par VoiceOver corrigés (Montrer, Tamponner, fichier d'import)."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.4.1",
+      "date": "2026-12-13",
+      "modifie": [
+        "Discussion IA : si la connexion coupe juste après que GitHub a reçu ton message, un navigateur peut le renvoyer de lui-même (Chrome le fait). L'app repère le double et le retire, commentaire supprimé ou ticket fermé, sans jamais toucher à l'original. 25 scénarios de coupure testés."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.4",
+      "date": "2026-12-13",
+      "modifie": [
+        "Carte : l'explication s'affiche une fois, puis derrière « ? ». « Me situer » n'apparaît qu'après un test concluant sur ton iPhone : « ? » › « Faire le test », puis « Oui, c'est juste » ou « Non, décalé ». À faire à Xi'an.",
+        "Listes (Explorer, Carnet, lieux des destinations) : la légende des points en tête (清真 confirmé, probablement adapté, non vérifié).",
+        "Carnet : les listes vides tiennent en une ligne, avec quoi faire ; « Dernier export : le 13 décembre 2026 » (la coquille « déc.. » est corrigée).",
+        "Importer : un message exact (« Ce texte ne ressemble pas à un export du carnet… Rien n'a changé. ») et les dépenses toujours citées dans le résumé.",
+        "« Vérifier les mises à jour » lit un petit fichier de version au lieu de retélécharger toute l'app.",
+        "Petits écrans : rien ne déborde à 320 px (IA, destinations) ; tests automatiques à 320, 375, 390 et 430 px et cartons en paysage."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.3",
+      "date": "2026-12-13",
+      "modifie": [
+        "Ma vie à NPU : six rubriques en tuiles (sport, manger, transports, résidence, commerces, université), chacune sur sa page, avec « ‹ Ma vie à NPU » et les autres rubriques en bas. La navette et « Maintenant » restent en tête.",
+        "Destinations : le nom en grand (成都 Chengdu), la durée, le train et le halal en une ligne, puis la carte « Mon voyage » et quatre onglets : Programme (ou L'essentiel), À réserver avec le nombre de choses à faire, Lieux, Infos.",
+        "Mon voyage : « Choisir mes dates » ouvre le formulaire, « Plus tard » le referme ; une fois confirmé, les dates, « Modifier » et « Annuler le voyage ». La liste à réserver s'affiche aussi avant de confirmer, calculée sur les dates du moment.",
+        "Lanzhou : la version du voyage (2, 4 ou 5 jours) suit tes dates, sauf si tu en choisis une autre pour ces mêmes dates.",
+        "Un pont ou un jour férié s'affiche « Foule » au lieu de « À éviter », sauf quand le dossier dit de l'éviter.",
+        "Mode voyage : « Ta journée » en titre ; « Il pleut ? » dit ce qu'il remplace, ou que ta journée est déjà à l'abri, et s'en souvient jusqu'au soir. Ce qui est fermé ce jour-là passe sous « Autres jours »."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.2",
+      "date": "2026-12-13",
+      "modifie": [
+        "Aujourd'hui, avant l'arrivée : un titre, une ligne « Ta préparation » (tri, installation, export) et les incontournables un par un avec « 4 / 20 ». Les billets de la semaine n'y sont plus : ils reviennent sur place.",
+        "Aujourd'hui, sur place : la date, « Ce soir », puis une rangée de puces (quand, d'où tu pars, secteur, temps, nouveaux). Tous les réglages sont dans une seule feuille « Ta proposition ». La carte dit pourquoi elle est en tête, avec « Comment je choisis ».",
+        "Fiche : une ligne de provenance (● confirmé, ◐ envisagé, ○ simple idée, date de la dernière vérification, sources), seulement les valeurs connues puis « Non trouvé : … », « Montrer ce lieu », « Y aller », « Demander à l'IA ». En bas : « Tamponner » et un seul choix (À découvrir, Envie, Plus tard, Habitué, Pas pour moi).",
+        "Vérification par une IA : l'état et le bouton sur la même ligne.",
+        "Carton : onglets 清真, Ce lieu, Rentrer, Phrases. Depuis une fiche, « ‹ Fiche » y ramène. Le nom en grand, puis l'adresse et la phrase ; la traduction sous un filet. Les 5 questions halal une par une, puis un résumé et un avis prudent. En paysage, le texte s'agrandit.",
+        "Carton : l'écran reste allumé quand le téléphone le permet (iOS 18.4 et plus, app installée) ; « Écran maintenu allumé » ne s'affiche que si c'est le cas.",
+        "Chengdu : le programme suit les dates du voyage (confirmé, sinon le formulaire « Partir », avec les départs suggérés).",
+        "Carnet plus léger : 95 Ko de moins, sans rien perdre."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.1.1",
+      "date": "2026-12-13",
+      "modifie": [
+        "Voyages : « Modifier » et « Annuler le voyage » sont sous les dates (avant, l'annulation était tout en bas). En modifiant, « Garder les dates actuelles » remet tout comme avant : rien ne change tant que tu ne confirmes pas.",
+        "Corrigé : les dates d'un voyage confirmé s'affichaient en tout petit."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.1",
+      "date": "2026-12-13",
+      "modifie": [
+        "V6, 2e étape : cinq onglets (Aujourd'hui, Explorer, 清真 Montrer, IA, Carnet). Le menu disparaît, son contenu est dans les onglets.",
+        "Onglet IA : discussion, vérifications et nouveautés réunies ; « Répond : … » sous le champ pour choisir l'IA ; ton brouillon est gardé.",
+        "Envoi sans perte ni doublon : chaque message laisse une trace avant de partir ; après une coupure ou une erreur, l'app le cherche sur GitHub et ne le renvoie que s'il n'y est pas. Nouvel essai automatique, au retour du réseau et à l'ouverture.",
+        "Corrigé : après un redémarrage, un message en attente partait vers GPT principal au lieu de l'IA choisie.",
+        "Explorer : Lieux, Carte et Guides sous une même recherche, filtres en puces. Guides : Ma vie à NPU, Repères, À ton arrivée et les dix destinations.",
+        "Sur place, Aujourd'hui commence par le campus du moment (cantine 清真, navette, bus) en tableau.",
+        "Carnet : listes, voyages, dépenses et réglages, dont tes dates de séjour."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "6.0",
+      "date": "2026-12-13",
+      "modifie": [
+        "V6, 1re étape : les fondations. Rien ne change encore de place ; la nouvelle organisation (cinq onglets, onglet IA) arrive à l'étape suivante.",
+        "Texte plus grand et plus lisible : corps de 17 px qui suit la taille de texte réglée sur l'iPhone, six tailles seulement dans toute l'app. Boutons, puces et sélecteurs ont chacun une seule forme.",
+        "Le rouge est réservé au sceau, à tes marques (tampon, Envie choisie) et à ce qui efface. Les mises en garde passent en ocre ; nouveautés et date simulée en bleu encre.",
+        "Halal écrit en toutes lettres sur une puce (清真 confirmé, probablement adapté, non vérifié) ; les niveaux de fiabilité ● ◐ ○ sont dessinés pareil partout.",
+        "Feuilles : le titre reste en haut quand tu fais défiler ; l'écran derrière une feuille ouverte est inactif. Messages en bas d'écran à une seule place : 4 s, 8 s quand ils proposent « Annuler », puis « Rétabli ».",
+        "Le chinois est balisé comme tel : VoiceOver le lit avec la bonne prononciation."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.44",
+      "date": "2026-12-13",
+      "modifie": [
+        "Ta journée : les distances et durées sont maintenant calculées quand les deux lieux ont une position (marquées « calculé »), par exemple de l'opéra 蜀风雅韵 aux restos de la mosquée 皇城 : 1,9 km à vol d'oiseau, DiDi ≈ 15 min. Ailleurs, l'estimation de la v5.43 reste, marquée « estimé ».",
+        "« Y aller » ouvre l'itinéraire Amap pour 74 lieux hors de Xi'an (fiches et adresses des journées) ; « Et après ? » indique la distance à la journée."
+      ],
+      "trouve": [
+        "93 des 171 lieux des journées ont une position tirée d'OpenStreetMap (lu le 13 déc. 2026 via Overture Maps), convertie en GCJ-02. 19 sont approximatives (grands sites, quartiers) : distance arrondie et pas d'itinéraire direct. Les 78 autres, surtout des restaurants absents d'OpenStreetMap, restent sans position plutôt qu'inventées."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.43",
+      "date": "2026-12-13",
+      "modifie": [
+        "Ta journée : distances et durées de trajet ajoutées, entre les choix d'un même moment (« ↔ les trois restos autour de la mosquée : ≈ 300 m ») et depuis le moment d'avant quand le trajet compte (« ↳ opéra → restos de la mosquée : ≈ 3 km, DiDi 10-15 min »). Les journées ne sont pas réorganisées."
+      ],
+      "trouve": [
+        "Ces distances sont estimées d'après les adresses des dossiers, pas mesurées : l'app n'a pas de coordonnées hors de Xi'an. Vérifie le trajet dans Amap avant de partir."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.42",
+      "date": "2026-12-13",
+      "modifie": [
+        "Mode voyage : l'accueil propose « Ta journée », un programme du coin pour aujourd'hui (matin, midi, après-midi, soir). Chaque journée tient autour d'une ou deux choses qui valent le déplacement ; aux repas, 2 ou 3 adresses halal proches pour goûter plusieurs plats ; des options shopping ou balade dans le même coin. Rien n'est obligatoire.",
+        "« Autre journée » change le programme d'un geste ; « Il pleut » fait passer les journées en plein air après. Les journées fermées ce jour-là (Cité interdite le lundi) sont sautées.",
+        "« Et après ? » : le reste du même quartier, sans ce qui est fermé aujourd'hui, avec 清真 et « À voir » autour de toi dans Amap.",
+        "40 journées pour les 10 destinations, tirées des dossiers, avec ce qui manque écrit en clair (pique-nique quand rien de 清真 n'est vérifié). La réserve complète reste dépliable."
+      ],
+      "trouve": [
+        "L'app n'a pas la position des lieux hors de Xi'an : « proche » veut dire même quartier d'après le dossier ; pour « à 15 minutes », Amap autour de toi."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.41",
+      "date": "2026-12-13",
+      "modifie": [
+        "Voyages : chaque destination a un bloc « Partir ». Tu choisis le départ et le nombre de jours, puis tu confirmes. L'app liste alors ce qu'il faut réserver, rangé selon tes dates : trains aller et retour (ventes 12306 ouvertes 15 jours avant), logement qui accepte les passeports, activités à réserver à l'avance. Chaque ligne dit quand la vente ouvre, et tu la coches une fois faite.",
+        "Les dates sont croisées avec les jours fériés, ponts et fêtes, les périodes à éviter du dossier (foire de Canton, 三月三, pluies…), les fermetures connues (Cité interdite le lundi…) et les jours de cours probables. Le budget prévu du dossier s'affiche à côté de ce que tu as déjà noté pour ce voyage.",
+        "Mode voyage : le jour du départ, l'accueil, la carte et le budget passent sur la ville, avec le bandeau « En voyage à … · jour n/N ». « Retour à Xi'an » le coupe en un geste ; l'app revient seule sur Xi'an après la date de fin.",
+        "Sur place, pas de planning : la réserve d'activités est triée (incontournables, près de ton hébergement, tes envies, ouvert ce jour-là). Les lieux à réserver sont signalés, et « Il pleut » fait passer le plein air après."
+      ],
+      "trouve": [
+        "Rien n'est réservé ni envoyé : l'app rappelle seulement les dates. Les dates du voyage partent dans l'export et sont fusionnées à l'import.",
+        "Pas de carte hors connexion pour les autres villes, ni de prévision météo : des listes, et Amap depuis chaque fiche."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.40",
+      "date": "2026-12-13",
+      "modifie": [
+        "Menu > Budget : note une dépense en deux gestes, le montant puis la catégorie (repas, transport, logement, sorties, achats, autre), en ¥ ou en €. La date se change pour noter après coup.",
+        "Chaque dépense peut être rattachée à un voyage (une des destinations, « Avant le départ » pour le vol, le visa ou l'assurance, ou « Autre voyage ») ; sans choix, elle compte pour Xi'an.",
+        "Une seule ligne en haut : dépensé et reste sur ton budget (5 100 € au départ, à ajuster). Le détail par voyage, la liste et le taux 1 € = 7,20 ¥ (modifiable hors connexion) sont pliés. Rien n'apparaît à l'accueil."
+      ],
+      "trouve": [
+        "Les dépenses et le budget restent sur le téléphone et partent dans l'export ; l'import les fusionne. Les données déjà enregistrées ne changent pas."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.39",
+      "date": "2026-12-13",
+      "modifie": [
+        "Fiches : nouveau bouton « Habitué » pour les lieux où tu reviens souvent (quartier musulman, une cantine…). Ils ont leur section « Mes habitués » dans le Carnet, avec le dernier tampon, et un filtre dans l'Explorer.",
+        "Accueil : un lieu tamponné garde sa place normale, avec la marque « fait le … ». Un seul tampon suffit, rien à refaire.",
+        "Accueil : nouveau choix « Tous les lieux · seulement les nouveaux ». « Seulement les nouveaux » masque les lieux déjà tamponnés (habitués compris) ; ils restent listés dans « Classement », avec la raison.",
+        "Accueil : chaque jour, une sortie du bas de liste jamais mise en avant remonte en troisième « Ou bien », marquée « à redécouvrir »."
+      ],
+      "trouve": [
+        "Les données déjà sur le téléphone ne changent pas. La mémoire des sorties déjà mises en avant reste sur le téléphone, hors export."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.38",
+      "date": "2026-12-13",
+      "modifie": [
+        "Fiches : « Y aller » ouvre l'itinéraire en transports dans l'app Amap (高德地图) quand la position du lieu est relevée ; sinon « Amap » cherche le nom dans la bonne ville (Chengdu, Kunming, Yangshuo… et plus seulement Xi'an).",
+        "Sur iPhone, les boutons Amap ouvrent directement l'app (lien officiel iosamap://). Si elle ne s'ouvre pas, un bouton « Version web » apparaît.",
+        "Carte : « Aller à la station avec Amap » sous chaque station ; « 清真 autour de moi » et « autour de la station » ouvrent aussi l'app.",
+        "« Au chauffeur » et « Rentrer au campus » : même bouton, avec l'itinéraire jusqu'au campus."
+      ],
+      "trouve": [
+        "Coordonnées vérifiées : celles des fiches sont en GCJ-02 (relevées dans Amap ou 360地图), transmises telles quelles ; celles des stations (OpenStreetMap, WGS-84) sont converties avant l'envoi.",
+        "Pas encore essayé sur un vrai iPhone avec Amap installé : iOS peut demander « Ouvrir dans 高德地图 ? » la première fois."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.37",
+      "date": "2026-12-13",
+      "modifie": [
+        "Fiches : le choix de l'IA (GPT principal, GPT secondaire, Claude Max) est aussi juste au-dessus de « Vérifier les informations ». C'est le même réglage que dans la discussion."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.36",
+      "date": "2026-12-13",
+      "modifie": [
+        "Discussion : choisis sous le champ l'IA qui répond (GPT principal, GPT secondaire ou Claude Max). Le choix reste sur le téléphone et n'envoie rien ; seule l'IA choisie est déclenchée, par un routeur GitHub sans IA.",
+        "Chaque réponse affiche le nom de l'IA qui l'a écrite. Tu peux changer d'IA au milieu d'une discussion : toutes relisent tout le fil.",
+        "Tes messages montrent leur état : en attente d'envoi, envoyée, transmise, en cours de traitement (Claude), réponse reçue ou erreur.",
+        "Demande sans réponse : « Transférer à » l'envoie à une autre IA (ou la relance) sans la réécrire, fiche et photos comprises. Aussi sur les vérifications de fiche."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.35",
+      "date": "2026-12-12",
+      "modifie": [
+        "La discussion devient un chat avec historique : bouton « Historique » pour retrouver et rouvrir tes anciennes discussions, « ＋ Nouvelle » pour en commencer une.",
+        "Photos : le bouton appareil photo joint jusqu'à 4 photos (appareil ou galerie). Elles sont réduites sur le téléphone, attendent hors connexion si besoin, puis partent dans ton dépôt privé avec le message. Il faut que ton jeton GitHub ait aussi « Contents : lecture et écriture »."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.34",
+      "date": "2026-12-12",
+      "modifie": [
+        "Discussion : « Actualiser » et « Nouvelle discussion » sont juste au-dessus du champ de message (et « Actualiser » dans la bulle d'attente). « Nouvelle discussion » demande confirmation."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.33",
+      "date": "2026-12-12",
+      "modifie": [
+        "iPhone : la zone de message de la discussion est maintenant un champ que Safari ne préremplit pas (plus de « Préremplir le contact »)."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.32",
+      "date": "2026-12-12",
+      "modifie": [
+        "iPhone : la discussion ne propose plus « Préremplir le contact ». Les réglages GitHub (dépôt et jeton) passent sur une page à part, « Envoi GitHub », en bas de la discussion."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.31",
+      "date": "2026-12-12",
+      "modifie": [
+        "iPhone : le champ de la discussion (et les notes des fiches et des visites) n'est plus pris pour un champ d'adresse ; l'autocorrection revient."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.30",
+      "date": "2026-12-12",
+      "modifie": [
+        "Discussion continue : tant que tu ne touches pas « Nouvelle discussion », tes messages s'ajoutent au même ticket et ton IA relit tout le fil avant de répondre.",
+        "Bouton « En discuter » sur chaque fiche : la fiche (nom, pourquoi elle est là, halal, prix, horaires, adresse, accès, lieux du même secteur) part avec ta question.",
+        "Les « Échanges précédents » ne sont plus joints : le fil du ticket les remplace."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.29",
+      "date": "2026-12-12",
+      "modifie": [
+        "« Nouveautés » s'ouvre directement sur le journal des versions : la section « Réponses à tes messages » est retirée, les réponses sont dans la discussion (bouton bulle), anciennes comprises.",
+        "Pastilles : le point sur le menu signale une nouvelle version, celui sur la bulle une nouvelle réponse."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.28",
+      "date": "2026-12-12",
+      "modifie": [
+        "« Mes remarques » devient une discussion : bouton bulle en haut de chaque écran, à côté du menu, avec une pastille quand une réponse arrive. Tes messages à droite, les réponses de ton IA à gauche (mises en forme), « En attente de la réponse… » tant qu'elle n'a pas répondu, et le bouton « Actualiser ».",
+        "Fonctionnement inchangé : chaque message crée un ticket GitHub, part dès qu'il y a du réseau et attend sur le téléphone sinon. Les 3 derniers échanges sont joints automatiquement à chaque message, pour que ton IA sache de quoi tu parles.",
+        "La vérification des fiches ne change pas."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.27",
+      "date": "2026-12-12",
+      "modifie": [
+        "Yangshuo, Zhangjiajie, Kunming et Dali, Xiahe et Linxia ont maintenant leurs fiches de lieux : 22 pour Yangshuo, 14 pour Zhangjiajie, 32 pour Kunming et Dali, 18 pour Xiahe et Linxia. Nom en caractères, prix, horaires, halal, accès, fiabilité et bouton « Au chauffeur » (adresse en caractères quand le dossier la donne, sinon le nom à chercher dans Amap).",
+        "Ces quatre villes apparaissent aussi dans Explorer, avec leurs quartiers."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.26",
+      "date": "2026-12-12",
+      "modifie": [
+        "Les réponses (vérifications et remarques) s'affichent mises en forme : gras, italique, listes, liens et paragraphes, au lieu des astérisques bruts."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.25",
+      "date": "2026-12-12",
+      "modifie": [
+        "Vérification d'une fiche : un message sans ligne « Statut : » (par exemple « Reçu, en cours ») s'affiche comme « Vérification en cours », et non plus comme « partielle ou impossible ». Seul un message qui commence par « Statut : vérifié, partiel ou impossible » termine la vérification.",
+        "Le bouton « Actualiser » reste disponible après un résultat, pour relire la dernière réponse."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.24",
+      "date": "2026-12-12",
+      "modifie": [
+        "« Renvoyer la demande » est proposé dès qu'une vérification est envoyée, sans attendre une heure, avec une confirmation avant de créer le nouveau ticket."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.23",
+      "date": "2026-12-12",
+      "modifie": [
+        "Demande « Vérifier les informations » plus courte : ce qu'il faut faire et le format de réponse sont en tête, et elle demande de répondre seulement dans le ticket, sans toucher au site.",
+        "Une demande restée sans réponse plus d'une heure peut être renvoyée depuis la fiche (« Renvoyer la demande »). L'ancienne reste dans « Mes remarques »."
+      ],
+      "trouve": [
+        "Le ticket de vérification n° 12 n'a reçu aucune réponse, alors que les tickets simples en reçoivent une."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.22",
+      "date": "2026-12-12",
+      "modifie": [
+        "Chaque fiche a un bouton « Vérifier les informations » : il envoie tout seul une demande dans ton dépôt privé de remarques (identifiant, nom, ce que dit la fiche, date, ce qu'il faut vérifier). La fiche affiche ensuite « jamais vérifié », « en attente », « terminée » ou « partielle ou impossible », la date de la dernière vérification effective et le résultat. Une seule demande en attente par lieu.",
+        "Quatre destinations ajoutées dans Voyages : Yangshuo, Kunming et Dali, Xiahe et Linxia, Zhangjiajie (trajet, l'essentiel, halal, période, budget, tirés des dossiers).",
+        "Menu : « Nouveautés », « Mes remarques » et « Apparence : clair ou sombre » sont en tête. Un point rouge sur le bouton Menu signale une nouvelle version ou une nouvelle réponse."
+      ],
+      "trouve": [
+        "Aucune requête n'est faite à l'ouverture d'une fiche : la réponse se lit dans « Mes remarques » ou avec « Voir s'il y a une réponse » sur la fiche.",
+        "Les quatre nouvelles destinations n'ont pas encore de fiches de lieux ni d'adresses « au chauffeur » : des listes tirées des dossiers."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.21",
+      "date": "2026-12-12",
+      "modifie": [
+        "Les réponses du propriétaire du dépôt s’affichent dans « Nouveautés » et sous chaque remarque envoyée depuis ce carnet, même sans nouvelle version de l’app.",
+        "Vérification à l’ouverture, au retour en ligne et toutes les 45 secondes tant que la rubrique est visible. Le bouton « Actualiser » permet de vérifier tout de suite.",
+        "La dernière réponse à chaque remarque reste lisible hors connexion sur ce téléphone. Elle est exclue de l’export et effacée quand tu oublies le jeton."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.20",
+      "date": "2026-12-12",
+      "modifie": [
+        "Réglages : « Vérifier les mises à jour » montre la version installée et la version en ligne, et recharge l'app si une nouvelle version existe (tes données restent).",
+        "À l'installation d'une version, les fichiers sont relus sur le réseau : avant, une nouvelle version pouvait garder l'ancienne page en cache.",
+        "L'app cherche aussi une mise à jour quand tu y reviens (au plus toutes les 30 minutes)."
+      ],
+      "trouve": [
+        "Cause probable du retard de la v5.19 : sur iPhone, rouvrir l'app la reprend souvent sans la recharger, donc sans chercher de mise à jour ; et les fichiers peuvent rester quelques minutes dans le cache du navigateur."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.19",
+      "date": "2026-12-12",
+      "modifie": [
+        "Aucun changement dans l'app : test du retour des remarques."
+      ],
+      "trouve": [],
+      "remarques": [
+        {
+          "issue": 1,
+          "reponse": "appliquée",
+          "texte": "Test bien reçu : l'envoi depuis l'app et la réponse par « Nouveautés » fonctionnent."
+        }
+      ]
+    },
+    {
+      "version": "5.18",
+      "date": "2026-12-12",
+      "modifie": [
+        "Menu : « Nouveautés » (ce journal) et « Mes remarques » (tes remarques, gardées sur le téléphone, envoyées sur GitHub quand un dépôt est réglé)."
+      ],
+      "trouve": [
+        "Rien n'est envoyé tant que le dépôt et le jeton ne sont pas saisis dans « Mes remarques ». Le jeton reste sur ce téléphone et ne part jamais dans l'export.",
+        "GitHub peut être lent ou coupé en Chine : les remarques attendent alors sur le téléphone, et l'export du carnet les contient."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.17",
+      "date": "2026-12-12",
+      "modifie": [
+        "Une sortie doit finir avant la fermeture quand l'étape principale est la dernière.",
+        "« Déjà en ville » : séance, fermeture et retour vérifiés aussi ; durée non écrite = faisabilité inconnue.",
+        "Le matin, la soirée se prépare à partir de 18 h."
+      ],
+      "trouve": [
+        "Si une étape suit l'étape principale, seule l'heure d'arrivée est vérifiée."
+      ],
+      "remarques": []
+    },
+    {
+      "version": "5.16",
+      "date": "2026-12-12",
+      "modifie": [
+        "Horaires vérifiés à l'heure d'arrivée (exemple : location de vélo des remparts après 20 h).",
+        "Trajets entre étapes comptés.",
+        "Garde-fous du soir aussi le week-end, les jours fériés et par secteur.",
+        "« Serré » et « faisabilité inconnue » jamais cachés."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.15",
+      "date": "2026-12-12",
+      "modifie": [
+        "Campus distingué : sur le campus, à pied du campus, ou vrai trajet.",
+        "Faisabilité calculée avec la durée longue : tient, serré, ne tient pas.",
+        "Accueil refait chaque minute."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.14",
+      "date": "2026-12-12",
+      "modifie": [
+        "Corrections après contre-vérification : soir halal, « Manger » jamais caché, « À commander » tiré des fiches, « Cette semaine » à venir seulement."
+      ],
+      "trouve": [],
+      "remarques": []
+    },
+    {
+      "version": "5.13",
+      "date": "2026-12-11",
+      "modifie": [
+        "D'où tu pars (campus ou déjà en ville).",
+        "Chercher 清真 autour de moi dans Amap.",
+        "Cette semaine : réservations et saisons."
+      ],
+      "trouve": [],
+      "remarques": []
     }
-   ]
-  },
-  {
-   "version": "5.18",
-   "date": "2026-12-12",
-   "modifie": [
-    "Menu : « Nouveautés » (ce journal) et « Mes remarques » (tes remarques, gardées sur le téléphone, envoyées sur GitHub quand un dépôt est réglé)."
-   ],
-   "trouve": [
-    "Rien n'est envoyé tant que le dépôt et le jeton ne sont pas saisis dans « Mes remarques ». Le jeton reste sur ce téléphone et ne part jamais dans l'export.",
-    "GitHub peut être lent ou coupé en Chine : les remarques attendent alors sur le téléphone, et l'export du carnet les contient."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.17",
-   "date": "2026-12-12",
-   "modifie": [
-    "Une sortie doit finir avant la fermeture quand l'étape principale est la dernière.",
-    "« Déjà en ville » : séance, fermeture et retour vérifiés aussi ; durée non écrite = faisabilité inconnue.",
-    "Le matin, la soirée se prépare à partir de 18 h."
-   ],
-   "trouve": [
-    "Si une étape suit l'étape principale, seule l'heure d'arrivée est vérifiée."
-   ],
-   "remarques": []
-  },
-  {
-   "version": "5.16",
-   "date": "2026-12-12",
-   "modifie": [
-    "Horaires vérifiés à l'heure d'arrivée (exemple : location de vélo des remparts après 20 h).",
-    "Trajets entre étapes comptés.",
-    "Garde-fous du soir aussi le week-end, les jours fériés et par secteur.",
-    "« Serré » et « faisabilité inconnue » jamais cachés."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.15",
-   "date": "2026-12-12",
-   "modifie": [
-    "Campus distingué : sur le campus, à pied du campus, ou vrai trajet.",
-    "Faisabilité calculée avec la durée longue : tient, serré, ne tient pas.",
-    "Accueil refait chaque minute."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.14",
-   "date": "2026-12-12",
-   "modifie": [
-    "Corrections après contre-vérification : soir halal, « Manger » jamais caché, « À commander » tiré des fiches, « Cette semaine » à venir seulement."
-   ],
-   "trouve": [],
-   "remarques": []
-  },
-  {
-   "version": "5.13",
-   "date": "2026-12-11",
-   "modifie": [
-    "D'où tu pars (campus ou déjà en ville).",
-    "Chercher 清真 autour de moi dans Amap.",
-    "Cette semaine : réservations et saisons."
-   ],
-   "trouve": [],
-   "remarques": []
-  }
- ]
+  ]
 }
