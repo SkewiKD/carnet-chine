@@ -51,7 +51,7 @@ ok('B 3 jours → 2/1', await villesForm()==='guangzhou:2 shenzhen:1');
 ok('B programme suit : 3 jours', (await jours()).length===3);
 await p.fill('#vy-n', '1'); await p.dispatchEvent('#vy-n', 'change'); await W();
 ok('B 1 jour → Guangzhou seule, note', await villesForm()==='' && !!await p.$('#s-voyages [data-vy-hors]'));
-ok('B 1 jour : programme d\'une ville', (await jours()).length===0);
+ok('B 1 jour : programme d\'une ville', (await jours()).join()==='guangzhou/gz-vieux', (await jours()).join());
 await cap('B-1jour');
 await p.fill('#vy-n', '4'); await p.dispatchEvent('#vy-n', 'change'); await W();
 ok('B retour à 4 jours → 2/2 (Shenzhen gardée)', await villesForm()==='guangzhou:2 shenzhen:2');
@@ -62,7 +62,7 @@ await p.click('#s-voyages [data-vy-ville="guangzhou"] [data-vy-moins]'); await W
 ok('B − Guangzhou → 1/3, 4 jours', await villesForm()==='guangzhou:1 shenzhen:3' && await p.inputValue('#vy-n')==='4');
 ok('B − désactivé à 1 jour', await p.$eval('#s-voyages [data-vy-ville="guangzhou"] [data-vy-moins]', e=>e.disabled));
 await p.click('#s-voyages [data-vy-retirer="shenzhen"]'); await W();
-ok('B retirer Shenzhen → une ville', await villesForm()==='' && (await jours()).length===0);
+ok('B retirer Shenzhen → une ville', await villesForm()==='' && (await jours()).every(x=>x.startsWith('guangzhou/')), (await jours()).join());
 await p.click('#s-voyages [data-vy-ajout="hongkong"]'); await W();
 ok('B + Hong Kong → G puis HK', /^guangzhou:\d hongkong:\d$/.test(await villesForm()), await villesForm());
 ok('B transfert TGV West Kowloon', await p.$$eval('#s-voyages [data-vy-vt]', l=>/West Kowloon/.test(l.map(e=>e.textContent).join())));
