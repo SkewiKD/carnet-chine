@@ -249,3 +249,12 @@
 - Carton « Rentrer » : pendant un voyage (`voyActif()`), `rentrerVoyage(a)` montre le logement de la ville du jour. Ordre : adresse collée (`sej.adrs = {ville: texte}`, 200 caractères, gardée par `cleanSej`), puis hôtel du guide (`vyHebOf`), sinon il demande où tu dors. Choisir un hôtel du guide efface l'adresse collée de cette ville. Le campus reste à un geste (`S.rentrerNPU`, remis à zéro à chaque ouverture). Voyage en pause ou hors dates : campus, comme avant.
 - Recherche : synonymes niujie = 牛街, pharmacie, distributeur (ATM, DAB, ICBC), SIM. Les mots précis (pharmacie, banque, colis…) ne ramènent plus toutes les fiches « pratique ». `RECH_AUTOUR` : pour 药店, 取款机 et 医院, un bouton cherche autour de toi dans Amap (Plans ou Google Maps à Hong Kong), car le carnet n'a pas de fiche de pharmacie.
 - Test : `tests/rentrer-recherche.mjs` (24 contrôles).
+
+## v7.18.0 : « Manger maintenant » (21 déc. 2026)
+- Aucun écran ni bouton nouveau : quand « Type » vaut « Manger » seul, pendant le séjour (ou en « Aperçu de mars »), `P.tri` passe à `maintenant` et `xMaj` dessine `manHTML(L, v)`. Avant le départ, rien ne change. La recherche « j'ai faim », « manger ce soir » (`manFaim`) réutilise la même liste.
+- Classement `manEtat` + distance : mètres, + 1 500 si horaires inconnus, + 700 si « peut-être ouvert », + 3 000 si ça ferme avant d'avoir le temps d'y manger, + 300 si 清真 seulement probable. Fermés et halal non vérifié ou non adapté : dans des plis. Jamais « ouvert » sans horaire écrit. Quand deux heures de fermeture se contredisent, la plus tôt est affichée.
+- Origine (`manOrigine`) : position si elle est à moins de 60 km d'une adresse de la ville affichée, sinon campus (`campusOf()`) à Xi'an, sinon pas de distance. La position reste en mémoire (`MOIP`) ; seul l'accord est noté (`carnet-chine-position-ok`). `MOI_KEY='decale'` : position reconvertie en WGS-84.
+- `MANP` : 152 repères WGS-84 pour les distances seulement (`l` bâtiment, `r` rue courte ou carrefour, `z` quartier ou rue longue). Ne jamais s'en servir pour « Y aller » ni pour une épingle : ce n'est pas la porte. Sans repère : quelques adresses hors de Xi'an ou à rue trop longue, classées en dernier.
+- Test : `tests/manger.mjs` (32 contrôles).
+- Bouton flottant IA (`.ia-haut`), remplacé par l'onglet IA : CSS mort retiré, avec la marge de 78 px qu'il réservait en haut des écrans.
+- `ZONES[].eat` : est, nord, ouest, porte Sud et grande pagode disent « rien de confirmé, des adresses probables ».
