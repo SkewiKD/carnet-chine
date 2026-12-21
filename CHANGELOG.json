@@ -2,6 +2,16 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.14.0",
+   "date": "2026-12-21",
+   "modifie": [
+    "Chengdu : 9 grands sites culturels ajoutés d'après Amap : le musée de Sanxingdui (réservation à J−5, 20 h, sur WeChat), 武侯祠 et 锦里, la chaumière de Du Fu, le musée du Sichuan, le temple 大慈寺 et sa maison de thé, 东郊记忆, les musées Jianchuan à 安仁 et le bourg de 黄龙溪.",
+    "Le musée de Jinsha est marqué fermé pour travaux, avec une réouverture annoncée entre avril et le 1er mai 2027.",
+    "3 sorties nouvelles à Chengdu, un seul repas chacune : Du Fu, musée et Trois Royaumes ; Sanxingdui ; temple Tang, 太古里 et 东郊记忆.",
+    "Hébergement à Chengdu : Flipflop noté comme simple idée à comparer à l'auberge H3."
+   ]
+  },
+  {
    "version": "7.13.0",
    "date": "2026-12-21",
    "modifie": [
