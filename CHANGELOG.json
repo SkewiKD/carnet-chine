@@ -2,6 +2,17 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.27.0",
+   "date": "2026-12-22",
+   "modifie": [
+    "Trajets : l'app connaît maintenant la durée du métro depuis 62 stations, au lieu de 6. La plupart des sorties en ville affichent « pour y aller » et une heure limite pour rentrer depuis leur propre station.",
+    "« Rentrer » dit où changer de ligne, et l'heure au plus tard pour avoir toutes les lignes.",
+    "Sorties en train : la durée jusqu'à la gare de départ est affichée.",
+    "La carte de l'accueil dit l'accès (bus, gare, quartier) au lieu de « station pas encore relevée ».",
+    "Ces durées sont des estimations : horaires de travelchinaguide.com lus le 22 décembre 2026, 10 minutes par changement. À vérifier dans Amap le jour même."
+   ]
+  },
+  {
    "version": "7.26.1",
    "date": "2026-12-22",
    "modifie": [

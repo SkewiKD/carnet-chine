@@ -374,3 +374,13 @@ Partie 1 de `app-refonte/controle-interface/RETOURS-7.26.0.md`. La partie 2 (dé
 - **Navette** : la flèche ne disparaît que pour le sens qui ramène chez soi (`campusFlashHTML`), la page NPU dit les deux.
 - **`RETOUR_COURT`** : quatre retours dont la phrase ne tient pas sur la carte, pour Chang'an seulement. Si l'heure change dans la donnée `back`, la changer ici aussi.
 - **Étape d'une sortie** : `vide` et `quoi` disent ce qui manque en toutes lettres, une seule fois.
+
+
+## 7.27.0 · durées de métro (22 décembre 2026)
+
+- **`METRO`** : pour chaque station, minutes jusqu'à 西安国际医学中心, dernière heure utile, changements. Calculé avec les heures de dernier passage par station de travelchinaguide.com (lignes 1 à 6, 8, 9, 14) et 10 min par changement (choix de Claude). La page de la ligne 4 date de septembre 2024, celle de la ligne 9 d'août 2025, les autres de 2026.
+- **Contrôle du calcul** : pour 钟楼, 广济街, 大差市, 科技路 et 纺织城, il retombe à la minute sur les heures déjà dans `RMD.st`.
+- **Pas dans la table** : 航天城, 韦曲南 et 何家营, au sud du côté du campus. Passer par le métro y donnerait un détour de 1 h 40 ; la voiture n'est pas mesurée.
+- **`allerDe`** rend `gare` pour une sortie en train : la durée s'arrête à la gare de départ, sans l'attente. Une sortie dont le retour est un DiDi reste non mesurée.
+- **`stRetour`** : plus de repli sur une station de la ligne 6, la station de la sortie est connue.
+- **Encore non mesuré** : les accès en bus et en voiture (Jingye, Xiangyu, Taiping, Cuihua, Chepao, Huaxu, Aguquan, Weiqu, Nanwutai, Guodu, Baye), la Petite Porte Sud et la salle d'escalade.
