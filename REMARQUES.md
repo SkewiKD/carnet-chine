@@ -386,3 +386,7 @@ Partie 1 de `app-refonte/controle-interface/RETOURS-7.26.0.md`. La partie 2 (dé
 - **Encore non mesuré** : les accès en bus et en voiture (Jingye, Xiangyu, Taiping, Cuihua, Chepao, Huaxu, Aguquan, Weiqu, Nanwutai, Guodu, Baye), la Petite Porte Sud et la salle d'escalade.
 
 - **7.27.2** : `resteBus` lit `stFull` : s'il reste un bus ou un taxi après le métro, la carte dit « jusqu'au métro » et la page « il reste un trajet après le métro ». « Rentrer » écrit une ligne par métro.
+- **7.27.3** : `directDe` donne la station où la ligne 6 mène sans changer ; la carte et `allerDe` la prennent d'abord, puis la station de la sortie, puis `from` (qui reste la station du retour). Une sortie de `R.b1.non` ne reste pas en tête quand l'heure avance.
+- **Lintong** : 22 h 42 à 华清池 arrive à 纺织城 2 min avant la dernière ligne 6 (23 h 15). L'app donne 22 h 34, avec 10 min de changement.
+- **`METRO`** : 西安科技大学 est sur la ligne 4 ; la station de la ligne 2 à cette place est 三爻. `app-refonte/metro/calc2.py` est corrigé et retombe sur la table.
+- **`utileDe`** : la dernière heure utile de la station s'ajoute au dernier passage à 钟楼. `RETOUR_RESERVE` garde une réserve à côté de l'heure limite.
