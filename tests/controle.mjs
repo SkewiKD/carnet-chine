@@ -187,5 +187,19 @@ await T('« Installer le carnet » prévient du carnet vide, sur l\'accueil et d
 for (const [w, h] of [[375, 667], [390, 664]]) { await neuf(); await p.setViewportSize({ width: w, height: h });
   const v = await p.evaluate(() => { const y = document.querySelector('.tri .why').getBoundingClientRect(), b = document.querySelector('.tri .three button').getBoundingClientRect(), n = document.querySelector('.tabbar').getBoundingClientRect(); return { lu: Math.round(b.top - y.top), bas: Math.round(b.bottom - n.top) }; });
   ok('écran bas ' + w + ' × ' + h + ' : au moins trois lignes de la description, et les trois boutons entiers', v.lu >= 66 && v.bas <= 1, v); }
+// v7.29.3 · sélecteur de fichier et nom des exports
+{ await neuf(); const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'), r = {};
+  const choisir = async (geste, f) => { const [c] = await Promise.all([p.waitForEvent('filechooser'), p.evaluate(geste)]); const dans = await p.evaluate(() => !!document.querySelector('body > #choix-fichier')); await c.setFiles(f); await p.waitForTimeout(500); return dans && await p.evaluate(() => !document.querySelector('#choix-fichier')); };
+  r.dom = [await choisir("lphChoisir('xian-002')", { name: 'a.png', mimeType: 'image/png', buffer: png }), await choisir('lphImporterPlusieurs()', [{ name: 'xian-003.png', mimeType: 'image/png', buffer: png }, { name: 'xian-004 b.png', mimeType: 'image/png', buffer: png }])];
+  r.photos = await p.evaluate(async () => Object.keys(await lphTous()).sort().join());
+  const sauv = JSON.stringify({ app: 'carnet-chine-photos', v: 1, photos: { 'xian-005': 'data:image/png;base64,' + png.toString('base64') } });
+  r.dom.push(await choisir('lphImporterSauvegarde()', { name: 'carnet-chine-photos-2026-12-22-12h54m07.json', mimeType: 'application/json', buffer: Buffer.from(sauv) }));
+  r.remise = await p.evaluate(async () => !!(await lphTous())['xian-005']);
+  await p.evaluate(() => { lphChoisir('xian-006'); lphChoisir('xian-006'); }); r.un = await p.evaluate(() => document.querySelectorAll('#choix-fichier').length); await p.evaluate(() => document.querySelector('#choix-fichier').dispatchEvent(new Event('cancel'))); r.annule = await p.evaluate(() => document.querySelectorAll('#choix-fichier').length);
+  await p.evaluate(() => { showTab('ia'); }); await p.waitForTimeout(200); r.dom.push(await choisir("document.querySelector('[data-chat-photo]').click()", { name: 'b.png', mimeType: 'image/png', buffer: png })); r.chat = await p.evaluate(() => chatPhotos.length);
+  ok('photos : le sélecteur est dans la page, le fichier arrive, puis il s\'enlève', r.dom.every(Boolean) && r.photos === 'xian-002,xian-003,xian-004' && r.remise && r.un === 1 && r.annule === 0 && r.chat === 1, r); }
+{ await neuf(); const nom = await p.evaluate(async () => { const v = []; navigator.canShare = () => true; navigator.share = async o => { v.push(o.files[0].name); }; P.notes['xian-002'] = 'essai du nom'; await exportCarnet(); const t = JSON.stringify(exportObj()); await new Promise(r => setTimeout(r, 1100)); await exportCarnet(); P.notes = {}; return { v, t }; });
+  await p.evaluate(() => openImport()); await p.setInputFiles('#impFile', { name: nom.v[0], mimeType: 'application/json', buffer: Buffer.from(nom.t) }); await p.waitForTimeout(500);
+  const n = await p.evaluate(() => P.notes['xian-002']); ok('deux exports du même jour ont deux noms, et l\'import accepte le nouveau nom', nom.v[0] !== nom.v[1] && nom.v.every(x => /^carnet-chine-\d{4}-\d\d-\d\d-\d\dh\d\dm\d\d\.json$/.test(x)) && n === 'essai du nom', { v: nom.v, n }); }
 ok('aucune erreur JavaScript', !erreurs.length, erreurs.slice(0, 3));
 const e = res.filter(x => !x).length; console.log(e ? `${e} échec(s) sur ${res.length}` : `${res.length}/${res.length}`); await browser.close(); process.exit(e ? 1 : 0);
