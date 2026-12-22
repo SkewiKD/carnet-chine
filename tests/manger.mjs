@@ -28,7 +28,7 @@ ok('le resto à côté du campus est en tête', ['xian-110-a', 'xian-126-c'].inc
 ok('origine dite : campus, et bouton de position', /Depuis le campus/.test(L.o) && await p.$('[data-man-moi]'), L.o);
 ok('l\'heure remplace le compte', /19\sh\s40/.test(L.n));
 ok('ni heure ni « horaires inconnus » coupés', await p.evaluate(() => [...document.querySelectorAll('#xlist > .xrow .xm')].every(e => e.scrollWidth <= e.clientWidth + 1)));
-ok('deux lignes par lieu (≤ 70 px), pas de débordement', L.h <= 70 && L.large, L.h + ' px');
+ok('v7.25 : nom, halal, heure et prix entiers, rien de coupé (≤ 132 px), pas de débordement', L.h <= 132 && L.large, L.h + ' px');
 ok('sans horaire écrit : « horaires inconnus », jamais « ouvert »', await p.evaluate(() => [...document.querySelectorAll('#xlist .xrow')].every(r => { const o = ouvFiche(r.dataset.x, FICHES[r.dataset.x]), t = r.querySelector('.xo').textContent; return (o && o.cls === 'on') === /^(jusqu|ferme à|ouvert 24)/.test(t); })));
 // 2. midi à la cantine
 p = await page('2027-03-16T12:10:00+08:00'); L = await lire(p);

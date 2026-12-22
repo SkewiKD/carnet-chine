@@ -28,7 +28,7 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
   const { ctx, page, externes, erreurs } = await contexte();
   await page.goto(BASE, { waitUntil: 'load' }); await attendre(1500);
   const poids = (await (await page.request.get(BASE + 'index.html')).body()).length;
-  ok('Poids de index.html ≤ 3 Mo (v7.1 : la taille n\'est plus une contrainte, garde-fou contre un fichier gonflé par erreur ; v7.4 : +121 fiches ; v7.7 : +108 adresses Dianping ; v7.11 : manques des dossiers et Shenzhen ; v7.22 : 33 événements et saisons datés ; v7.24 : voyages par étape)', poids <= 3000000, (poids / 1e6).toFixed(3) + ' Mo');
+  ok('Poids de index.html ≤ 3,2 Mo (v7.1 : la taille n\'est plus une contrainte, garde-fou contre un fichier gonflé par erreur ; v7.4 : +121 fiches ; v7.7 : +108 adresses Dianping ; v7.11 : manques des dossiers et Shenzhen ; v7.22 : 33 événements et saisons datés ; v7.24 : voyages par étape ; v7.25 et 7.26 : nouveaux écrans)', poids <= 3200000, (poids / 1e6).toFixed(3) + ' Mo');
   ok('Aucune erreur au chargement', erreurs.length === 0, erreurs.slice(0, 3).join(' | '));
   ok('Aucune requête externe au chargement', externes.length === 0, externes.slice(0, 3).join(' | '));
   await ctx.close();
@@ -282,11 +282,11 @@ if (LOT >= 4) {
   ok('Un signe, un sens : aucun rond sans mot, ● ◐ ○ réservés à la fiabilité', pb.length === 0, pb.length + ' cas' + (pb.length ? ' : ' + [...new Set(pb)].slice(0, 6).join(' | ') : ''));
   await page.evaluate(() => { closeSheet(); setSim(null); ongletClic('explorer'); xVue('lieux'); xReset(); document.querySelector('#s-explorer').scrollTop = 0; });
   await attendre(400);
-  const L = await page.evaluate(() => { const rows = [...document.querySelectorAll('#xlist .xrow')], bas = document.querySelector('.tabbar').getBoundingClientRect().top;
+  const L = await page.evaluate(() => { const rows = [...document.querySelectorAll('#xlist .xcase')], bas = document.querySelector('.tabbar').getBoundingClientRect().top;
     const h = rows.map(r => r.getBoundingClientRect().height).sort((a, b) => a - b);
     return { lieux: rows.length, mediane: Math.round(h[Math.floor(h.length / 2)] || 0), entiers: rows.filter(r => { const q = r.getBoundingClientRect(); return q.top >= 0 && q.bottom <= bas; }).length,
       legende: !!document.querySelector('#s-explorer [data-leg]'), tri: !!document.querySelector('#s-explorer [data-xtri]'), sansHalalEcrit: rows.filter(r => r.querySelector('.d')).length }; });
-  ok('Explorer : deux lignes par lieu (≤ 70 px, 5 lieux entiers en 390×664), sans légende', L.lieux > 100 && L.mediane <= 70 && L.entiers >= 5 && !L.legende && !L.sansHalalEcrit, JSON.stringify(L));
+  ok('Explorer (v7.25) : une grille de photos (≤ 235 px par lieu, 2 lieux entiers en 390×664), sans légende', L.lieux > 100 && L.mediane <= 235 && L.entiers >= 2 && !L.legende && !L.sansHalalEcrit, JSON.stringify(L));
   ok('Explorer : le tri est visible au-dessus de la liste', L.tri);
   await ctx.close();
 }
@@ -330,7 +330,7 @@ if (LOT >= 4) {
     r.tri = [...document.querySelectorAll('#xs-ordre option')].map(o => o.textContent).filter(seul);
     for (const v of ['xian', 'chengdu', 'lanzhou', 'pekin', 'shanghai', 'chongqing', 'guangzhou']) {
       xSet('xs-ville', v); await att();
-      document.querySelectorAll('.xrow .xb > b').forEach(b => { if (seul(b.textContent)) r.lignes.push(v + ' : ' + b.textContent); });
+      document.querySelectorAll('.xrow .xb > b, .xcase > b').forEach(b => { if (seul(b.textContent)) r.lignes.push(v + ' : ' + b.textContent); });
     }
     xSet('xs-ville', 'xian');
     r.fiches = Object.keys(FICHES).filter(id => seul(nomListe(id)) || seul(FICHES[id].acc || '')).slice(0, 8);
@@ -377,7 +377,7 @@ if (LOT >= 4) {
       r.evite = FICHES[id].h.lvl === 'evite' && !!document.querySelector('#sheet [data-dec-k="halal"] .hc.evite[data-rouge]') && !!document.querySelector('#sheet [data-hq-annuler]');
       const h2 = halalSite(o); r.sortie = !(h2 && h2.id === id);
       closeSheet(); ongletClic('explorer'); xVue('lieux'); await att(150);
-      const row = document.querySelector('.xrow[data-x="' + id + '"]'); r.explorer = row ? /À éviter/.test(row.textContent) : 'ligne absente';
+      const row = document.querySelector('#xlist [data-x="' + id + '"]'); r.explorer = row ? /À éviter/.test(row.textContent) : 'ligne absente';
       const dv = document.createElement('div'); dv.innerHTML = carnetRow(id); r.carnet = !!dv.querySelector('.hc.evite');
       openFiche(id); await att(); document.querySelector('#sheet [data-hq-annuler]').click(); await att(300);
       r.annule = FICHES[id].h.lvl === avant && !(P.halalQ || {})[id] && !document.querySelector('#sheet [data-hq-annuler]');
@@ -427,11 +427,11 @@ if (LOT >= 4) {
     closeSheet(); closeShow(); setSim(null); showTab('accueil'); await att();
     r.titre = /^Xi'an dans \d+\sjours?$/.test(document.querySelector('#s-accueil h1').textContent);
     r.date = sejourDe().ok || /date à confirmer/.test(document.querySelector('[data-sejour]').textContent);
-    const b = document.querySelectorAll('#s-accueil [data-ia-barre]'); r.barre = b.length === 1 && b[0].textContent.trim() === "Demander à l'IA…";
+    r.barre = !document.querySelector('#s-accueil [data-ia-barre]') && document.querySelectorAll('#s-accueil [data-avant]').length === 1;
     r.sugg = document.querySelectorAll('#s-accueil .pill:not(.ap-pill), #s-accueil .ia-sugg').length;
     const d0 = JSON.stringify([P.disc || null, P.fil || null]);
-    b[0].click(); await att(300);
-    r.ia = S.tab === 'ia' && !!document.activeElement && document.activeElement.id === 'rq-texte' && JSON.stringify([P.disc || null, P.fil || null]) === d0;
+    ongletClic('ia'); await att(300);
+    r.ia = S.tab === 'ia' && !!document.querySelector('#rq-texte') && JSON.stringify([P.disc || null, P.fil || null]) === d0;
     ongletClic('accueil'); await att();
     const sc = document.querySelector('#s-accueil'); sc.scrollTop = 400; await att(); const y0 = sc.scrollTop;
     document.querySelector('[data-acc-lien="campus"]').click(); await att();
@@ -463,7 +463,7 @@ if (LOT >= 4) {
     return r;
   });
   ok('Aujourd\'hui : « Xi\'an dans N jours », « date à confirmer » tant que les dates ne sont pas confirmées', !!(L.titre && L.date));
-  ok('Aujourd\'hui : une barre « Demander à l\'IA… », sans question suggérée ; elle ouvre la saisie et n\'envoie rien', !!(L.barre && L.sugg === 0 && L.ia) && externes.length === n0, JSON.stringify({ barre: L.barre, sugg: L.sugg, ia: L.ia }));
+  ok('Aujourd\'hui : avant le départ (v7.25), une seule carte « Avant de partir », sans question suggérée ; l\'onglet IA ouvre la saisie et n\'envoie rien', !!(L.barre && L.sugg === 0 && L.ia) && externes.length === n0, JSON.stringify({ barre: L.barre, sugg: L.sugg, ia: L.ia }));
   ok('Depuis Aujourd\'hui : le campus et les week-ends restent dans Aujourd\'hui, retour « ‹ Aujourd\'hui » à la même place', !!(L.campus && L.retour && L.weekends), JSON.stringify({ campus: L.campus, retour: L.retour, weekends: L.weekends }));
   ok('Depuis Explorer : Ma vie à NPU est un onglet d\'Explorer (Lieux, Carte, Voyages, NPU)', !!L.explorer);
   ok('Retour avant minuit : la gare 西安国际医学中心 et « avant 23 h 15 », sans départ supposé de Zhonglou', L.rm.length === 0, L.rm.join(' | '));

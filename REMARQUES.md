@@ -334,3 +334,19 @@ Listes : `RESTE-7.24.0.md` dans les dossiers `controle-voyages` (R1 à R11) et `
 - **`vyNuits`** saute les jours passés masqués ; `vyNuits(P, true)` les compte, pour le titre du voyage seulement.
 - **Voyage terminé** : `vyNeuf` (en mémoire) le met de côté pendant le formulaire ; `sejOf` rend alors `null`, `sejBrut` rend toujours le vrai. Rangé dans `passes` par `vyConfirmer`, jamais avant.
 - **`etapesClefs`** : la première étape d'une sortie ne compte pour la dernière entrée et la fermeture que si elle est obligatoire (`must`).
+
+
+## 7.25.0 · rapport des deux contrôleurs d'interface, première version (22 décembre 2026)
+
+Demande : `app-refonte/controle-interface/A-APPLIQUER.md`, lots 0 et 1. SkewiK a choisi « Tout, en deux versions ». Le lot 2 (Xi'an et voyages) suit en 7.26.0.
+
+- **Halal** : `h.lvl` vaut `na` pour un lieu où l'on ne mange pas : jamais d'étiquette, « Manger : » suivi de la note (`srcHalal`). `none` reste « non vérifié » pour ce qui se mange. Ne jamais monter un niveau sans preuve.
+- **`VYF`** : ville, code du programme, fiche. `vyFiche(id, r)` et `vyCode(id, k)` font le lien dans les deux sens. Une nouvelle adresse de programme qui a déjà une fiche s'ajoute ici, pas dans `VYL`.
+- **Accueil d'avant le départ** : `avantHTML` (la première chose de `CHECK[0]` qui reste, puis la suivante) et la carte de tri. Pas de champ IA : l'onglet du bas suffit.
+- **Tri** : pas de bulle (elle couvrait les boutons), `triPhraseHTML` écrit le choix dans la page avec « Annuler ».
+- **Fiche** : barre `.fbar`, trois boutons au plus. Le tampon est dans la page (`.f-act`).
+- **Explorer** : `xCase` pour la grille, `xRow` pour « Manger », la recherche et « près d'ici ».
+- **Réservations** : `openResa(id, k)` ouvre la ligne `k` et la rend visible (`vise`). `vyEtatsJour` donne l'état d'une ligne du programme du jour.
+- **Photo absente** : `phKo` met le caractère du lieu dans le cadre.
+- **Train Z166** : la source donnait 15 h 26 de trajet, les heures écrites donnent 15 h 14 ; c'est 15 h 14 qui est affiché, à revérifier sur 12306.
+- **Tests changés avec l'écran** : lignes de « Manger » (rien de coupé, au lieu de 70 px), grille d'Explorer, plus de barre IA sur l'accueil, poids limité à 3,2 Mo.

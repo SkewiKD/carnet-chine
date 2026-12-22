@@ -2,6 +2,20 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.25.0",
+   "date": "2026-12-22",
+   "modifie": [
+    "Avant le départ, l'accueil montre une seule chose à faire (la suivante est dessous) et un lieu à choisir avec sa photo. Ton choix s'écrit dans la page, avec « Annuler ».",
+    "La fiche d'un lieu garde trois boutons en bas : Mon choix, Y aller, Montrer. Le tampon est sous le tableau.",
+    "Explorer : les lieux sont en grille de photos. « Manger » et la recherche restent en lignes, avec le prix et la station en entier.",
+    "Halal : l'étiquette « non vérifié » a disparu des lieux où l'on ne mange pas. 9 adresses ont une note plus claire. Aucun statut confirmé n'a changé.",
+    "52 lieux des programmes de voyage ouvrent maintenant leur vraie fiche.",
+    "« À réserver » sur l'accueil d'un voyage ouvre exactement ce qu'il nomme, et te dit quand c'est trop tard.",
+    "Montrer : cinq onglets avec des mots simples (清真, Questions, Adresse, Rentrer, Phrases).",
+    "Textes maladroits, mots coupés, mode sombre et alignements corrigés sur une trentaine d'écrans."
+   ]
+  },
+  {
    "version": "7.24.2",
    "date": "2026-12-22",
    "modifie": [
