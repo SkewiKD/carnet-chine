@@ -418,3 +418,11 @@ Demande de SkewiK : une version pour ordinateur, l'ancienne étant l'écran du t
 - **Empreinte de version** : les 10 premiers caractères du SHA-256 de `index.html` où la version complète est remplacée par `X`.
 - **Poids** : 3,15 Mo, la limite du garde-fou est à 3,2.
 - **Téléphone, trouvé en passant, pas changé** : recharger la page avec une fiche ouverte la referme. `openFiche` lit `verifsDe`, déclaré plus bas, pendant `etatRestaure`. Sur ordinateur la réouverture attend la fin du chargement (`rouvre`).
+- **Téléphone, trouvé en passant, pas changé (2)** : dans l'« Aperçu de mars », la première carte est mesurée avant que le bandeau n'apparaisse ; ses boutons passent sous la barre du bas jusqu'à la minute suivante.
+
+### 7.30.1 · trois détails, fiche ouverte (22 décembre 2026)
+
+- **Lieux** : sous 950 px de colonne, « Ajouter un lieu » devient un « + » et le titre rétrécit un peu ; l'en-tête reste sur une ligne pour les treize villes.
+- **Accueil** : la taille du nom vertical dépend du nombre de caractères (`--n`), il ne sort plus de la photo.
+- **Fiche** : « Adresse décrite dans… » tient sur trois lignes sans toucher son cadre (treize fiches).
+- Trois contrôles de plus dans `tests/pc.mjs` (56).

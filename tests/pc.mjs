@@ -209,6 +209,23 @@ partie(async () => {
   await ctx.close();
 });
 
+// 12 · v7.30.1, la fiche ouverte à côté : l'en-tête des lieux sur une ligne pour les treize villes, le nom vertical entier dans la photo pour les vingt lieux, un long titre à l'aise dans son bouton
+partie(async () => {
+  const { ctx, p, W } = await ouvre(1440, 900); const pb = [];
+  for (const w of [1440, 1612, 1920]) {
+    await p.setViewportSize({ width: w, height: 900 }); await p.evaluate(() => { showTab('explorer', null); openFiche('xian-008'); }); await W(420);
+    pb.push(...await p.evaluate(async w => { const out = []; for (const [k] of X_VILLES) { pcVilleMettre(k); await new Promise(r => setTimeout(r, 15)); const Y = [...document.querySelector('.pcx-t').children].map(e => { const q = e.getBoundingClientRect(); return q.top + q.height / 2; }); if (Math.max(...Y) - Math.min(...Y) > 8) out.push(w + ' : ' + k); } pcVilleMettre('xian'); return out; }, w));
+  }
+  ok('Lieux, fiche ouverte : titre, recherche et ajout sur une ligne pour chaque ville', !pb.length, pb.slice(0, 6).join(' | '));
+  const noms = []; await p.setViewportSize({ width: 1440, height: 900 });
+  for (const pan of [false, true]) noms.push(...await p.evaluate(async pan => { closeSheet(); showTab('accueil', null); if (pan) openFiche('xian-008'); await new Promise(r => setTimeout(r, 420)); const out = [];
+    for (const id of TRI) { S.triSel = id; S.triDer = null; renderAccueil(); await new Promise(r => setTimeout(r, 15)); const s = document.querySelector('.pcah .pcslip'); if (s && s.getBoundingClientRect().bottom > document.querySelector('.pcah .pcd-ph').getBoundingClientRect().bottom - 8) out.push((pan ? 'fiche ' : 'page ') + s.textContent); } return out; }, pan));
+  ok('Accueil : le nom en caractères reste entier dans la photo, pour les vingt lieux', !noms.length, noms.slice(0, 6).join(' | '));
+  const serre = await p.evaluate(() => Object.keys(FICHES).filter(id => FICHES[FICHES[id].parent]).map(id => { openFiche(id); const e = document.querySelector('#sheet [data-parent] .btn'); if (!e) return id + ' sans lien'; const g = document.createRange(); g.selectNodeContents(e.firstChild); const R = e.getBoundingClientRect(), T = [...g.getClientRects()]; return Math.min(T[0].top - R.top, R.bottom - T[T.length - 1].bottom) < 6 ? id : ''; }).filter(Boolean));
+  ok('Fiche : « Adresse décrite dans… » a de l\'air, même sur trois lignes', !serre.length, serre.slice(0, 6).join(' | '));
+  await ctx.close();
+});
+
 await Promise.all([0, 1, 2].map(async () => { while (PARTIES.length) { const f = PARTIES.shift(); try { await f(); } catch (e) { ok('Une partie s\'est arrêtée', false, e.message.slice(0, 500)); } } }));
 ok('Aucune requête vers l\'extérieur, aucune erreur JavaScript', !externes.length && !erreurs.length, externes.concat(erreurs).slice(0, 4).join(' | '));
 await browser.close();
