@@ -122,15 +122,15 @@ const prevu = await p.evaluate(()=>{ const s = sejOf('guangzhou'); return vySegs
 const DAYS = ['2027-04-30','2027-05-01','2027-05-02','2027-05-03'];
 for (let i = 0; i < 4; i++) {
   await p.evaluate(d=>{ S.sim = d; S.vyPluie=false; showTab('accueil'); renderAccueil(); }, DAYS[i]); await W(250);
-  const t = await p.evaluate(()=>({band:(document.querySelector('#s-accueil [data-vy-band]')||{}).textContent||'', j:(document.querySelector('#s-accueil [data-vy-journee]')||{dataset:{}}).dataset.vyJournee, tr:!!document.querySelector('#s-accueil [data-vy-transf]'), dem:!!document.querySelector('#s-accueil [data-vy-demain]'), fin:!!document.querySelector('#s-accueil [data-vy-fin]'), tout:!!document.querySelector('#s-accueil [data-vy-tout]')}));
+  const t = await p.evaluate(()=>({band:(document.querySelector('#s-accueil [data-vy-band]')||{}).textContent||'', j:(document.querySelector('#s-accueil [data-vy-journee]')||{dataset:{}}).dataset.vyJournee, tr:!!document.querySelector('#s-accueil [data-vy-transf]'), dem:!!document.querySelector('#s-accueil [data-vy-demain]'), fin:!!document.querySelector('#s-accueil [data-vy-fin]'), tout:/Guangzhou, puis Shenzhen/.test((document.querySelector('#s-accueil [data-vy-tout]')||{}).textContent), rg:[...document.querySelectorAll('#s-accueil [data-va-jour]')].map(b=>b.classList.contains('on')?1:0).join('')}));
   const ville = i<2 ? 'Guangzhou' : 'Shenzhen';
-  ok(`C ${DAYS[i]} : à ${ville}, jour ${i+1}/4`, t.band.includes('En voyage à '+ville) && t.band.includes(`jour ${i+1}/4`) && t.band.includes('Guangzhou → Shenzhen'), t.band);
+  ok(`C ${DAYS[i]} : à ${ville}, jour ${i+1}/4`, t.band.includes(ville) && t.rg==='0001'.slice(3-i).padEnd(4, '0'), t.band+' '+t.rg);
   ok(`C ${DAYS[i]} : journée prévue au programme (${prevu[i]})`, t.j===prevu[i], t.j);
   ok(`C ${DAYS[i]} : alertes (demain ${i===1}, aujourd'hui ${i===2}, fin ${i===3})`, t.dem===(i===1) && t.tr===(i===2) && t.fin===(i===3) && t.tout, JSON.stringify(t));
   await cap(`C-${DAYS[i]}`);
 }
 await p.evaluate(()=>{ S.sim='2027-05-02'; renderAccueil(); }); await W(200);
-ok('C logement de Shenzhen affiché le jour à Shenzhen', await p.evaluate(()=>{ const h = (sejOf('guangzhou').hebs||{}).shenzhen; return !!document.querySelector(`#s-accueil [onclick*="${h}"]`); }));
+ok('C logement de Shenzhen affiché le jour à Shenzhen', await p.evaluate(()=>{ const h = (sejOf('guangzhou').hebs||{}).shenzhen; return !!h && document.querySelector('#s-accueil').textContent.includes(document.createRange().createContextualFragment(esc(FICHES[h].acc.split(',')[0])).textContent); }));
 await p.click('#s-accueil [data-vy-autre]'); await W(250);
 ok('C « Autre journée » enregistrée dans le voyage', await p.evaluate(()=>{ const c = sejOf('guangzhou').choix||{}; return c['2027-05-02']==='sz-tech' && document.querySelector('[data-vy-journee]').dataset.vyJournee==='sz-tech' && !sejOf('shenzhen'); }));
 await p.evaluate(()=>showTab('carte')); await W(300);

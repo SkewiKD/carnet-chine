@@ -350,3 +350,18 @@ Demande : `app-refonte/controle-interface/A-APPLIQUER.md`, lots 0 et 1. SkewiK a
 - **Photo absente** : `phKo` met le caractère du lieu dans le cadre.
 - **Train Z166** : la source donnait 15 h 26 de trajet, les heures écrites donnent 15 h 14 ; c'est 15 h 14 qui est affiché, à revérifier sur 12306.
 - **Tests changés avec l'écran** : lignes de « Manger » (rien de coupé, au lieu de 70 px), grille d'Explorer, plus de barre IA sur l'accueil, poids limité à 3,2 Mo.
+
+
+## 7.26.0 · rapport des deux contrôleurs d'interface, deuxième version (22 décembre 2026)
+
+Lot 2 de `app-refonte/controle-interface/A-APPLIQUER.md` et liste `RETOURS-7.25.0.md`.
+
+- **Carte de l'accueil** : `carteHTML` (`.ca-*`), une ligne par sujet. `retourLignes` nomme toujours la station de l'heure limite. `ajusteAccueil` réduit la photo pour garder le bouton visible (vérifié par `gardefous` en 375×667, 390×664 et 390×844).
+- **Tard le soir** : on ne suppose jamais que le départ se fait de Zhonglou. La limite est celle de la gare du campus, 西安国际医学中心.
+- **Voyage** : `voyAccueilHTML` (`.va-*`). `vyOu` donne le moment, « tot » avant 4 h 30 : la journée du jour est encore à venir. Un retour tard reste écrit hors des plis (`data-vy-tard`).
+- **Page d'une ville** : `destAlHTML` laisse visibles la foule, les fermetures et ce qui est à éviter ; le reste est plié, rien n'est retiré.
+- **`amapG`** rend `null` pour une position « proche » : Amap cherche alors le nom. Seule exception relue : `chengdu-A3`.
+- **`essNet` et `essNiv`** : nettoient les codes internes d'un essentiel et reprennent le niveau de sa fiche.
+- **Montrer** : `lieuxDuMoment()` propose les étapes et les tables de la sortie ouverte, sinon de la sortie proposée, sinon du jour de voyage.
+- **Écarts voulus avec la maquette** : la station est nommée au lieu de « au métro », le prix s'appelle « le prix », le bouton retour garde son texte sur la photo.
+- **Reste à faire** : 11 trajets et 47 durées affichés « pas encore relevé », à compléter avec une source.

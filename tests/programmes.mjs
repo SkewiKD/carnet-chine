@@ -45,7 +45,7 @@ ok('红专厂 (fermé) dans aucun programme', !large.pb.cv.length);
 for (const [id, villes, du, n] of [['chengdu',null,'2027-04-16',4],['pekin',null,'2027-04-17',3],['lanzhou',null,'2027-05-01',5],['kunming',null,'2027-07-03',5],['guangzhou',[{id:'guangzhou',n:2},{id:'shenzhen',n:2}],'2027-04-30',4]]) {
   const r = await p.evaluate(([id,villes,du,n])=>{ S.sim = '2027-03-20'; P.sejours = P.sejours||{}; const av = JSON.stringify(P); sejMaj(id, {du, au:vyAdd(du,n-1), ok:true, villes:villes||undefined});
     const e = document.createElement('div'); e.innerHTML = destJoursHTML(id); const G = [...e.querySelectorAll('[data-vy-jours] [data-vy-jour]')].map(x=>x.dataset.vyJour+' '+((x.querySelector('[data-vy-jt]')||{dataset:{}}).dataset.vyJt||'libre')), M = [];
-    for (let i=0;i<n;i++) { const iso = vyAdd(du,i); setSim(iso,'10:00'); const a = voyActif(), x = a && vyJourneeInfo(a), h = document.createElement('div'); if (a) h.innerHTML = vyJourneeHTML(a); M.push(iso+' '+(x ? (x.x.rep ? 'libre' : (h.querySelector('[data-vy-journee]')||{dataset:{}}).dataset.vyJournee) : 'pas de mode voyage')); }
+    for (let i=0;i<n;i++) { const iso = vyAdd(du,i); setSim(iso,'10:00'); const a = voyActif(), x = a && vyJourneeInfo(a), h = document.createElement('div'); if (a) h.innerHTML = voyAccueilHTML(a); M.push(iso+' '+(x ? (x.x.rep ? 'libre' : (h.querySelector('[data-vy-journee]')||{dataset:{}}).dataset.vyJournee) : 'pas de mode voyage')); }
     S.sim = null; P = JSON.parse(av); return {G, M}; }, [id,villes,du,n]);
   ok(`${id} ${n} j : guide = mode voyage`, r.G.length===n && r.G.join()===r.M.join(), r.G.join()===r.M.join() ? r.G.map(x=>x.slice(11)).join(' ') : JSON.stringify(r)); }
 

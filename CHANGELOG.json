@@ -2,6 +2,22 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.26.0",
+   "date": "2026-12-22",
+   "modifie": [
+    "À Xi'an, la carte d'une sortie tient en quatre lignes : durée, prix et trajet, le repas avec son statut halal, puis la station et l'heure limite pour rentrer. Le bouton « Voir la sortie » se voit sans défiler.",
+    "Tard le soir, l'accueil dit d'abord comment rentrer, avec la station et l'heure.",
+    "La page d'une sortie suit l'ordre de la journée : aller, retour, puis tout savoir. « Rentrer » et « Chauffeur » restent en bas.",
+    "« Affiner » tient sur une page courte. Les résultats sont les mêmes qu'avant.",
+    "En voyage, l'accueil montre le moment en cours, puis la suite. Le soir : ton logement, puis demain. Le dernier jour : le train du retour d'abord.",
+    "La page d'une ville s'ouvre sur une photo, ce que donne le halal sur place, puis les journées en photos. Les textes longs sont toujours là, plus bas ou dans « Tout voir ».",
+    "Ma vie à NPU : dix services d'un coup d'œil, avec leur heure.",
+    "Montrer : les phrases sont là tout de suite, et « Adresse » propose les lieux de ta sortie ou de ton jour.",
+    "Position seulement approximative : l'app cherche le nom du lieu dans Amap au lieu de t'envoyer sur un point peut-être faux.",
+    "Noms coupés, restes de notes internes et petits défauts signalés par les deux relectures corrigés."
+   ]
+  },
+  {
    "version": "7.25.0",
    "date": "2026-12-22",
    "modifie": [

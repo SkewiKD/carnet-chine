@@ -158,6 +158,19 @@ if (LOT >= 3) for (const [vw, vh] of [[375, 667], [390, 664]]) {
   await ctx.close();
 }
 
+// C (suite) · le bouton de la proposition se voit sans défiler, à toute heure (v7.26 : avant, seul le titre était vérifié)
+if (LOT >= 3) for (const [vw, vh] of [[375, 667], [390, 664], [390, 844]]) {
+  const { ctx, page } = await contexte(vw, vh);
+  await page.goto(BASE, { waitUntil: 'load' }); await attendre(1200);
+  const R = await page.evaluate(pas => { const L = []; let n = 0; showTab('accueil');
+    for (const d = new Date('2027-03-02T12:00Z'); d < new Date('2027-07-01'); d.setUTCDate(d.getUTCDate() + pas)) for (const h of ['09:30', '14:00', '18:30', '21:00', '22:50']) {
+      const iso = d.toISOString().slice(0, 10); setSim(iso, h); showTab('accueil'); const e = document.querySelector('#s-accueil [data-voir], #s-accueil [data-rentrer] .btn'); if (!e) continue; n++;
+      const r = e.getBoundingClientRect(), bas = document.querySelector('.tabbar').getBoundingClientRect().top; if (r.top < 0 || r.bottom > bas + 1) L.push(iso + ' ' + h + ' : ' + Math.round(r.bottom) + ' px pour ' + Math.round(bas)); }
+    return { n, L }; }, +(process.env.PAS || 9));
+  ok('Bouton de la proposition visible sans défiler en ' + vw + '×' + vh + ' (' + R.n + ' moments)', R.n > 40 && !R.L.length, R.L.length + ' : ' + R.L.slice(0, 4).join(' | '));
+  await ctx.close();
+}
+
 // D · aperçu de mars signalé sur tous les écrans (lot 3 et après)
 if (LOT >= 3) {
   const { ctx, page } = await contexte();
