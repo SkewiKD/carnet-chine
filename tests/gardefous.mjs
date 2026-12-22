@@ -548,8 +548,8 @@ if (LOT >= 4) {
   ok('Lot 6 : aucune requête externe', externes.length === n0);
   await ctx.close();
 }
-// M (suite) · grand écran : une colonne de 640 px au centre ; la carte et le carton Montrer gardent toute la largeur
-for (const [w, h] of [[1024, 768], [844, 390]]) {
+// M (suite) · tablette debout et téléphone couché : une colonne de 640 px au centre ; la carte et le carton Montrer gardent toute la largeur (v7.30 : à partir de 900 × 500 px, c'est la version ordinateur, vérifiée dans pc.mjs)
+for (const [w, h] of [[820, 1180], [844, 390]]) {
   const { ctx, page } = await contexte(w, h);
   await page.goto(BASE, { waitUntil: 'load' }); await attendre(1000);
   const G = await page.evaluate(async () => {

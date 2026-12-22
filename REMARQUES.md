@@ -399,3 +399,22 @@ Partie 1 de `app-refonte/controle-interface/RETOURS-7.26.0.md`. La partie 2 (dé
 - **Partage** : pas de `title` avec un fichier dans `navigator.share`, iOS en fait un « texte.txt ».
 - **App installée sur iPhone** : son stockage est séparé de celui de Safari, elle démarre vide.
 - **7.29.3** : tout choix de fichier passe par `choisirFichier` (sauf `#impFile`, déjà dans la page) : l'`input` reste dans la page jusqu'au choix ou à l'annulation. Dans Safari simulé, un `input` créé à part a perdu la première photo choisie, la seconde est passée ; la cause est probable, pas prouvée. `exportName` met l'heure du téléphone dans le nom.
+
+
+## 7.30.0 · la version ordinateur (22 décembre 2026)
+
+Demande de SkewiK : une version pour ordinateur, l'ancienne étant l'écran du téléphone étiré. Même fichier, même adresse, mêmes données ; la version téléphone ne change pas (392 écrans comparés dans huit tailles, HTML identique).
+
+- **Seuil** : une fenêtre d'au moins 900 × 500 px (`PCQ`, `PC`). En dessous, `PC` vaut faux et tout le style est dans une `@media` : rien ne change. Une règle pour l'ordinateur se met dans ce bloc (« v7.30 », à la fin de `<style>`) ; un ajout dans une fonction commune commence par `PC`.
+- **Code** : tout est à la suite de « v7.30 : la version ordinateur », noms en `pc…`. Certains écrans sont ceux du téléphone rangés en colonnes (`pcAccueil`, `pcCarte`, `pcDestContenu`, `pcCarnet`), d'autres sont dessinés à part avec les mêmes données (`pcLieux`, `pcVoyages`, `pcNPU`, l'IA). Changer un écran du téléphone : regarder aussi ces fonctions.
+- **Panneau ou fenêtre** : `PC_PAN` dit ce qui s'ouvre à droite de la liste (fiche, sortie) ; le reste est une fenêtre au centre. Sous 1430 px de large, le panneau se pose sur la page (`PC_DESSUS`).
+- **Bouton Précédent** : sur ordinateur, `PILE` contient aussi des entrées `k:'page'`, une par changement d'écran (`pcPage`, `pcRecule`, `pcAvance`).
+- **Appareil** : `PC_ORDI` (grand écran et souris) et `PC_GRAND` (écran d'au moins 600 px) ne dépendent pas de la taille de la fenêtre. Ils décident des mots (« clique » au lieu de « touche », `PC_MOTS`), du tampon au clic et du fichier de sauvegarde. Les textes écrits par SkewiK ne passent jamais par `PC_MOTS` (`PC_MOTS_SAUF`).
+- **Sauvegarde GitHub** : le téléphone garde `sauvegardes/carnet.json`, l'ordinateur écrit `carnet-ordinateur.json`, la tablette `carnet-tablette.json`. Un carnet vide ouvert sur l'ordinateur n'écrase donc rien. « Restaurer » lit les trois et les fusionne ; les messages pas encore envoyés restent à l'appareil qui les a écrits.
+- **Accueil d'avant le départ** : `pcTri` met d'abord les lieux dont la photo existe en grand. L'ordre du téléphone (`TRI`) ne bouge pas.
+- **`photos/grand/`** : 25 des photos de `photos/`, mêmes auteurs et mêmes licences, en 1600 px (liste `PC_GRANDES`). La petite s'affiche d'abord, la grande se pose dessus ; hors ligne sans la grande, la petite reste.
+- **Carte** : `pcPunaise`, la photo d'un lieu par station, gardée d'un dessin à l'autre (`PC_NOEUDS`) pour ne pas clignoter ; de loin, de simples points.
+- **Tests** : `node tests/pc.mjs`. Dans `gardefous`, la colonne de 640 px est vérifiée sur tablette debout et téléphone couché, puisqu'un écran de 1024 px a maintenant la version ordinateur. Dans `v7`, le contrôle des photos lit aussi `photos/grand/`.
+- **Empreinte de version** : les 10 premiers caractères du SHA-256 de `index.html` où la version complète est remplacée par `X`.
+- **Poids** : 3,15 Mo, la limite du garde-fou est à 3,2.
+- **Téléphone, trouvé en passant, pas changé** : recharger la page avec une fiche ouverte la referme. `openFiche` lit `verifsDe`, déclaré plus bas, pendant `etatRestaure`. Sur ordinateur la réouverture attend la fin du chargement (`rouvre`).

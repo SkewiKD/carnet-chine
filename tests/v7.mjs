@@ -21,9 +21,10 @@ const att = ms => page.waitForTimeout(ms || 200);
 // Photos : le dossier photos/ ne contient que les photos libres listées dans PHOTOS (jamais tes photos perso),
 // et tes photos (IndexedDB) ne partent ni dans l'export ni dans la sauvegarde GitHub.
 { const fs = require('fs'), path = require('path'); const dir = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'photos');
-  const surDisque = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => !f.startsWith('.')) : [];
+  const lire = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => !f.startsWith('.')) : [];
+  const petites = lire(dir).filter(f => f !== 'grand'), grandes = lire(path.join(dir, 'grand')), surDisque = petites.concat(grandes);   // v7.30 : photos/grand/, une partie des mêmes photos en 1600 px pour l'ordinateur
   const listees = await page.evaluate(() => Object.values(PHOTOS).map(p => p.f));
-  const enTrop = surDisque.filter(f => !listees.includes(f)), manquent = listees.filter(f => !surDisque.includes(f));
+  const enTrop = surDisque.filter(f => !listees.includes(f)), manquent = listees.filter(f => !petites.includes(f)).concat((await page.evaluate(() => [...PC_GRANDES])).filter(f => !grandes.includes(f)).map(f => 'grand/' + f), grandes.filter(f => !petites.includes(f)));
   const sansCredit = await page.evaluate(() => Object.entries(PHOTOS).filter(([k, p]) => !p.a || !p.l || !p.u).map(([k]) => k));
   ok('Photos du dépôt : uniquement les photos libres listées et créditées (aucune photo perso)', !enTrop.length && !manquent.length && !sansCredit.length, JSON.stringify({ enTrop, manquent, sansCredit })); }
 const mp = await page.evaluate(async () => { const c = document.createElement('canvas'); c.width = 40; c.height = 30; c.getContext('2d').fillRect(0, 0, 40, 30);
