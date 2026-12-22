@@ -296,3 +296,4 @@
 - Les quatre premiers et derniers jours d'une période reprise d'une autre année comptent moins (`perPoids`). Un samedi de rattrapage compte comme un jour de cours.
 - Un programme sans dates (exemple) ne montre aucun événement.
 - Test : `tests/concorde.mjs` (19 contrôles : tous les conseils ouverts un par un, 13 536 voyages calculés, chaque événement avant, pendant et après, à l'écran).
+- Mise en ligne : après un push, vérifier que l'exécution « pages build and deployment » porte bien le numéro du dernier commit. Le 22 déc. 2026, celle de la v7.23.0 a pris le bon contenu mais gardé le numéro du commit d'avant.
