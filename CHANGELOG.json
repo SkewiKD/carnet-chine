@@ -2,6 +2,18 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.29.2",
+   "date": "2026-12-22",
+   "modifie": [
+    "Prix en euros : un seul taux partout, 7,2 ¥ pour 1 €. Les fiches et les budgets de voyage étaient environ 5 % trop bas ; les prix en yuans n'ont pas changé.",
+    "Installer le carnet : l'app prévient que la version installée s'ouvre avec un carnet vide, et donne le chemin d'iOS 27.",
+    "Notes : les signes < et > sont gardés.",
+    "Export : plus de fichier « texte.txt » en trop, et un message quand tu n'as aucune photo à sauvegarder.",
+    "« Retirer ma photo » peut s'annuler.",
+    "iPhone : le champ « Heure » reste dans l'écran, et la description des incontournables se lit sur petit écran."
+   ]
+  },
+  {
    "version": "7.29.1",
    "date": "2026-12-22",
    "modifie": [
