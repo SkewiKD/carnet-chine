@@ -461,3 +461,9 @@ Demande de SkewiK : le même carnet sur les deux appareils, sans que rien passe 
 - **Pas couvert** : la première installation, et une réinstallation si iOS efface l'app. Il faut alors le site, donc une connexion qui sort de Chine (itinérance).
 - **Poids** : le garde-fou passe de 3,2 à 3,3 Mo, la 7.31.0 était à 7 Ko de la limite.
 - **Tests** : `node tests/maj.mjs` (sert lui-même l'app et joue l'API, 24 contrôles, moins de 10 secondes).
+
+## 7.32.1 · la fiche ouverte reste au rechargement (22 décembre 2026)
+
+- **Défaut** : sur téléphone, `etatRestaure` rouvrait la fiche au milieu du script, avant la déclaration de `verifsDe` et des suivantes. L'erreur était avalée, la fiche restait fermée et un « retour » de trop restait dans la pile.
+- **Correction** : `ETAT_FIN` garde la réouverture pour la toute fin du script, avant le premier affichage. L'ordinateur la faisait déjà après le script. Une feuille ajoutée à `ETAT_ROUVRE` peut donc utiliser tout le code.
+- **Test** : fin de `tests/gardefous.mjs`, téléphone et ordinateur.
