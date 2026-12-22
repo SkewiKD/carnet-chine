@@ -365,3 +365,12 @@ Lot 2 de `app-refonte/controle-interface/A-APPLIQUER.md` et liste `RETOURS-7.25.
 - **Montrer** : `lieuxDuMoment()` propose les étapes et les tables de la sortie ouverte, sinon de la sortie proposée, sinon du jour de voyage.
 - **Écarts voulus avec la maquette** : la station est nommée au lieu de « au métro », le prix s'appelle « le prix », le bouton retour garde son texte sur la photo.
 - **Reste à faire** : 11 trajets et 47 durées affichés « pas encore relevé », à compléter avec une source.
+
+
+## 7.26.1 · relecture de la 7.26.0, défauts nouveaux (22 décembre 2026)
+
+Partie 1 de `app-refonte/controle-interface/RETOURS-7.26.0.md`. La partie 2 (défauts plus anciens) attend la réponse de SkewiK.
+
+- **Navette** : la flèche ne disparaît que pour le sens qui ramène chez soi (`campusFlashHTML`), la page NPU dit les deux.
+- **`RETOUR_COURT`** : quatre retours dont la phrase ne tient pas sur la carte, pour Chang'an seulement. Si l'heure change dans la donnée `back`, la changer ici aussi.
+- **Étape d'une sortie** : `vide` et `quoi` disent ce qui manque en toutes lettres, une seule fois.

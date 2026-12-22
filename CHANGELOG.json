@@ -2,6 +2,18 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.26.1",
+   "date": "2026-12-22",
+   "modifie": [
+    "La navette dit son sens le soir : après 20 h, il ne reste que celle vers Youyi, plus celle qui te ramène à Chang'an.",
+    "En voyage, les tables de demain montrent leur statut halal.",
+    "Pages de sortie : ce qui manque est écrit en clair (« prix et horaires non relevés »), sans répétition.",
+    "Piscine, gymnase et cantine : la carte montre les heures d'ouverture au lieu de « non relevé ».",
+    "L'heure du dernier métro ou du dernier train n'est plus coupée sur quatre sorties.",
+    "« Affiner » se lit en entier sur les petits écrans."
+   ]
+  },
+  {
    "version": "7.26.0",
    "date": "2026-12-22",
    "modifie": [
