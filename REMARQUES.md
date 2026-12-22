@@ -280,3 +280,11 @@
 - `semAgenda` : un pont s'annonce 21 jours avant (`pontHTML`, trains 15 jours avant, jour du départ compris), sauf si un voyage est déjà prévu dessus.
 - `calICS` : fichier .ics fabriqué sur le téléphone, heures en UTC. Partage natif, sinon téléchargement. Pas testé sur un vrai iPhone.
 - Test : `tests/rappels.mjs` (20 contrôles).
+
+## v7.22.0 : le bon moment pour partir (22 déc. 2026)
+- Données `PER` (source : `evenements-2027/evenements.json` du projet) : `b` bonnes périodes (ponts exclus, poids 1,5 ou 1), `m` à éviter, `ev` événements (`e` effet 0 à 2, `v` année des dates quand 2027 n'est pas publié : affiché « vers le … », « d'après 2026 »). Les périodes sont un avis, pas une donnée officielle.
+- `perLigne(id)` : « Plutôt … : raison », dans la liste des destinations et la carte « Mon voyage » sans dates. `perSug(id)` : départs suggérés. Liste complète dans Infos (`data-per-ev`).
+- « J'ai X jours » : `S.jxQ` = `4s` (défaut ; début du séjour avant l'arrivée), `2027-MM` ou `tout`. `jxClasse` = saison + événement − 0,7 par rang d'origine : le choix de Claude reste la base. `perDepart` : jamais plus de n − 2 jours de cours manqués, évite les ponts, part au plus tôt après-demain.
+- Un événement « simple idée » ou d'effet 1 ne masque pas « mieux à partir de … ».
+- Garde-fou de poids porté à 2,95 Mo.
+- Test : `tests/quand.mjs` (23 contrôles).

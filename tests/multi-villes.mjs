@@ -15,13 +15,16 @@ const jours = ()=>p.$$eval('#s-voyages [data-vy-jour]', l=>l.map(e=>e.dataset.vy
 const onglet = async o=>{ await p.click(`#s-voyages [data-dest-o="${o}"]`); await W(); };
 await p.evaluate(()=>{ S.sim='2027-03-20'; });
 
+// v7.22 : l'ordre des cartes dépend du moment, on les choisit par destination
+const carte = id=>p.click(`#s-guides [data-jx-top="${id}"], #s-guides [data-jx-alt="${id}"]`);
+
 // A. toutes les entrées de « J'ai X jours »
 const JXL = await p.evaluate(()=>JX.map(g=>({k:g.k, L:g.L.map(r=>({id:r.id, titre:r.titre||'', villes:r.villes||null}))})));
 const attendu = {'4|guangzhou':'guangzhou:2 shenzhen:2', '5|hongkong':'shenzhen:2 hongkong:3', '7|guangzhou':'guangzhou:2 shenzhen:2 hongkong:3'};
 for (const g of JXL) for (let i = 0; i < g.L.length; i++) {
   const r = g.L[i], n = g.k==='7' ? 7 : +g.k, nom = r.titre || r.id;
   await guides(); await p.click(`#s-guides [data-jx="${g.k}"]`); await W();
-  const btns = await p.$$('#s-guides .jx-top, #s-guides .jx-alt'); await btns[i].click(); await W(300);
+  await carte(r.id); await W(300);
   const st = await p.evaluate(()=>({voy:S.voy, n:(document.getElementById('vy-n')||{}).value, dr:S.sejDraft}));
   ok(`${g.k} j · ${nom} : ouvre ${r.id} avec ${n} jours`, st.voy===r.id && +st.n===n, JSON.stringify({voy:st.voy, n:st.n}));
   const v = await villesForm(), cle = g.k+'|'+r.id;
@@ -37,7 +40,7 @@ for (const g of JXL) for (let i = 0; i < g.L.length; i++) {
 
 // B. Guangzhou et Shenzhen, de bout en bout
 await guides(); await p.click('#s-guides [data-jx="4"]'); await W();
-const b4 = await p.$$('#s-guides .jx-top, #s-guides .jx-alt'); const iGZ = JXL.find(g=>g.k==='4').L.findIndex(r=>r.id==='guangzhou'); await b4[iGZ].click(); await W(300);
+await carte('guangzhou'); await W(300);
 await p.fill('#vy-du', '2027-04-30'); await p.dispatchEvent('#vy-du', 'change'); await W();
 ok('B dates 30 avril : 2/2', await villesForm()==='guangzhou:2 shenzhen:2');
 let J = await jours(); ok('B jour par jour : G G S S', J.map(x=>x.split('/')[0]).join()==='guangzhou,guangzhou,shenzhen,shenzhen', J.join(' '));
@@ -158,7 +161,7 @@ await p.click('#s-voyages [data-vy-annuler]'); await W(300);
 ok('D Annuler le voyage', await p.evaluate(()=>!sejOf('guangzhou')));
 // E. Shenzhen puis Hong Kong
 await guides(); await p.click('#s-guides [data-jx="5"]'); await W();
-const b5 = await p.$$('#s-guides .jx-top, #s-guides .jx-alt'); await b5[JXL.find(g=>g.k==='5').L.findIndex(r=>r.id==='hongkong')].click(); await W(300);
+await carte('hongkong'); await W(300);
 await p.fill('#vy-du', '2027-05-01'); await p.dispatchEvent('#vy-du', 'change'); await W();
 await p.click('#s-voyages [data-vy-ok]'); await W(300);
 await onglet('resa');
