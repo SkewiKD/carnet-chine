@@ -384,3 +384,5 @@ Partie 1 de `app-refonte/controle-interface/RETOURS-7.26.0.md`. La partie 2 (dé
 - **`allerDe`** rend `gare` pour une sortie en train : la durée s'arrête à la gare de départ, sans l'attente. Une sortie dont le retour est un DiDi reste non mesurée.
 - **`stRetour`** : plus de repli sur une station de la ligne 6, la station de la sortie est connue.
 - **Encore non mesuré** : les accès en bus et en voiture (Jingye, Xiangyu, Taiping, Cuihua, Chepao, Huaxu, Aguquan, Weiqu, Nanwutai, Guodu, Baye), la Petite Porte Sud et la salle d'escalade.
+
+- **7.27.2** : `resteBus` lit `stFull` : s'il reste un bus ou un taxi après le métro, la carte dit « jusqu'au métro » et la page « il reste un trajet après le métro ». « Rentrer » écrit une ligne par métro.
