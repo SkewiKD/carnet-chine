@@ -1,4 +1,4 @@
-// Version ordinateur (v7.30) : à partir de 900 × 500 px. Menu, sept écrans, panneau d'un lieu, clavier, bouton Précédent, carte, carton, frise, copie GitHub, passage au format téléphone.
+// Version ordinateur (v7.30) : à partir de 900 × 500 px. Menu, sept écrans, panneau d'un lieu, clavier, bouton Précédent, carte, carton, frise, synchro avec le téléphone, passage au format téléphone.
 // Usage : node tests/pc.mjs [adresse du dépôt servi]   (Playwright et Chrome requis)
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -6,7 +6,7 @@ const { chromium } = require(process.env.PW || '/opt/node22/lib/node_modules/pla
 const BASE = process.argv[2] || 'http://127.0.0.1:8765/';
 const browser = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: true });
 const res = []; const ok = (nom, bon, detail = '') => { res.push(!!bon); console.log((bon ? 'OK   ' : 'ÉCHEC') + ' · ' + nom + (detail !== '' ? ' · ' + (typeof detail === 'string' ? detail : JSON.stringify(detail)) : '')); };
-const externes = [], erreurs = []; let faux = null;   // faux GitHub pour la sauvegarde
+const externes = [], erreurs = []; let faux = null;   // faux GitHub pour la synchro
 async function ouvre(w, h, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, screen: { width: Math.max(w, 1440), height: Math.max(h, 900) }, locale: 'fr-FR', timezoneId: 'Asia/Shanghai', serviceWorkers: 'block', colorScheme: opts.nuit ? 'dark' : 'light' });
   await ctx.route('**/*', async r => { const u = r.request().url(); if (u.startsWith(BASE)) return r.continue(); if (u.startsWith('https://api.github.com/') && faux) return faux(r); externes.push(u); return r.abort(); });
@@ -106,20 +106,18 @@ partie(async () => {
   await ctx.close();
 });
 
-// 5 · copie GitHub : l'ordinateur a son propre fichier, « Restaurer » réunit celui du téléphone et le sien
+// 5 · synchro : un carnet vide propose de relier l'ordinateur, et le code copié sur le téléphone ramène le carnet
 partie(async () => {
-  const { ctx, p } = await ouvre(1440, 900);
-  const D = {}, b64 = o => Buffer.from(JSON.stringify(o)).toString('base64');
-  faux = async r => { const u = new URL(r.request().url()), m = r.request().method(), c = decodeURIComponent((u.pathname.match(/\/contents\/(.+)$/) || [])[1] || ''), J = (s, o) => r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
+  const { ctx, p, W } = await ouvre(1440, 900); let fichier = '{"app":"carnet-chine-synchro","v":1,"a":{"tel":{"n":"iPhone","t":' + Date.now() + '}},"k":{"statuts/xian-008":[5,{"s":"envie","t":5}]}}\n';
+  faux = async r => { const u = new URL(r.request().url()), m = r.request().method(), J = (s, o) => r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
     if (/^\/repos\/[^/]+\/[^/]+$/.test(u.pathname)) return J(200, { private: true });
-    if (c.startsWith('sauvegardes/')) { if (m === 'PUT') { D[c] = JSON.parse(r.request().postData()).content; return J(201, {}); } return D[c] ? J(200, { sha: 'x', content: D[c] }) : J(404, {}); }
+    if (u.pathname.endsWith('/contents/synchro/carnet.json')) { if (m === 'PUT') { fichier = Buffer.from(JSON.parse(r.request().postData()).content, 'base64').toString('utf8'); return J(200, {}); } return r.fulfill({ status: 200, body: fichier }); }
     return J(200, []); };
-  const tel = await p.evaluate(() => { setStatut('xian-008', 'envie'); const o = exportObj(); P.statuts = {}; save(); return o; }); D['sauvegardes/carnet.json'] = b64(tel); const avant = D['sauvegardes/carnet.json'];
-  const s = await p.evaluate(async () => { localStorage.setItem('carnet-chine-github', JSON.stringify({ repo: 'moi/depot', jeton: 'ghp_faux_jeton_de_test_0123456789' })); setStatut('xian-022', 'plus'); sauvMettre({ on: true, prive: '', err: '' }); return sauvGitHub(true); });
-  ok('Copie GitHub : l\'ordinateur écrit dans son fichier, celui du téléphone est intact', s.ok && D['sauvegardes/carnet.json'] === avant && !!D['sauvegardes/carnet-ordinateur.json'], Object.keys(D));
-  const t = await p.evaluate(async () => { P.statuts = {}; save(); await sauvRestaurer(); return [statutOf('xian-008'), statutOf('xian-022')]; });
-  ok('Restaurer : le carnet du téléphone et celui de l\'ordinateur sont réunis', t[0] === 'envie' && t[1] === 'plus', t);
-  await p.evaluate(() => { P.statuts = {}; P.mine = []; save(); renderCarnet(); showTab('carnet'); }); ok('Carnet vide : le chemin pour ramener celui du téléphone est affiché', await p.evaluate(() => !!document.querySelector('#s-carnet .pck-tel button')));
+  await p.evaluate(() => showTab('carnet')); await W(); await p.click('#s-carnet .pck-tel [data-tel-synchro]'); await W();
+  await p.fill('#sy-code', 'CC1-' + Buffer.from(JSON.stringify(['moi/depot', 'ghp_faux_jeton_de_test_0123456789'])).toString('base64url')); await p.click('[data-sy-relier]'); await p.waitForFunction(() => syConf().t > 0);
+  const t = await p.evaluate(() => ({ envie: statutOf('xian-008'), etat: document.querySelector('[data-sy-etat]').textContent, app: document.querySelector('[data-sy-app]').textContent, vide: !!document.querySelector('#s-carnet .pck-tel') }));
+  ok('Synchro : le code du téléphone relie l\'ordinateur, son carnet arrive', t.envie === 'envie' && /iPhone/.test(t.app) && !t.vide, t);
+  await p.evaluate(() => { closeSheet(); setStatut('xian-022', 'plus'); }); await p.waitForFunction(() => !syAttend(syNote())); ok('Synchro : un choix fait sur l\'ordinateur repart, celui du téléphone reste', /"statuts\/xian-022"/.test(fichier) && /"statuts\/xian-008"/.test(fichier) && !/ghp_/.test(fichier));
   faux = null; await ctx.close();
 });
 
@@ -198,14 +196,14 @@ for (const w of [900, 1280, 1680]) partie(async () => {
   await ctx.close();
 });
 
-// 11 · tablette couchée : la mise en page large, avec les gestes du doigt ; sa copie GitHub a son nom
+// 11 · tablette couchée : la mise en page large, avec les gestes du doigt
 partie(async () => {
   const ctx = await browser.newContext({ viewport: { width: 1180, height: 820 }, screen: { width: 1180, height: 820 }, isMobile: true, hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Shanghai', serviceWorkers: 'block' });
   await ctx.route('**/*', r => r.request().url().startsWith(BASE) ? r.continue() : r.abort()); const p = await ctx.newPage(); p.setDefaultTimeout(6000); p.on('pageerror', e => erreurs.push('tablette ' + e.message)); await p.goto(BASE, { waitUntil: 'load' }); await p.waitForTimeout(600);
   await p.tap('.pcn-b[data-pcn=explorer]'); await p.waitForTimeout(300);
-  const t = await p.evaluate(() => ({ coeur: getComputedStyle(document.querySelector('.pcc')).opacity, chemin: sauvChemin(), nav: !!document.querySelector('.pcnav') }));
+  const t = await p.evaluate(() => ({ coeur: getComputedStyle(document.querySelector('.pcc')).opacity, nav: !!document.querySelector('.pcnav') }));
   await p.tap('#xlist .xcase >> nth=1'); await p.waitForTimeout(400);
-  ok('Tablette couchée : cœurs visibles sans survol, panneau au doigt, copie à son nom', t.nav && t.coeur === '1' && /tablette/.test(t.chemin) && await pcOuvert(p), t);
+  ok('Tablette couchée : cœurs visibles sans survol, panneau au doigt', t.nav && t.coeur === '1' && await pcOuvert(p), t);
   await ctx.close();
 });
 

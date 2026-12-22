@@ -1,5 +1,5 @@
 // Tests de la v7 : Ma semaine, check-list, dépenses en haut, export/import des nouvelles données,
-// version classique (v6.11) qui garde les données de la v7, sauvegarde GitHub refusée vers un dépôt public.
+// version classique (v6.11) qui garde les données de la v7, synchro (v7.31) refusée vers un dépôt public.
 // Usage : node tests/v7.mjs [adresse du dépôt servi]   (Playwright et Chrome requis)
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -9,7 +9,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME || '/
 const res = []; const ok = (nom, bon, detail = '') => { res.push(bon); console.log((bon ? 'OK   ' : 'ÉCHEC') + ' · ' + nom + (detail ? ' · ' + detail : '')); };
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Shanghai', serviceWorkers: 'block' });
 const externes = [];
-let faux = null;   // faux GitHub pour la sauvegarde
+let faux = null;   // faux GitHub pour la synchro
 await ctx.route('**/*', async r => { const u = r.request().url();
   if (u.startsWith(BASE)) return r.continue();
   if (u.startsWith('https://api.github.com/') && faux) return faux(r);
@@ -19,7 +19,7 @@ await page.goto(BASE, { waitUntil: 'load' }); await page.waitForTimeout(1000);
 const att = ms => page.waitForTimeout(ms || 200);
 
 // Photos : le dossier photos/ ne contient que les photos libres listées dans PHOTOS (jamais tes photos perso),
-// et tes photos (IndexedDB) ne partent ni dans l'export ni dans la sauvegarde GitHub.
+// et tes photos (IndexedDB) ne partent pas dans l'export ; vers GitHub, seulement par la synchro (tests/synchro.mjs).
 { const fs = require('fs'), path = require('path'); const dir = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'photos');
   const lire = d => fs.existsSync(d) ? fs.readdirSync(d).filter(f => !f.startsWith('.')) : [];
   const petites = lire(dir).filter(f => f !== 'grand'), grandes = lire(path.join(dir, 'grand')), surDisque = petites.concat(grandes);   // v7.30 : photos/grand/, une partie des mêmes photos en 1600 px pour l'ordinateur
@@ -97,22 +97,21 @@ await page.reload({ waitUntil: 'load' }); await att(800);
 const re = await page.evaluate(() => ({ envie: statutOf('xian-003'), plan: Object.keys(P.plan).length }));
 ok('Retour en v7 après la classique : rien de perdu', re.envie === 'envie' && re.plan >= 1, JSON.stringify(re));
 
-// 7. Sauvegarde GitHub : refusée vers un dépôt public, écrite dans un dépôt privé
-let ecrit = null, prive = false;
-faux = async r => { const u = new URL(r.request().url()), m = r.request().method();
-  if (/^\/repos\/[^/]+\/[^/]+$/.test(u.pathname)) return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ private: prive }) });
-  if (u.pathname.endsWith('/contents/sauvegardes/carnet.json')) { if (m === 'GET') return ecrit ? r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ sha: 'abc', content: ecrit }) }) : r.fulfill({ status: 404, body: '{}' });
-    if (m === 'PUT') { ecrit = JSON.parse(r.request().postData()).content; return r.fulfill({ status: 201, contentType: 'application/json', body: '{}' }); } }
-  return r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }); };
-const sv = await page.evaluate(async () => { localStorage.setItem('carnet-chine-github', JSON.stringify({ repo: 'moi/depot', jeton: 'ghp_faux_jeton_de_test_0123456789' }));
-  sauvMettre({ on: true, prive: '', h: '' }); const a = await sauvGitHub(true); const c1 = sauvConf(); return { a, on: c1.on }; });
-ok('Sauvegarde : rien n\'est envoyé vers un dépôt public, et elle se désactive', !sv.a.ok && !sv.on && ecrit === null, JSON.stringify(sv));
+// 7. Synchro : rien vers un dépôt public, le carnet sans le jeton vers un dépôt privé, et un carnet vidé qui revient (le détail est dans tests/synchro.mjs)
+let ecrit = null, prive = false, demandes = 0;
+faux = async r => { const u = new URL(r.request().url()), m = r.request().method(), J = (s, o) => r.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) }); demandes++;
+  if (/^\/repos\/[^/]+\/[^/]+$/.test(u.pathname)) return J(200, { private: prive });
+  if (u.pathname.endsWith('/contents/synchro/carnet.json')) { if (m === 'PUT') { ecrit = Buffer.from(JSON.parse(r.request().postData()).content, 'base64').toString('utf8'); return J(201, {}); } return ecrit ? r.fulfill({ status: 200, body: ecrit }) : J(404, {}); }
+  return m === 'GET' ? J(200, []) : J(201, {}); };
+const regle = await page.evaluate(async () => { localStorage.setItem('carnet-chine-github', JSON.stringify({ repo: 'moi/depot', jeton: 'ghp_faux_jeton_de_test_0123456789' })); save(); await new Promise(r => setTimeout(r, 700)); return syConf(); });
+ok('Synchro : réglée ou non, rien ne part sans « Activer »', demandes === 0 && !regle.on, JSON.stringify({ demandes, regle }));
+const sv = await page.evaluate(async () => { const a = await syActiver(); return { ok: a.ok, on: syOn() }; });
+ok('Synchro : rien n\'est envoyé vers un dépôt public, et elle s\'arrête', !sv.ok && !sv.on && ecrit === null, JSON.stringify(sv));
 prive = true;
-const sv2 = await page.evaluate(async () => { sauvMettre({ on: true, prive: '', err: '' }); const a = await sauvGitHub(true); const b = await sauvGitHub(false); return { a, b }; });
-const contenu = ecrit ? JSON.parse(Buffer.from(ecrit, 'base64').toString('utf8')) : null;
-ok('Sauvegarde : écrite dans le dépôt privé, une seule fois tant que rien ne change, sans le jeton', sv2.a.ok && sv2.b.t === 'déjà à jour' && !!contenu && !!contenu.plan && !JSON.stringify(contenu).includes('"jeton"') && !/blob:|data:image/.test(JSON.stringify(contenu)), JSON.stringify(sv2));
-const rs = await page.evaluate(async () => { const T = todayISO(); P.plan = {}; P.statuts = {}; save(); await sauvRestaurer(); return { plan: Object.keys(P.plan).length, envie: statutOf('xian-003') }; });
-ok('Restaurer depuis GitHub : le carnet revient (fusion)', rs.plan >= 1 && rs.envie === 'envie', JSON.stringify(rs));
+const sv2 = await page.evaluate(async () => { const a = await syActiver(); return { ok: a.ok, on: syOn(), reste: syAttend() }; });
+ok('Synchro : le carnet part vers le dépôt privé, sans le jeton', sv2.ok && sv2.on && sv2.reste === 0 && !!ecrit && ecrit.includes('"plan/') && !/jeton|ghp_|blob:|data:image/.test(ecrit), JSON.stringify(sv2));
+const rs = await page.evaluate(async () => { localStorage.removeItem('carnet-chine-synchro-copie'); P = emptyStore(); save(); await syTour(true); return { plan: Object.keys(P.plan).length, envie: statutOf('xian-003') }; });
+ok('Synchro : un carnet vidé revient de GitHub', rs.plan >= 1 && rs.envie === 'envie', JSON.stringify(rs));
 
 ok('Aucune requête externe hors GitHub simulé, aucune erreur JS', externes.length === 0 && erreurs.length === 0, externes.concat(erreurs).slice(0, 4).join(' | '));
 await browser.close();

@@ -619,6 +619,11 @@ if (ANCIENNE) {
   await ctx.close(); await ctx2.close();
 }
 
+// v7.31 : chaque donnée du carnet est partagée par la synchro (syPlat et syPose), ou laissée exprès sur son appareil. Une nouvelle donnée se range dans une des deux listes
+{ const { ctx, page } = await contexte(); await page.goto(BASE, { waitUntil: 'load' }); await attendre(600);
+  const v = await page.evaluate(() => { const partage = [...SY_OBJ, ...SY_LST, 'visites', 'plan', 'planSuppr', 'reglages', 'budget', 'recent'], reste = ['v', 'archives', 'dernierExport']; return Object.keys(emptyStore()).filter(k => !partage.includes(k) && !reste.includes(k)); });
+  ok('Synchro : aucune donnée du carnet oubliée', !v.length, v.join(', ') + (v.length ? ' : à ajouter dans syPlat et syPose' : '')); await ctx.close(); }
+
 await browser.close();
 const echecs = res.filter(r => !r.bon);
 console.log('\n' + (echecs.length ? echecs.length + ' garde-fou(s) en échec : version à ne pas publier.' : 'Tous les garde-fous passent.'));

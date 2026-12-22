@@ -7,7 +7,7 @@
 ## Côté app
 - « Réglages » > « Mes remarques » : saisie, liste, état (en attente, envoyée avec numéro d'issue).
 - Envoi seulement si le dépôt et un jeton sont saisis dans « Envoi sur GitHub ». Le jeton reste sur le téléphone (clé `carnet-chine-github`), jamais dans l'export.
-- Jeton conseillé : jeton à portée fine, seul dépôt `carnet-chine-remarques`, permission « Issues : lecture et écriture », date d'expiration.
+- Jeton conseillé : jeton à portée fine, seul dépôt `carnet-chine-remarques`, permissions « Issues » (messages) et « Contents » (photos, et synchro depuis la 7.31.0) en « Read and write », date d'expiration.
 - Une issue = une remarque. Titre `Remarque : <1re ligne>`, corps = texte complet + version de l'app, date (UTC) et identifiant `rq-…`.
 
 ## Réponses dans le carnet depuis la v5.21
@@ -431,3 +431,22 @@ Demande de SkewiK : une version pour ordinateur, l'ancienne étant l'écran du t
 
 - Sur une capture de SkewiK, le 记 du menu était surligné comme un texte. Sur ordinateur, menu, boutons, plis et vignettes sont maintenant en `user-select:none`, et leurs photos ne se laissent plus traîner ; les textes des fiches restent copiables. Une étiquette qui contient un champ de saisie ne doit pas recevoir cette règle : Safari peut bloquer la frappe.
 - Le dessin à gauche du menu est la reliure cousue des livres chinois (线装) : fil vertical, quatre points de couture, étiquette du titre. Question de SkewiK : c'est voulu, et c'est seulement du décor.
+
+## 7.31.0 · la synchro entre téléphone et ordinateur (22 décembre 2026)
+
+Demande de SkewiK : le même carnet sur les deux appareils, sans que rien passe par le public.
+
+- **Chemin** : la branche `synchro` du dépôt privé des remarques, fichier `synchro/carnet.json`, photos de lieux dans `synchro/photos/<empreinte>.jpg`. Jamais `main` : les IA y écrivent et leurs actions l'écoutent. La branche est créée au premier envoi, sans historique commun avec `main`.
+- **Rien ne part tout seul** : il faut « Activer » (Carnet, Synchro) ou coller le code d'un autre appareil. Le code `CC1-…` contient le dépôt et le jeton : il se copie d'un appareil à l'autre, il ne va dans aucun fichier.
+- **Privé** : `syPrive` relit le dépôt avant chaque écriture et exige `private===true` ; sinon rien ne part et la synchro s'arrête. Toute nouvelle écriture vers GitHub doit passer par lui.
+- **Code** : deux blocs marqués v7.31. Le noyau, après `loadStore` : `syPlat` et `syPose` (le carnet vu comme une liste de clés), `syNote` (ce qui a changé ici), `syFond` et `syReunir` (la réunion), `syRepare`. Le réseau et l'écran : `syEchange`, `syTour`, `syPhoto`, `syHTML`.
+- **Format** : une ligne par clé, `"notes/xian-001":[date, valeur]`, `null` pour une chose effacée. `a` : les appareils et l'heure de leur dernier envoi. Sur l'appareil, `carnet-chine-synchro-copie` garde la dernière version commune : c'est elle qui permet de savoir qui a changé quoi.
+- **Ajouter une donnée au carnet** : la ranger dans `syPlat` et `syPose`, avec des identifiants en lettres, chiffres, `_` et `-`. Sinon elle reste sur son appareil ; `gardefous` le signale. Un champ de plus dans une donnée existante suit tout seul, et une version qui ne le connaît pas ne l'efface pas (`i`).
+- **Des deux côtés à la fois** : les notes ligne par ligne, les fiches et les lieux champ par champ, les listes réunies. Un voyage va avec ses dates : ce qui est coché ne vaut que pour elles. Pour le reste, le plus récent est gardé, l'autre est écrit dans « Changé des deux côtés ». Effacé d'un côté et changé de l'autre : ce qui a changé reste.
+- **Coupures** : un envoi sans réponse est peut-être arrivé (`env`). À la lecture suivante, l'heure de notre dernier envoi le dit. Une lecture plus vieille que ce qu'on connaît est ignorée.
+- **Carnet vidé** : un stockage effacé par iOS, ou un carnet écrit par la version classique, n'efface rien ailleurs : la copie rend ce qui manque (`reglages.w`, `syRepare`). « Tout effacer » arrête d'abord la synchro, l'autre appareil garde tout.
+- **Restent sur leur appareil** : un message pas encore parti, le thème, les filtres, la discussion ouverte, les archives d'import, le jeton.
+- **Ancienne sauvegarde GitHub** (`sauvegardes/carnet…json`, 7.0 et 7.30.0) : retirée, la synchro fait mieux. Les fichiers déjà écrits ne sont pas touchés.
+- **Chine** : tout passe par `api.github.com`, le seul domaine de GitHub donné comme passant sans VPN dans un test du 8 août 2026 (maoruoyu.github.io) ; `*.github.io` et `raw.githubusercontent.com` n'y passent presque jamais. À revérifier sur place : sans GitHub, chaque appareil garde son carnet et tout part au retour du réseau.
+- **Photos libres** : `lphPrecharger` remplissait `photos-carnet-v4`, que `sw.js` efface depuis le passage à `v5`. Les deux noms vont ensemble.
+- **Tests** : `node tests/synchro.mjs`, un faux GitHub, un téléphone et un ordinateur simulés, 18 scénarios (`SEUL=4,12` pour quelques-uns, `GRAINE=7` pour un autre tirage au sort). Le dernier contrôle lit les fichiers publics du dépôt : ni jeton, ni carnet.
