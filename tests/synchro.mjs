@@ -43,7 +43,7 @@ function fauxGitHub() {
       const c = corps(), b = g.scen.length ? g.scen.shift() : 'ok'; if (c.branch !== 'synchro') { g.autres.push('PUT ' + c.branch); return rep(422, {}); }
       if (!g.droits) return rep(403, { message: 'Resource not accessible by personal access token' });
       if (b === 'coupe-avant') return route.abort('connectionreset').catch(() => {}); if (b === '502') return rep(502, {});
-      if (!g.branche) return rep(404, { message: 'Branch synchro not found' });
+      if (!g.branche) return rep(g.absente || 404, { message: 'Branch synchro not found' });
       if (b === 'autre-avant') g.poser(g.autre(g.txt));
       if (g.txt !== null && !c.sha) return rep(422, { message: '"sha" wasn\'t supplied.' }); if (g.txt !== null && c.sha !== sha1(g.txt)) return rep(409, { message: 'does not match' });
       const t = Buffer.from(c.content, 'base64').toString('utf8'); poser(t); if (b === 'coupe-apres') return route.abort('connectionreset').catch(() => {}); if (b === 'lent') await dormir(400); return rep(200, { content: { sha: sha1(t) } });
@@ -86,6 +86,7 @@ const T = (n, nom) => `${n} ${nom}`;
 await scenario('rien ne part sans Activer', async (g, app) => {
   const tel = await app('tel'); await tel.evaluate(([repo, jeton]) => { ghEcrire({ repo, jeton }); setStatut('xian-001', 'envie'); saveNote('xian-001', 'à moi'); }, [REPO, JETON]); await dormir(700);
   ok(T(num, 'sans « Activer », aucune requête et aucune copie'), !g.log.length && await tel.evaluate(() => !localStorage.getItem(SY_COPIE) && !localStorage.getItem(SY_KEY)), g.log);
+  g.absente = 422; await relier(tel); ok(T(num, 'premier envoi : la branche est créée même si GitHub dit autrement qu\'elle manque'), await jusqua(() => g.txt !== null) && g.val('statuts/xian-001').s === 'envie', g.log);
 });
 
 await scenario('première liaison par l\'écran, dans les deux sens', async (g, app) => {
