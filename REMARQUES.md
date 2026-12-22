@@ -450,3 +450,14 @@ Demande de SkewiK : le même carnet sur les deux appareils, sans que rien passe 
 - **Chine** : tout passe par `api.github.com`, le seul domaine de GitHub donné comme passant sans VPN dans un test du 8 août 2026 (maoruoyu.github.io) ; `*.github.io` et `raw.githubusercontent.com` n'y passent presque jamais. À revérifier sur place : sans GitHub, chaque appareil garde son carnet et tout part au retour du réseau.
 - **Photos libres** : `lphPrecharger` remplissait `photos-carnet-v4`, que `sw.js` efface depuis le passage à `v5`. Les deux noms vont ensemble.
 - **Tests** : `node tests/synchro.mjs`, un faux GitHub, un téléphone et un ordinateur simulés, 18 scénarios (`SEUL=4,12` pour quelques-uns, `GRAINE=7` pour un autre tirage au sort). Le dernier contrôle lit les fichiers publics du dépôt : ni jeton, ni carnet.
+
+## 7.32.0 · se mettre à jour depuis la Chine (22 décembre 2026)
+
+- **Constat** : le site de l'app (`*.github.io`) répond souvent mal depuis la Chine. Confirmé par trois sources : GreatFire (page lue le 22 décembre 2026 : 929 adresses `github.io` sur 1 169 perturbées ou bloquées), tanqingbo.cn (21 octobre 2026 : 8 essais ratés sur 16), maoruoyu.github.io (8 août 2026 : « presque toujours » coupé). `api.github.com` : stable dans ce dernier test, seule mesure trouvée, donc envisagé.
+- **Solution** : la même adresse et la même app, avec une seconde route. `majEnLigne` lit `version.json` sur le site, sinon par `api.github.com` (`MAJ_API`, dépôt public, sans jeton ; le jeton ne sert que si GitHub limite les lectures anonymes). Si le site ne livre pas la page, `majParApi` lit `index.html` par l'API, contrôle l'empreinte git que GitHub annonce (`ETag`) et la fin du fichier, puis remplace `./` et `./index.html` dans le cache que `sw.js` sert. Page coupée ou abîmée : refusée, rien ne change.
+- **Toute seule** : `majAuto`, au plus toutes les 12 heures, prépare la version pour la prochaine ouverture (3 Mo). Si le site répond, `sw.js` reste seul à s'en occuper ; l'autre route n'aide que si la même version attend encore 12 heures après. Pas en mode économie de données.
+- **À respecter à chaque version** : `<meta name="carnet-version">` et `version.json` portent la même version complète, sinon les téléphones en Chine ne la voient pas. `index.html` peut arriver sans le nouveau `sw.js` : il doit marcher avec l'ancien. Garder les noms de cache `carnet-chine-…` et les fichiers `./` et `./index.html`. Si le dépôt change de nom ou de branche, corriger `MAJ_API`.
+- **Photos libres ajoutées** : `lphPrecharger` prend la même route quand le site ne répond pas.
+- **Pas couvert** : la première installation, et une réinstallation si iOS efface l'app. Il faut alors le site, donc une connexion qui sort de Chine (itinérance).
+- **Poids** : le garde-fou passe de 3,2 à 3,3 Mo, la 7.31.0 était à 7 Ko de la limite.
+- **Tests** : `node tests/maj.mjs` (sert lui-même l'app et joue l'API, 24 contrôles, moins de 10 secondes).

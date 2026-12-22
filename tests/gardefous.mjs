@@ -28,7 +28,7 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
   const { ctx, page, externes, erreurs } = await contexte();
   await page.goto(BASE, { waitUntil: 'load' }); await attendre(1500);
   const poids = (await (await page.request.get(BASE + 'index.html')).body()).length;
-  ok('Poids de index.html ≤ 3,2 Mo (v7.1 : la taille n\'est plus une contrainte, garde-fou contre un fichier gonflé par erreur ; v7.4 : +121 fiches ; v7.7 : +108 adresses Dianping ; v7.11 : manques des dossiers et Shenzhen ; v7.22 : 33 événements et saisons datés ; v7.24 : voyages par étape ; v7.25 et 7.26 : nouveaux écrans)', poids <= 3200000, (poids / 1e6).toFixed(3) + ' Mo');
+  ok('Poids de index.html ≤ 3,3 Mo (v7.1 : la taille n\'est plus une contrainte, garde-fou contre un fichier gonflé par erreur ; v7.4 : +121 fiches ; v7.7 : +108 adresses Dianping ; v7.11 : manques des dossiers et Shenzhen ; v7.22 : 33 événements et saisons datés ; v7.24 : voyages par étape ; v7.25 et 7.26 : nouveaux écrans ; v7.31 et 7.32 : synchro, mises à jour depuis la Chine)', poids <= 3300000, (poids / 1e6).toFixed(3) + ' Mo');
   ok('Aucune erreur au chargement', erreurs.length === 0, erreurs.slice(0, 3).join(' | '));
   ok('Aucune requête externe au chargement', externes.length === 0, externes.slice(0, 3).join(' | '));
   await ctx.close();

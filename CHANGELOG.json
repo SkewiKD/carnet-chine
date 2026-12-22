@@ -2,6 +2,15 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.32.0",
+   "date": "2026-12-22",
+   "modifie": [
+    "Mises à jour depuis la Chine : si le site de l'app ne répond pas, elle prend la nouvelle version par la même route que la synchro. Même adresse, rien à régler, ton carnet ne bouge pas.",
+    "Une nouvelle version peut se préparer toute seule, deux fois par jour au plus, et s'affiche à la prochaine ouverture. Coupée ou abîmée en route, elle est refusée et l'app reste comme elle est.",
+    "Les photos ajoutées à l'app suivent la même route."
+   ]
+  },
+  {
    "version": "7.31.0",
    "date": "2026-12-22",
    "modifie": [
