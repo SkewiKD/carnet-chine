@@ -390,3 +390,5 @@ Partie 1 de `app-refonte/controle-interface/RETOURS-7.26.0.md`. La partie 2 (dé
 - **Lintong** : 22 h 42 à 华清池 arrive à 纺织城 2 min avant la dernière ligne 6 (23 h 15). L'app donne 22 h 34, avec 10 min de changement.
 - **`METRO`** : 西安科技大学 est sur la ligne 4 ; la station de la ligne 2 à cette place est 三爻. `app-refonte/metro/calc2.py` est corrigé et retombe sur la table.
 - **`utileDe`** : la dernière heure utile de la station s'ajoute au dernier passage à 钟楼. `RETOUR_RESERVE` garde une réserve à côté de l'heure limite.
+- **7.28.0** : `SUR_PLACE` (40 min) dans `tientSoir` : une sortie du soir qui laisserait moins de temps sur place, entre l'arrivée et la fermeture ou le dernier retour, est rendue `non` avec sa raison (oui de SkewiK, 22 décembre 2026). Une durée non écrite garde `arr`, l'heure d'arrivée, que la carte affiche. `arriveeDabord` met devant celles dont l'heure d'arrivée est connue.
+- **桥梓口** : petit-déjeuner à 洒金桥 et 西仓 passent par la ligne 6 directe ; les 15 min à pied sont une estimation.
