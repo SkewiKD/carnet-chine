@@ -313,3 +313,16 @@ Liste commune des deux contrôleurs (53 points) traitée, sauf Q25. Tests : `tes
 - **Envies** : `envieVive` partout (accueil, Carnet, « Cette semaine »). « Plus tard » ne passe jamais en tête.
 - Estimations, écrites comme telles : trains de nuit, durée gare → campus, réouverture de Niubeiliang, fin de la Fête des lanternes 2027 (11 mars, calée sur le Nouvel An).
 - **Q25 non traité** : « Ma semaine » reste retirée ; son code et ses données restent dans la sauvegarde. À voir avec SkewiK.
+
+
+## 7.24.1 · relecture de la 7.24.0 par les deux contrôleurs (22 décembre 2026)
+
+Listes : `RESTE-7.24.0.md` dans les dossiers `controle-voyages` (R1 à R11) et `controle-quotidien` (6 points). Tests à la fin de `tests/controle.mjs`.
+
+- **Nom d'un voyage** : `vyTitre(id, s)`, partout. Il vient des nuits (`vyNuits`), pas du nom de la destination.
+- **Conseils** : `jxClasse` ajoute le pont (`jxPont`) à toute date conseillée. `du` vide = impossible : jamais « Mon conseil » ni « Préparer ».
+- **Ancien carnet** : `etapesSync` déplace une seule fois la case « Logement » vers l'étape de l'hôtel (marque `et` sur le voyage).
+- **Jour passé jamais montré** : `choix[jour] = 'vide'`, posé par `vyConfirmer` ; le programme commence après.
+- **Fermeture** : `finTard` écarte à tout moment ce qui ne peut plus finir, trajet compté 0 min. Le soir depuis Chang'an, `tientSoir` et `tientVille` gardent la main avec le vrai trajet.
+- **Horaire d'une période non relevé** : `null` dans `ferm[id].per` (remparts de novembre à février). `closeMin` rend alors `null`, `hiverInc` marque la carte et l'empêche de passer en tête.
+- **Q25 clos** : SkewiK laisse « Ma semaine » retirée. Ne pas la reproposer.
