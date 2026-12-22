@@ -326,3 +326,11 @@ Listes : `RESTE-7.24.0.md` dans les dossiers `controle-voyages` (R1 à R11) et `
 - **Fermeture** : `finTard` écarte à tout moment ce qui ne peut plus finir, trajet compté 0 min. Le soir depuis Chang'an, `tientSoir` et `tientVille` gardent la main avec le vrai trajet.
 - **Horaire d'une période non relevé** : `null` dans `ferm[id].per` (remparts de novembre à février). `closeMin` rend alors `null`, `hiverInc` marque la carte et l'empêche de passer en tête.
 - **Q25 clos** : SkewiK laisse « Ma semaine » retirée. Ne pas la reproposer.
+
+
+## 7.24.2 · relecture de la 7.24.1 (22 décembre 2026)
+
+- **Voyage noté en route** : dans les villes à programme écrit (`VYR[id].plan`), un jour passé vaut `choix[jour] = 'passe-<journée>'` : il tient sa place, il n'est pas montré. Ailleurs, ou quand on avance le départ d'un voyage déjà suivi, il vaut `'vide'` et le programme commence après.
+- **`vyNuits`** saute les jours passés masqués ; `vyNuits(P, true)` les compte, pour le titre du voyage seulement.
+- **Voyage terminé** : `vyNeuf` (en mémoire) le met de côté pendant le formulaire ; `sejOf` rend alors `null`, `sejBrut` rend toujours le vrai. Rangé dans `passes` par `vyConfirmer`, jamais avant.
+- **`etapesClefs`** : la première étape d'une sortie ne compte pour la dernière entrée et la fermeture que si elle est obligatoire (`must`).
