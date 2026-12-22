@@ -264,3 +264,11 @@
 - Tri : `P.tri` vaut `etoiles` ou `maintenant` ; `station` n'existe plus. « Près d'ici » hors « Manger » (`presHTML`) n'est proposé que si 60 % des lieux du type ont une position (`presOk`).
 - Fiche : `sansRefs` retire du corps les parenthèses faites SEULEMENT de sources et de dates ; un degré de confiance reste écrit. Le texte d'origine est dans « Sources et vérifications » › « Textes complets ». `estLien` y envoie les liens Amap et Dianping ; « Amap renvoie une autre succursale » reste dans « Bon à savoir ».
 - `xian-256` à `xian-267` : relevé Amap du 22 déc. 2026 (`npu-campus-halal-amap.md`). Halal « probable » au mieux. `xian-264` (同盛源) est « non vérifié » : Amap se contredit. 葫芦头泡馍 n'a pas de fiche, il est signalé « à éviter » dans `xian-110`.
+
+## v7.20.0 : horaires de Xi'an (22 déc. 2026)
+- Relevé `xian-halal-horaires-amap.md` : horaires « (Amap) » ajoutés aux restaurants halal de Xi'an, adresse quand elle a un numéro de rue, `amapId` corrigé si le relevé a trouvé la bonne fiche.
+- Amap montre une AUTRE succursale pour 10 fiches (127-b, 169, 186, 213, 216, 219, 221, 230, 251, 253) : pas d'horaires sur la fiche ; ceux de l'autre succursale sont écrits dans « Bon à savoir ». Ne pas les recopier dans `horaires`.
+- Halal : `why` dit si 清真 est sur Dianping et Amap, ou sur Dianping seulement. Aucun passage à « confirmé » : le nom est déclaré par le commerce, l'enseigne n'est pas vue.
+- `q:'train'` (Hancheng, Yan'an, Ankang, Luoyang, Tianshui) : pli « Hors de Xi'an, à la journée » dans `manHTML`, jamais mêlé à la liste.
+- `manEtat` : horaires écrits mais trop complexes pour être lus → « voir la fiche », pas « horaires inconnus ».
+- Test : `tests/manger.mjs` (48 contrôles).
