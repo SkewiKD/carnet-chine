@@ -37,14 +37,14 @@ ok('aucun départ avant après-demain', (await p.evaluate(() => JX.flatMap(g => 
 
 // 5. un mois, puis peu importe
 await liste('2027-04-08', '2', null); await p.selectOption('[data-jx-quand]', '2027-06'); await p.waitForTimeout(150); L = await p.$$eval('#jx .jx-go', E => E.map(e => e.textContent)); ok('« en juin » : tous les départs en juin', L.length === 4 && L.every(t => /juin/.test(t)), L.join(' '));
-L = await liste('2027-04-08', '4', 'tout'); ok('« peu importe » : dans l\'ordre du prochain bon moment', L[0].id === 'pekin' && L[L.length - 1].id === 'lanzhou' && /Mai : /.test(L[L.length - 1].m), txt(L)); if (CAP) await p.screenshot({ path: CAP + '/q-tout.png' });
+L = await liste('2027-04-08', '4', 'tout'); ok('« peu importe » : dans l\'ordre du prochain bon moment', L[0].id === 'pekin' && L[L.length - 1].id === 'lanzhou' && /Mai\. Au programme le dim\. 16 mai : Aïd/.test(L[L.length - 1].m), txt(L)); if (CAP) await p.screenshot({ path: CAP + '/q-tout.png' });
 await liste('2027-04-08', '7', null); await p.click('.jx-top'); await p.waitForTimeout(300); ok('la carte ouvre le formulaire à la date conseillée', await p.$eval('#vy-du', e => e.value) === '2027-04-21' && await p.$eval('#vy-n', e => e.value) === '7');
 
 // 6. page de la destination
 await p.evaluate(() => { S.sejDraft = null; S.vyForm = null; openDest('shanghai', 'prog'); }); await p.waitForTimeout(250); ok('« Pas encore de dates » dit la bonne période', /Plutôt .*F1 du 16 au 18 avril/.test(await p.$eval('[data-per]', e => e.textContent)));
 await p.click('[data-per-ev-voir]'); await p.waitForTimeout(300); const E = await p.$eval('[data-per-ev]', e => e.innerText); ok('le lien montre les événements avec niveau, dates et réservation', /Formule 1/.test(E) && /confirmé/.test(E) && /16-18 avril/.test(E) && /Vers le 11-20 juin, d'après 2026/.test(E) && /Réserver/.test(E)); if (CAP) await p.screenshot({ path: CAP + '/q-ev.png' });
 await p.evaluate(() => { openDest('shanghai', 'prog'); vyOuvrir('shanghai'); }); await p.waitForTimeout(250); ok('départ suggéré pour la F1', (await p.$$eval('.vy-sug .pill', L => L.map(e => e.textContent))).some(t => /Formule 1/.test(t)));
-await p.click('.vy-sug .pill:has-text("Formule 1")'); ok('un geste met la date', await p.$eval('#vy-du', e => e.value) === '2027-04-16');
+await p.click('.vy-sug .pill:has-text("Formule 1")'); ok('un geste met la date', await p.$eval('#vy-du', e => e.value) === '2027-04-17');
 ok('voyage daté : l\'événement est dit', await p.evaluate(() => vyAlertes('shanghai', '2027-04-16', '2027-04-18').some(a => a.k === 'bon' && /Formule 1/.test(a.t))));
 await liste('2027-04-08', '4', null); ok('rien ne dépasse de l\'écran', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 await b.close(); console.log(res.filter(Boolean).length + '/' + res.length); process.exit(res.every(Boolean) ? 0 : 1);

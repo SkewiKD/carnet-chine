@@ -288,3 +288,11 @@
 - Un événement « simple idée » ou d'effet 1 ne masque pas « mieux à partir de … ».
 - Garde-fou de poids porté à 2,95 Mo.
 - Test : `tests/quand.mjs` (23 contrôles).
+
+## v7.23.0 : le programme suit la raison du conseil (22 déc. 2026)
+- Un événement de `PER[id].ev` entre dans le programme s'il a `j` (journées qui l'accueillent), `m` (moment), `l` (lieu, copié dans `EVL`), et au besoin `tt` (titre du jour), `jr` (jours exacts), `fin` (pas le jour du retour), `si` (que faire si les fleurs ne sont pas là), `res` (ligne dans « À réserver »).
+- Calculé à chaque affichage par `vyProg`, jamais enregistré : changer les dates suffit à l'ajouter ou à l'enlever. `evAvec` copie la journée, `VYD` n'est jamais modifié. Journées `evj:1` (`sh-f1`, `hk-cheungchau`) : seulement à leur date, jamais dans « Autre journée ».
+- `perDepart` et `jxClasse` ne citent un événement que si le programme calculé pour ce départ le contient. Un événement sans `j` ne peut donc pas être une raison de partir.
+- Les quatre premiers et derniers jours d'une période reprise d'une autre année comptent moins (`perPoids`). Un samedi de rattrapage compte comme un jour de cours.
+- Un programme sans dates (exemple) ne montre aucun événement.
+- Test : `tests/concorde.mjs` (19 contrôles : tous les conseils ouverts un par un, 13 536 voyages calculés, chaque événement avant, pendant et après, à l'écran).
