@@ -226,6 +226,19 @@ partie(async () => {
   await ctx.close();
 });
 
+// 13 · v7.30.2 : un clic droit ou un double-clic ne surligne pas le menu ni les boutons ; les textes d'une fiche se copient
+partie(async () => {
+  const { ctx, p, W } = await ouvre(1440, 900); const pb = [];
+  for (const [nom, f] of [['accueil', () => showTab('accueil')], ['lieux', () => showTab('explorer')], ['voyages', () => showTab('guides')], ['ville', () => openDest('pekin')], ['carte', () => showTab('carte')], ['campus', () => showTab('npu')], ['ia', () => showTab('ia')], ['carnet', () => showTab('carnet')], ['fiche', () => openFiche('xian-008')], ['carton', () => openShow('halal')]]) {
+    await p.evaluate(f); await W(160);
+    pb.push(...await p.evaluate(nom => { const out = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while (n = w.nextNode()) { const e = n.parentElement; if (!n.data.trim() || !e.getClientRects().length || !e.closest('button,summary,a.btn,.pcnav')) continue; const s = getComputedStyle(e); if ((s.userSelect || s.webkitUserSelect) !== 'none') out.push(nom + ' : ' + n.data.trim().slice(0, 30)); } return out; }, nom));
+  }
+  ok('Le texte du menu et des boutons ne se surligne pas', !pb.length, pb.slice(0, 5).join(' | '));
+  const copie = await p.evaluate(() => { closeShow(); openFiche('xian-008'); return ['.dec-t', '.avis', '.zh'].map(s => { const e = [...document.querySelectorAll('#sheet ' + s)].find(x => !x.closest('button,summary')); return e ? getComputedStyle(e).userSelect : 'absent'; }); });
+  ok('Fiche : le nom chinois, les infos et l\'avis se copient', copie.every(x => x === 'auto' || x === 'text'), copie);
+  await ctx.close();
+});
+
 await Promise.all([0, 1, 2].map(async () => { while (PARTIES.length) { const f = PARTIES.shift(); try { await f(); } catch (e) { ok('Une partie s\'est arrêtée', false, e.message.slice(0, 500)); } } }));
 ok('Aucune requête vers l\'extérieur, aucune erreur JavaScript', !externes.length && !erreurs.length, externes.concat(erreurs).slice(0, 4).join(' | '));
 await browser.close();

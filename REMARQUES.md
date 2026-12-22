@@ -426,3 +426,8 @@ Demande de SkewiK : une version pour ordinateur, l'ancienne étant l'écran du t
 - **Accueil** : la taille du nom vertical dépend du nombre de caractères (`--n`), il ne sort plus de la photo.
 - **Fiche** : « Adresse décrite dans… » tient sur trois lignes sans toucher son cadre (treize fiches).
 - Trois contrôles de plus dans `tests/pc.mjs` (56).
+
+### 7.30.2 · les boutons ne se surlignent plus (22 décembre 2026)
+
+- Sur une capture de SkewiK, le 记 du menu était surligné comme un texte. Sur ordinateur, menu, boutons, plis et vignettes sont maintenant en `user-select:none`, et leurs photos ne se laissent plus traîner ; les textes des fiches restent copiables. Une étiquette qui contient un champ de saisie ne doit pas recevoir cette règle : Safari peut bloquer la frappe.
+- Le dessin à gauche du menu est la reliure cousue des livres chinois (线装) : fil vertical, quatre points de couture, étiquette du titre. Question de SkewiK : c'est voulu, et c'est seulement du décor.
