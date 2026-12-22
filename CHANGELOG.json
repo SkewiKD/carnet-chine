@@ -2,6 +2,20 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.24.0",
+   "date": "2026-12-22",
+   "modifie": [
+    "Les jours de voyage : si tu choisis un jour où tu es en voyage, l'accueil dit « Tu es à Pékin ce jour-là » avec le programme, au lieu de sorties à Xi'an. « Manger » s'ouvre sur la ville où tu es.",
+    "Voyages à plusieurs étapes (Lanzhou, Kunming, Xiahe) : un logement par étape, « Rentrer » montre celui de la bonne ville, et « Il pleut » ou « Autre journée » restent dans la ville du jour.",
+    "Trains de nuit : la date d'ouverture des ventes part du jour où tu montes dans le train, pas du lendemain.",
+    "Changer les dates d'un voyage décoche ce qui est à refaire (trains, logement). Prolonger un voyage en cours ne touche plus aux jours passés. Deux voyages sur les mêmes jours : l'app te prévient.",
+    "Pendant un voyage, l'accueil rappelle ce qui reste à réserver et le voyage suivant. À Zhangjiajie, la réservation obligatoire du parc est dans la liste ; à Hong Kong, la démarche à la police de Xi'an est datée.",
+    "Rentrer : avec « Autre adresse », plus aucun trajet vers le campus de Chang'an. Importer une sauvegarde remet aussi le campus, les dates du séjour et le thème.",
+    "Sorties : la dernière entrée compte (piste de ski, musées, bains), un lieu « Pas pour moi » n'est plus dans les cartes, « Plus tard » ne passe plus en tête, et les fleurs ne sont proposées qu'à leur période.",
+    "« Cette semaine » ne montre plus de périodes finies, de lieux refusés ou déjà vus, ni de billets après ton départ."
+   ]
+  },
+  {
    "version": "7.23.0",
    "date": "2026-12-22",
    "modifie": [

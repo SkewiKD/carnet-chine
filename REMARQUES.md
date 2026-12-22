@@ -297,3 +297,19 @@
 - Un programme sans dates (exemple) ne montre aucun événement.
 - Test : `tests/concorde.mjs` (19 contrôles : tous les conseils ouverts un par un, 13 536 voyages calculés, chaque événement avant, pendant et après, à l'écran).
 - Mise en ligne : après un push, vérifier que l'exécution « pages build and deployment » porte bien le numéro du dernier commit. Le 22 déc. 2026, celle de la v7.23.0 a pris le bon contenu mais gardé le numéro du commit d'avant.
+
+## v7.24.0 (22 déc. 2026) : contrôle complet, tout se coordonne
+
+Liste commune des deux contrôleurs (53 points) traitée, sauf Q25. Tests : `tests/controle.mjs` (au moins un par point grave, chacun échoue sur la 7.23.0).
+
+- **Où es-tu ce jour-là** : une seule fonction, `voyLe(iso)` (voyage confirmé, ville, étape, journée). Accueil, « Quand », `compute`, Explorer (`xSuit`), « Rentrer », budget et pluie passent par elle. Ne pas recalculer la ville ailleurs.
+- **Étapes** (`ETAPES`, `vyEtape`, `vyNuits`) : clés de logement `ville` ou `ville-etape`. Un ancien choix unique est rangé à la bonne étape par `vyLogDe`, sans rien perdre.
+- **Réservations** : `dem` = démarche, `lieux` = plusieurs fiches pour un même billet, `ob` = obligatoire, délai inconnu. Chaque ligne a une signature `sg` ; si elle change avec les dates, la case se décoche (`sejChange`). `P.unefois` : compte 12306, visa.
+- **Trains de nuit** (`VYN`, `vyDepart`) : la vente se compte depuis le jour où l'on monte dans le train.
+- **Traces** : un voyage annulé garde sa trace `{t}`, sinon une vieille sauvegarde le ramène. Voyages finis dans `passes`.
+- **Adresse de retour** : les retours des sorties sont écrits pour Chang'an. Pour Youyi ou une autre adresse, `backAilleurs` ne donne que ce qui reste vrai.
+- **Dernières entrées** : table `ENTREE`, à compléter quand une fiche en donne une.
+- **Saisons** : `etapeHors` contrôle chaque étape à sa date ; `semPeriodes` change « de la mi-mars à début avril » en dates.
+- **Envies** : `envieVive` partout (accueil, Carnet, « Cette semaine »). « Plus tard » ne passe jamais en tête.
+- Estimations, écrites comme telles : trains de nuit, durée gare → campus, réouverture de Niubeiliang, fin de la Fête des lanternes 2027 (11 mars, calée sur le Nouvel An).
+- **Q25 non traité** : « Ma semaine » reste retirée ; son code et ses données restent dans la sauvegarde. À voir avec SkewiK.

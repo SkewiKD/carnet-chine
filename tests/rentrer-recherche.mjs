@@ -35,7 +35,7 @@ await p.click('#show [data-rentrer-voy]'); ok('retour au logement', /测试胡�
 await p.reload(); await p.waitForTimeout(900); await p.evaluate(() => openShow('campus'));
 ok('gardée après rechargement', /测试胡同8号/.test(await show(p)));
 ok('cleanSej garde l\'adresse (export, import)', await p.evaluate(() => cleanSej(JSON.parse(JSON.stringify(sejOf('pekin')))).adrs.pekin.includes('测试胡同8号')));
-await p.evaluate(() => { vyHeb('pekin', 'pekin', 'pekin-H3'); renderShow(); });
+await p.evaluate(() => { vyHeb('pekin', 'pekin', '', 'pekin-H3'); renderShow(); });
 ok('choisir un logement du guide remplace l\'adresse collée', /朵哈酒店/.test(await show(p)) && !(await p.evaluate(() => sejOf('pekin').adrs)));
 await p.evaluate(() => { closeShow(); voyPause(true); openShow('campus'); }); ok('voyage en pause : campus', /长安校区/.test(await show(p)));
 // 3. plusieurs villes : le logement de la ville du jour
