@@ -272,3 +272,11 @@
 - `q:'train'` (Hancheng, Yan'an, Ankang, Luoyang, Tianshui) : pli « Hors de Xi'an, à la journée » dans `manHTML`, jamais mêlé à la liste.
 - `manEtat` : horaires écrits mais trop complexes pour être lus → « voir la fiche », pas « horaires inconnus ».
 - Test : `tests/manger.mjs` (48 contrôles).
+
+## v7.21.0 : prévenir à temps (22 déc. 2026)
+- `voyAVenirHTML` : le prochain voyage à partir de 21 jours, et TOUT voyage confirmé dont une réservation est ouverte ou ouvre sous 7 jours (`voyUrgent`). Deux cartes au plus, puis un lien vers la liste.
+- `quand.d = {iso, m, lim}` (dans `vyQuand` et les trains) : date exacte d'une ouverture (`m` = minutes, heure de Chine, 0 si non écrite) ou d'une limite (`lim`). Sert à `voyUrgent` et au calendrier.
+- Une réservation hors programme dont la fiche est en « envie » passe dans la liste principale, comptée depuis le premier jour du voyage.
+- `semAgenda` : un pont s'annonce 21 jours avant (`pontHTML`, trains 15 jours avant, jour du départ compris), sauf si un voyage est déjà prévu dessus.
+- `calICS` : fichier .ics fabriqué sur le téléphone, heures en UTC. Partage natif, sinon téléchargement. Pas testé sur un vrai iPhone.
+- Test : `tests/rappels.mjs` (20 contrôles).
