@@ -258,3 +258,9 @@
 - Test : `tests/manger.mjs` (32 contrôles).
 - Bouton flottant IA (`.ia-haut`), remplacé par l'onglet IA : CSS mort retiré, avec la marge de 78 px qu'il réservait en haut des écrans.
 - `ZONES[].eat` : est, nord, ouest, porte Sud et grande pagode disent « rien de confirmé, des adresses probables ».
+
+## v7.19.0 : enseignes, tri, fiches, campus (22 déc. 2026)
+- `ENS = {id: [enseigne, plat]}` : enseigne lue en pinyin sans tons. Au chargement `f.acc = NOMC[id] = 'Enseigne, plat'` et l'ancienne accroche passe dans `f.plat` (affichée sous le nom dans la fiche, indexée par la recherche). Un nouveau restaurant : ajouter sa ligne dans `ENS`. Sans enseigne propre (« 兰州牛肉面 ») : pas de ligne.
+- Tri : `P.tri` vaut `etoiles` ou `maintenant` ; `station` n'existe plus. « Près d'ici » hors « Manger » (`presHTML`) n'est proposé que si 60 % des lieux du type ont une position (`presOk`).
+- Fiche : `sansRefs` retire du corps les parenthèses faites SEULEMENT de sources et de dates ; un degré de confiance reste écrit. Le texte d'origine est dans « Sources et vérifications » › « Textes complets ». `estLien` y envoie les liens Amap et Dianping ; « Amap renvoie une autre succursale » reste dans « Bon à savoir ».
+- `xian-256` à `xian-267` : relevé Amap du 22 déc. 2026 (`npu-campus-halal-amap.md`). Halal « probable » au mieux. `xian-264` (同盛源) est « non vérifié » : Amap se contredit. 葫芦头泡馍 n'a pas de fiche, il est signalé « à éviter » dans `xian-110`.

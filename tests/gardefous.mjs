@@ -285,7 +285,7 @@ if (LOT >= 4) {
   const L = await page.evaluate(() => { const rows = [...document.querySelectorAll('#xlist .xrow')], bas = document.querySelector('.tabbar').getBoundingClientRect().top;
     const h = rows.map(r => r.getBoundingClientRect().height).sort((a, b) => a - b);
     return { lieux: rows.length, mediane: Math.round(h[Math.floor(h.length / 2)] || 0), entiers: rows.filter(r => { const q = r.getBoundingClientRect(); return q.top >= 0 && q.bottom <= bas; }).length,
-      legende: !!document.querySelector('#s-explorer [data-leg]'), tri: !!document.querySelector('#s-explorer select#xs-ordre'), sansHalalEcrit: rows.filter(r => r.querySelector('.d')).length }; });
+      legende: !!document.querySelector('#s-explorer [data-leg]'), tri: !!document.querySelector('#s-explorer [data-xtri]'), sansHalalEcrit: rows.filter(r => r.querySelector('.d')).length }; });
   ok('Explorer : deux lignes par lieu (≤ 70 px, 5 lieux entiers en 390×664), sans légende', L.lieux > 100 && L.mediane <= 70 && L.entiers >= 5 && !L.legende && !L.sansHalalEcrit, JSON.stringify(L));
   ok('Explorer : le tri est visible au-dessus de la liste', L.tri);
   await ctx.close();
@@ -327,7 +327,7 @@ if (LOT >= 4) {
     const seul = t => /[㐀-鿿]/.test(t) && !/[A-Za-zÀ-ÿ]{2}/.test(t), att = () => new Promise(z => setTimeout(z, 40));
     const r = { tri: [], lignes: [], fiches: [], auj: [], carte: [] };
     ongletClic('explorer'); xVue('lieux'); xSet('xs-ville', 'xian'); await att();
-    r.tri = [...document.querySelectorAll('#xs-ordre option')].map(o => o.textContent.replace(/^près du métro\s*/, '')).filter(seul);
+    r.tri = [...document.querySelectorAll('#xs-ordre option')].map(o => o.textContent).filter(seul);
     for (const v of ['xian', 'chengdu', 'lanzhou', 'pekin', 'shanghai', 'chongqing', 'guangzhou']) {
       xSet('xs-ville', v); await att();
       document.querySelectorAll('.xrow .xb > b').forEach(b => { if (seul(b.textContent)) r.lignes.push(v + ' : ' + b.textContent); });

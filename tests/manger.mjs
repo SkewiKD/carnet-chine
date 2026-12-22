@@ -8,7 +8,7 @@ const b = await chromium.launch({ executablePath: process.env.CHROME || '/usr/bi
 const res = []; const ok = (n, v, d = '') => { res.push(!!v); console.log((v ? 'OK   ' : 'ÉCHEC') + ' · ' + n + (d ? ' · ' + d : '')); };
 const page = async (date, o = {}) => { const c = await b.newContext({ viewport: { width: 375, height: 667 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'fr-FR', timezoneId: 'Asia/Shanghai', serviceWorkers: 'block', colorScheme: o.sombre ? 'dark' : 'light', ...(o.pos ? { geolocation: { longitude: o.pos[0], latitude: o.pos[1], accuracy: 20 }, permissions: ['geolocation'] } : {}) });
   await c.route('**/*', r => r.request().url().startsWith(BASE) ? r.continue() : r.abort());
-  const p = await c.newPage(); p.on('pageerror', e => ok('aucune erreur JavaScript', false, e.message));
+  const p = await c.newPage(); p.on('console', x => x.type() === 'log' && console.log('  ', x.text())); p.on('pageerror', e => ok('aucune erreur JavaScript', false, e.message));
   if (o.refus) await p.addInitScript(() => { navigator.geolocation.getCurrentPosition = (a, e) => setTimeout(() => e({ code: 1 }), 20); });
   if (o.muet) await p.addInitScript(() => { navigator.geolocation.getCurrentPosition = (a, e) => setTimeout(() => e({ code: 3 }), 20); });
   await p.clock.install({ time: new Date(date) }); await p.goto(BASE); await p.waitForTimeout(900);
@@ -29,7 +29,7 @@ ok('origine dite : campus, et bouton de position', /Depuis le campus/.test(L.o) 
 ok('l\'heure remplace le compte', /19\sh\s40/.test(L.n));
 ok('ni heure ni « horaires inconnus » coupés', await p.evaluate(() => [...document.querySelectorAll('#xlist > .xrow .xm')].every(e => e.scrollWidth <= e.clientWidth + 1)));
 ok('deux lignes par lieu (≤ 70 px), pas de débordement', L.h <= 70 && L.large, L.h + ' px');
-ok('sans horaire écrit : « horaires inconnus », jamais « ouvert »', await p.evaluate(() => [...document.querySelectorAll('#xlist .xrow')].every(r => { const o = ouvFiche(r.dataset.x, FICHES[r.dataset.x]), t = r.querySelector('.xo').textContent; return (o && o.cls === 'on') === /^(jusqu|ferme à)/.test(t); })));
+ok('sans horaire écrit : « horaires inconnus », jamais « ouvert »', await p.evaluate(() => [...document.querySelectorAll('#xlist .xrow')].every(r => { const o = ouvFiche(r.dataset.x, FICHES[r.dataset.x]), t = r.querySelector('.xo').textContent; return (o && o.cls === 'on') === /^(jusqu|ferme à|ouvert 24)/.test(t); })));
 // 2. midi à la cantine
 p = await page('2027-03-16T12:10:00+08:00'); L = await lire(p);
 ok('à 12 h 10, la cantine 清真 du campus est première', L.A[0].id === 'xian-046' && L.A[0].k === 'on', L.A[0].id + ' ' + L.A[0].t);
@@ -59,4 +59,22 @@ await p.evaluate(() => xSet('xs-type', 'histoire')); ok('les autres types ne cha
 await p.evaluate(() => xReset()); for (const [q, v] of [['j\'ai faim', true], ['manger ce soir', true], ['manger halal pékin', false], ['paomo', false]]) { await p.fill('#xq', q); await p.waitForTimeout(350); ok('recherche « ' + q + ' »', !!(await p.$('[data-rech="faim"]')) === v); }
 p = await page('2026-12-22T12:00:00+08:00'); ok('avant le départ : liste d\'avant', !(await p.$('[data-man-origine]')) && !(await p.$('#xs-ordre option[value="maintenant"]')));
 p = await page('2027-03-17T01:30:00+08:00', { sombre: true }); L = await lire(p); await shot(p, 'm-nuit'); ok('la nuit : prévient', /beaucoup d'adresses sont fermées/.test(await p.$eval('[data-man-origine]', e => e.textContent)));
+// 7. v7.19 : enseigne d'abord, tri sans stations, « près d'ici » pour les autres types, fiches allégées sans perte
+p = await page('2027-03-20T13:00:00+08:00');
+ok('deux choix de tri, aucune station', (await p.$$eval('#xs-ordre option', L => L.map(o => o.value).join())) === 'maintenant,etoiles');
+ok('aucun nom en double parmi les restaurants d\'une ville', await p.evaluate(() => { const v = {}; return Object.entries(FICHES).filter(([, f]) => (f.ty || []).includes('manger') && !(f.ty || []).includes('fastfood')).every(([id, f]) => { const k = f.dest + '|' + nomListe(id, f); if (v[k]) console.log(k); return v[k] ? false : (v[k] = 1); }); }));
+ok('l\'enseigne puis le plat', /^Yang Qiang, brochettes$/.test(await p.evaluate(() => nomListe('xian-171'))));
+await p.evaluate(() => { document.querySelector('[data-man="suite"]').open = true; }); ok('« horaires inconnus » entier aussi dans le pli', await p.evaluate(() => [...document.querySelectorAll('[data-man="suite"] .xm')].every(e => e.scrollWidth <= e.clientWidth + 1)));
+await p.evaluate(() => { xSet('xs-type', 'marches'); xSet('xs-ordre', 'maintenant'); }); await p.waitForTimeout(150);
+const D = await p.$$eval('#xlist .xrow .xkm', L => L.map(e => e.textContent)); ok('« près d\'ici » : les marchés aussi par distance', D.length > 5 && D.map(m).every((x, i, T) => !i || x >= T[i - 1] - 600), D.slice(0, 6).join(' '));
+await p.evaluate(() => xSet('xs-type', 'nature')); ok('nature : pas de tri par distance, trop peu de positions', !(await p.$('#xs-ordre')) && !(await p.$('.xkm')));
+ok('fiches : rien de perdu, les textes complets restent dans la fiche', await p.evaluate(() => Object.entries(FICHES).filter((_, i) => i % 4 === 0).every(([id, f]) => { openFiche(id); const t = document.querySelector('#sheet').textContent.replace(/\s+/g, ''), dans = x => { x = String(x || ''); const u = /https?:/.test(x) ? x.replace(/https?:\S+/g, '') : x; return t.includes(u.replace(/\s+/g, '')); };
+  const ok = [f.pq].concat((f.autres || []).map(a => a[1]), f.res || [], f.verify || []).every(x => dans(x) || dans(document.createRange().createContextualFragment(rmEsc(String(x), f.stNom)).textContent)); if (!ok) console.log(id); return ok; })));
+ok('« Tout savoir » reste en place, avant les sources', await p.evaluate(() => { openFiche('xian-078'); const a = document.querySelector('[data-tiroir]'), s = document.querySelector('[data-sources]'); return !!a && !!(a.compareDocumentPosition(s) & 4) && /Pourquoi y aller/.test(a.textContent); }));
+// 8. relevé Amap autour du campus (22 déc. 2026)
+p = await page('2027-03-16T19:40:00+08:00'); L = await lire(p); await shot(p, 'm-campus2');
+ok('un soir de cours : 8 adresses ouvertes ou plus à moins de 2,5 km', L.A.filter(x => x.k === 'on' && m(x.km) <= 2500).length >= 8, L.A.map(x => x.id + ' ' + x.km + ' ' + x.t).join(' | '));
+ok('葫芦头泡馍 (porc probable) n\'est pas dans la liste', !(await p.evaluate(() => Object.values(FICHES).some(f => /葫芦头/.test(f.zh)))));
+ok('aucune adresse du relevé Amap dite « confirmé »', await p.evaluate(() => Object.keys(FICHES).filter(k => +k.slice(5) >= 256 && /^xian-\d+$/.test(k)).every(k => ['prob', 'none'].includes(FICHES[k].h.lvl))));
+p = await page('2027-03-17T02:30:00+08:00'); L = await lire(p); ok('à 2 h 30, seul le paomo ouvert toute la nuit est dit ouvert', L.A[0].id === 'xian-267' && /^ouvert 24\sh.24$/.test(L.A[0].t) && L.A.filter(x => x.k === 'on').length === 1, L.A.slice(0, 2).map(x => x.id + ' ' + x.t).join(' | '));
 await b.close(); console.log(res.filter(Boolean).length + '/' + res.length); process.exit(res.every(Boolean) ? 0 : 1);
