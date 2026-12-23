@@ -486,3 +486,14 @@ Demande de SkewiK : « une IA de l'application, pas juste une IA intégrée à l
 - **2027** : dates pas publiées. L'app suppose un début le 3 avril, premier jour de Qingming, comme en 2026. À corriger (`hs.s` de `pk-muraille` et les deux lignes de `VYP.pekin.fe`) quand 北京公交 publie la saison, vers fin mars.
 - **Mutianyu en mars** : car depuis 前门 le matin, ≈ 80 ¥ aller-retour (travelchinaguide, 9 décembre 2026 ; chinadiscovery, juillet 2026) : envisagé.
 - **Test** : fin de `tests/programmes.mjs`.
+
+## 7.34.0 · la mémoire de l'IA (23 décembre 2026)
+
+Demande de SkewiK : une mémoire entre les discussions, comme sur Claude ou ChatGPT, un peu plus longue que 40 lignes.
+
+- **Où** : `memoire.json`, branche principale du dépôt privé. `{v, actif, n, lignes:[{id, t, k, fin, x}]}`, 80 lignes de 220 caractères au plus. Types : `reservation`, `voyage`, `decision`, `gout`, `pratique`. `n` : dernier numéro donné, jamais réutilisé.
+- **Qui écrit** : l'IA propose un bloc à la fin de sa réponse, `.github/carnet/memoire.mjs` (dépôt privé) le range. L'app écrit le même fichier (`memChanger`) : elle relit, change, renvoie, et recommence si l'IA vient d'écrire. Changer le format d'un côté oblige à changer l'autre (`memNet` ici, `normaliser` là-bas).
+- **Dans l'app** : `openMemoire` (liste) et `openMemLigne` (une ligne). Copie de lecture dans `localStorage['carnet-chine-memoire']`, hors export et hors synchro, effacée avec le jeton. Écrire demande du réseau et passe par `syPrive`.
+- **Ménage** : une ligne dont la date `fin` est passée n'est plus lue ni affichée, et part à l'écriture suivante.
+- **Situation** : ce qui est coché dans la liste de réservations d'un voyage (`vyFait`) part avec le message, sans passer par la mémoire.
+- **Tests** : `node tests/memoire.mjs` (20 contrôles) ; `test_memoire.mjs` dans le dépôt privé (22).
