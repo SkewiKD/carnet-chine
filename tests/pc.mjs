@@ -237,6 +237,20 @@ partie(async () => {
   await ctx.close();
 });
 
+// 14 · v7.34.1 : tard le soir, une ou deux sorties au lieu de quatre ; les cartes ne s'étirent pas en bandes
+partie(async () => {
+  const { ctx, p, W } = await ouvre(1440, 900); const pb = [], vus = new Set();
+  for (const w of [900, 1024, 1440, 1920]) { await p.setViewportSize({ width: w, height: 900 }); await W(150);
+    for (const [j, hm, n] of [['2027-03-25', '20:45', 2], ['2027-03-25', '21:10', 1]]) {
+      const r = await p.evaluate(([j, hm]) => { showTab('accueil'); setSim(j, hm); setVoie('ville'); const g = document.querySelector('.pca-g'), C = g ? [...g.querySelectorAll('.ca')] : [], out = [];
+        for (const e of C) { const c = e.getBoundingClientRect(), f = e.querySelector('.ca-ph').getBoundingClientRect(); if (f.height > f.width * 1.35) out.push('photo en bande ' + Math.round(f.width) + '×' + Math.round(f.height)); if (f.width > f.height * 4) out.push('photo en bandeau ' + Math.round(f.width) + '×' + Math.round(f.height));
+          if ([...e.querySelectorAll('.btns .btn')].some(b => b.getClientRects().length && b.getBoundingClientRect().right > c.right - 8)) out.push('bouton coupé'); }
+        return { n: C.length, out }; }, [j, hm]);
+      vus.add(r.n); if (r.n !== n) pb.push(`${w} ${hm} : ${r.n} carte(s) au lieu de ${n}`); pb.push(...r.out.map(x => `${w} ${hm} : ${x}`)); } }
+  ok('Accueil, une ou deux sorties seulement : photos en bonnes proportions, boutons entiers, de 900 à 1920 px', !pb.length, pb.slice(0, 6).join(' | '));
+  await ctx.close();
+});
+
 await Promise.all([0, 1, 2].map(async () => { while (PARTIES.length) { const f = PARTIES.shift(); try { await f(); } catch (e) { ok('Une partie s\'est arrêtée', false, e.message.slice(0, 500)); } } }));
 ok('Aucune requête vers l\'extérieur, aucune erreur JavaScript', !externes.length && !erreurs.length, externes.concat(erreurs).slice(0, 4).join(' | '));
 await browser.close();

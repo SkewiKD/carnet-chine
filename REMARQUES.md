@@ -497,3 +497,12 @@ Demande de SkewiK : une mémoire entre les discussions, comme sur Claude ou Chat
 - **Ménage** : une ligne dont la date `fin` est passée n'est plus lue ni affichée, et part à l'écriture suivante.
 - **Situation** : ce qui est coché dans la liste de réservations d'un voyage (`vyFait`) part avec le message, sans passer par la mémoire.
 - **Tests** : `node tests/memoire.mjs` (20 contrôles) ; `test_memoire.mjs` dans le dépôt privé (22).
+
+## 7.34.1 · une ou deux sorties seulement, sur ordinateur (23 décembre 2026)
+
+Remarque de SkewiK : avec deux sorties proposées, la carte de droite prenait toute la hauteur, photo en bande et texte perdu dans le vide.
+
+- **Deux sorties** : `.pca-cote.seule`, la carte de droite passe en colonne, photo en haut. Avec deux ou trois cartes à droite, rien ne change.
+- **Une seule** : `.pca-g.une`, photo à gauche et texte à droite (avant : un bandeau et un bouton sur toute la largeur).
+- **Pour le revoir** : aperçu du jeudi 25 mars 2027, En ville, 20 h 45 (deux) ou 21 h 10 (une).
+- **Test** : partie 14 de `tests/pc.mjs`.
