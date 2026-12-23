@@ -65,5 +65,11 @@ const ouvr = await p.evaluate(()=>['2027-04-07','2027-04-10','2027-05-03'].map(i
 ok('9 h : la soirée un jour de cours, la journée un samedi ou un jour férié', ouvr.join()==='soir,journee,journee', ouvr.join());
 ok('un soir de cours à 18 h 30, la ville passe avant le campus', rot['18:30'].filter(x=>x[3]).length<=3, rot['18:30'].filter(x=>x[3]).map(x=>x[2]).join(' '));
 
+// v7.33.1 : le car direct vers 金山岭 ne roule que d'avril à octobre ; un voyage en mars le dit et ne le propose pas
+const car = await p.evaluate(()=>[['2027-03-19','2027-03-22'],['2027-03-26','2027-03-29'],['2027-04-16','2027-04-19']].map(([du, au])=>{ const P_ = vyProg(vySegs(du, au, null, 'pekin'), null, true), x = P_.find(y=>y.j.id==='pk-muraille');
+  return {al:vyAlertes('pekin', du, au, P_).map(a=>a.t).filter(t=>/金山岭/.test(t)).join(' | '), m:x ? x.j.manque : '', e:x ? vyTr('pekin', x.j, x.iso)[0].e[0].t : ''}; }));
+ok('Jinshanling en mars : pas de car depuis 望京西, Mutianyu proposée', car.slice(0,2).every(c=>/^Pas de car/.test(c.al) && !/seulement le week-end/.test(c.al) && /Pas de car direct/.test(c.m) && /Mutianyu/.test(c.m) && /pas de car/.test(c.e)), car[0].al);
+ok('Jinshanling en avril : le car du week-end', !/Pas de car/.test(car[2].al) && /ne roule que/.test(car[2].m) && /2 h 30/.test(car[2].e), car[2].al);
+
 ok('aucune erreur dans la page', !err.length, err.slice(0,3).join(' | '));
 console.log(`${res.filter(Boolean).length}/${res.length}`); await b.close(); process.exit(res.every(Boolean)?0:1);

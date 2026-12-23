@@ -478,3 +478,11 @@ Demande de SkewiK : « une IA de l'application, pas juste une IA intégrée à l
 - **Position** : puce « Ma position » (`IAPOS`), éteinte au départ. Relue à l'ouverture de l'onglet, au toucher du champ et au retour dans l'app. Elle ne part que si elle a moins de 10 minutes et se trouve en Chine (`enChine`). Même lecture que la carte (`manMoi`), décalage GCJ-02 compris.
 - **`MANP`** : 27 grands lieux de Xi'an en tête, positions de Wikidata et Wikimedia Commons lues le 23 décembre 2026. La Grande Mosquée est à 660 m de la station 钟楼 à vol d'oiseau.
 - **Tests** : `node tests/situation.mjs` (20 contrôles).
+
+## 7.33.1 · la saison du car de Jinshanling (23 décembre 2026)
+
+- **Deux cars vers 金山岭**, à ne pas confondre. 1. Ligne publique 通游专线33 : 望京西枢纽站 8 h, retour 16 h, samedis, dimanches et fériés, du 4 avril au 25 octobre 2026, 90 ¥ le trajet ou 50 ¥ par carte ou QR (beijing.gov.cn et Beijing Daily, 3 avril 2026 : confirmé pour 2026). 2. Car touristique depuis 东直门, ≈ 120 ¥ aller-retour (Qunar, 22 décembre 2026) : départ à 7 h, 7 h 40, 8 h ou 8 h 20 selon les sources, à vérifier.
+- **Saison** : `hs` dans une journée (`s` : premier et dernier jour en MM-JJ, `m` remplace `manque`, `e` remplace l'écart du premier moment). Dans `VYP.fe` : `s` limite une alerte à la saison, `hs` la montre seulement hors saison.
+- **2027** : dates pas publiées. L'app suppose un début le 3 avril, premier jour de Qingming, comme en 2026. À corriger (`hs.s` de `pk-muraille` et les deux lignes de `VYP.pekin.fe`) quand 北京公交 publie la saison, vers fin mars.
+- **Mutianyu en mars** : car depuis 前门 le matin, ≈ 80 ¥ aller-retour (travelchinaguide, 9 décembre 2026 ; chinadiscovery, juillet 2026) : envisagé.
+- **Test** : fin de `tests/programmes.mjs`.
