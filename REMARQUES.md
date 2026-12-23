@@ -467,3 +467,14 @@ Demande de SkewiK : le même carnet sur les deux appareils, sans que rien passe 
 - **Défaut** : sur téléphone, `etatRestaure` rouvrait la fiche au milieu du script, avant la déclaration de `verifsDe` et des suivantes. L'erreur était avalée, la fiche restait fermée et un « retour » de trop restait dans la pile.
 - **Correction** : `ETAT_FIN` garde la réouverture pour la toute fin du script, avant le premier affichage. L'ordinateur la faisait déjà après le script. Une feuille ajoutée à `ETAT_ROUVRE` peut donc utiliser tout le code.
 - **Test** : fin de `tests/gardefous.mjs`, téléphone et ordinateur.
+
+## 7.33.0 · l'IA de l'app (23 décembre 2026)
+
+Demande de SkewiK : « une IA de l'application, pas juste une IA intégrée à l'application ». Avant, les IA recevaient ses goûts et la fiche jointe, mais ni les lieux, ni le campus, ni le métro, ni où il est.
+
+- **Ce que l'IA sait de l'app** ne part pas du téléphone. Le dépôt privé relit `index.html` en ligne (`.github/carnet/reperes.mjs`) : `DATA`, `CARTE`, `DEST`, `ENS`, `NOMC`, `MANP`, `VYC`, `METRO`. Changer le nom ou la forme d'une de ces constantes casse la lecture : lancer alors `test_reperes.mjs` du dépôt privé sur la nouvelle page.
+- **Ce qui part avec chaque message** : `iaSituation`, rangée dans `r.sit` jusqu'à l'envoi, puis effacée (`rqEnvoyee`, `cleanRemarque`). Tout (envies, visites, notes) à l'ouverture d'une discussion et après 12 h de silence, sinon seulement l'heure, la position, le voyage et les épingles du jour et du lendemain. 4 000 caractères au plus (`SIT_MAX`). La bulle ne la montre pas ; « Comment ça marche » en donne l'aperçu.
+- **Textes écrits par lui** : `<`, `>` et `@` y sont remplacés, pour qu'une note ne puisse ni ajouter un marqueur du routeur ni citer un compte GitHub.
+- **Position** : puce « Ma position » (`IAPOS`), éteinte au départ. Relue à l'ouverture de l'onglet, au toucher du champ et au retour dans l'app. Elle ne part que si elle a moins de 10 minutes et se trouve en Chine (`enChine`). Même lecture que la carte (`manMoi`), décalage GCJ-02 compris.
+- **`MANP`** : 27 grands lieux de Xi'an en tête, positions de Wikidata et Wikimedia Commons lues le 23 décembre 2026. La Grande Mosquée est à 660 m de la station 钟楼 à vol d'oiseau.
+- **Tests** : `node tests/situation.mjs` (20 contrôles).

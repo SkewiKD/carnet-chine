@@ -2,6 +2,16 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.33.0",
+   "date": "2026-12-23",
+   "modifie": [
+    "IA : elle connaît maintenant l'app. Tous les lieux et leurs fiches, le campus, le métro, les retours et les guides : « Comment je rentre au campus ? » ou « C'est loin de la grande mosquée ? » suffisent.",
+    "Chaque message emporte ta situation : l'heure en Chine, ton voyage, ce que tu as prévu, tes envies, les lieux visités et tes notes. « Comment ça marche », dans IA, montre exactement ce qui part.",
+    "« Ma position », au-dessus du champ de message : touche-la pour joindre ta position, seulement quand tu es en Chine. Éteinte par défaut.",
+    "Vingt-sept grands lieux de Xi'an ont leur vraie position (Grande Mosquée, pagodes, musées, montagnes) : les distances partent du lieu, plus de la station de métro."
+   ]
+  },
+  {
    "version": "7.32.1",
    "date": "2026-12-22",
    "modifie": [
