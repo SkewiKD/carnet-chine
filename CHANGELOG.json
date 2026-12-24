@@ -2,6 +2,19 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.37.0",
+   "date": "2026-12-24",
+   "modifie": [
+    "Manger : à Xi'an, 大肉 veut dire porc. Le mot est dans « À savoir avant de manger » et sur le carton qui dit ce que tu ne manges pas.",
+    "À l'oral, 清真 ressemble à 清蒸 (« à la vapeur »). Les fiches de fast-food et Montrer proposent maintenant 有清真牌子吗？, « avez-vous la plaque 清真 ? ».",
+    "Astuces : fais-toi appeler depuis la France avant de quitter la boutique de la carte SIM, et achète ta batterie externe sur place, avec le logo 3C.",
+    "Filmer : la règle chinoise sur l'image des gens, et la phrase pour demander l'accord."
+   ],
+   "corrige": [
+    "« À commander » : le point d'interrogation chinois reste avec sa phrase."
+   ]
+  },
+  {
    "version": "7.36.0",
    "date": "2026-12-24",
    "modifie": [

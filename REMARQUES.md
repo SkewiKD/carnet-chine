@@ -527,3 +527,11 @@ Demande de SkewiK : garder les bons et tous les petits tips de ses TikTok.
 - **Niveaux** : écrits dans chaque ligne. Une astuce vue seulement en vidéo reste « simple idée ».
 - **12306** : les cartes étrangères passent en ligne (北京日报, 20 novembre 2026). Un guide de mars 2026 disait le contraire.
 - **Pas repris** : les lieux, les hôtels et les programmes tirés des mêmes vidéos.
+
+## 7.37.0 · cinq points vérifiés (24 décembre 2026)
+
+Trouvés par le fil « Trouver l'angle jamais exploré », sources rouvertes avant d'écrire.
+
+- **Halal** : 大肉 (porc) dans `xian-manger` et `cards.diet`. 是清真鸡肉吗 et 有清真的吗 remplacés par 有清真牌子吗 dans les onze fiches de fast-food : la confusion avec 清蒸 est une déduction.
+- **Carte SIM, batterie, filmer** : dans `chine-astuces`.
+- **À revérifier au printemps 2027** : la règle définitive de l'aviation civile sur les batteries (projet de décembre 2026, sans date d'application). La norme GB 47372-2026 s'applique le 1er avril 2027.
