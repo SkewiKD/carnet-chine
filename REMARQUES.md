@@ -506,3 +506,15 @@ Remarque de SkewiK : avec deux sorties proposées, la carte de droite prenait to
 - **Une seule** : `.pca-g.une`, photo à gauche et texte à droite (avant : un bandeau et un bouton sur toute la largeur).
 - **Pour le revoir** : aperçu du jeudi 25 mars 2027, En ville, 20 h 45 (deux) ou 21 h 10 (une).
 - **Test** : partie 14 de `tests/pc.mjs`.
+
+## 7.35.0 · le relevé halal Dianping (24 décembre 2026)
+
+Source : `dianping-xian-avis-halal-20261224T185724-2836.md` (fichiers du projet), 21 fiches Dianping lues le 24 décembre 2026.
+
+- **Confirmé** demande 清真 lu sur place, sur une photo datée de moins d'un an. Le nom d'une fiche ne suffit pas, une photo sans date non plus : ces adresses restent « probablement adapté », et `h.why` dit ce qui manque.
+- **Alcool** : deux formules. « Vend de l'alcool » dans `alert`, quand la vente a été vue (261, 263). « Indice d'alcool, à demander sur place » quand ce n'est qu'un signe (143, 184, 185, 203), en phrase à part dans `h.why` après les 90 premiers caractères : `halalLigne` la remonte dans le bloc de décision. Un restaurant peut être 清真 et vendre de la bière.
+- **Horaires** : deux plateformes en désaccord, seule la plage commune est écrite. Un doute sur l'ouverture s'écrit dans `doute` : pendant ses heures, la fiche dit « peut-être ouvert » et ce texte, jamais « ouvert ».
+- **Fermé jusqu'à nouvel ordre** : `ferme:[0..6]` et `fermeLab` (老义烤肉). À retirer si une réouverture est trouvée.
+- **Pas ajoutées**, faute de position relevée : 建基泡馍(乔良寨店), 伊杰兰州牛肉面(东大店), Mughal Palace(东大村十一街店).
+- **À vérifier** : le numéro de 米莱·玛莎拉 dans 案板街 (14, 16 ou 216) ; l'adresse de 京顺祥(曲江店).
+- **Relecture** : les photos des adresses confirmées ont été relues à l'aveugle deux fois, d'accord sur 清真.
