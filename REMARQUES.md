@@ -518,3 +518,12 @@ Source : `dianping-xian-avis-halal-20261224T185724-2836.md` (fichiers du projet)
 - **Pas ajoutées**, faute de position relevée : 建基泡馍(乔良寨店), 伊杰兰州牛肉面(东大店), Mughal Palace(东大村十一街店).
 - **À vérifier** : le numéro de 米莱·玛莎拉 dans 案板街 (14, 16 ou 216) ; l'adresse de 京顺祥(曲江店).
 - **Relecture** : les photos des adresses confirmées ont été relues à l'aveugle deux fois, d'accord sur 清真.
+
+## 7.36.0 · les astuces de tous les jours (24 décembre 2026)
+
+Demande de SkewiK : garder les bons et tous les petits tips de ses TikTok.
+
+- **Où** : `DATA.infos`, repère `chine-astuces`, en tête de Repères. Phrases dans `DATA.phrases.groups` : groupe `achats` et une phrase de plus dans `payer`.
+- **Niveaux** : écrits dans chaque ligne. Une astuce vue seulement en vidéo reste « simple idée ».
+- **12306** : les cartes étrangères passent en ligne (北京日报, 20 novembre 2026). Un guide de mars 2026 disait le contraire.
+- **Pas repris** : les lieux, les hôtels et les programmes tirés des mêmes vidéos.

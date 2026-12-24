@@ -496,13 +496,13 @@ if (LOT >= 4) {
     const cherche = async q => { xChercher(); const i = document.querySelector('#xq'); i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); await att(200);
       return [...document.querySelectorAll('#qres [data-res-phrase]')].map(x => x.dataset.resPhrase + ' ' + x.querySelector('b').textContent); };
     r.toilettes = (await cherche('toilettes')).some(x => /toilettes/.test(x));
-    r.xiexie = (await cherche('xiexie')).some(x => /^7-1 Merci/.test(x));
-    r.hanzi = (await cherche('谢谢')).some(x => /^7-1 Merci/.test(x));
+    r.xiexie = (await cherche('xiexie')).some(x => /^8-1 Merci/.test(x));
+    r.hanzi = (await cherche('谢谢')).some(x => /^8-1 Merci/.test(x));
     const h = await cherche('halal'); r.halal = h.some(x => /^questions/.test(x)) && h.some(x => /^diet/.test(x)) && !h.some(x => /parle pas/.test(x));
-    await cherche('toilettes'); document.querySelector('#qres [data-res-phrase="5-9"]').click(); await att(250);
+    await cherche('toilettes'); document.querySelector('#qres [data-res-phrase="6-9"]').click(); await att(250);
     r.grand = document.querySelector('#show').classList.contains('on') && document.querySelector('#show .body').dataset.carton === 'phrase' && document.querySelector('#show [data-principal]').textContent === '请问洗手间在哪里？';
     document.querySelector('#show [data-phrases-retour]').click(); await att(200);
-    r.retourGroupe = document.querySelector('#show .body').dataset.carton === 'phrases' && [...document.querySelectorAll('#show details[open]')].map(d => d.dataset.phG).join() === '5';
+    r.retourGroupe = document.querySelector('#show .body').dataset.carton === 'phrases' && [...document.querySelectorAll('#show details[open]')].map(d => d.dataset.phG).join() === '6';
     closeShow(); xEffaceQ(); await att();
     // sauvegarde
     const sauve = JSON.stringify(P); P.dernierExport = ''; delete P.exportT; delete P.exportN; P.statuts = {}; P.visites = {}; P.notes = {}; save(); renderCarnet(); await att();
