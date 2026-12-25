@@ -535,3 +535,13 @@ Trouvés par le fil « Trouver l'angle jamais exploré », sources rouvertes ava
 - **Halal** : 大肉 (porc) dans `xian-manger` et `cards.diet`. 是清真鸡肉吗 et 有清真的吗 remplacés par 有清真牌子吗 dans les onze fiches de fast-food : la confusion avec 清蒸 est une déduction.
 - **Carte SIM, batterie, filmer** : dans `chine-astuces`.
 - **À revérifier au printemps 2027** : la règle définitive de l'aviation civile sur les batteries (projet de décembre 2026, sans date d'application). La norme GB 47372-2026 s'applique le 1er avril 2027.
+
+## 7.38.0 · une photo en grand (25 décembre 2026)
+
+Demande de SkewiK : toucher une photo pour l'afficher en grand.
+
+- **Où** : `visuAttr(id)` rend une image touchable (fiche, page d'une ville, photos des discussions et des réponses). Dans les listes et sur l'accueil, toucher la photo ouvre toujours la fiche.
+- **Comment** : `#visu`, une entrée `{k:'photo'}` en haut de `PILE`, jamais gardée dans l'état. Précédent, Échap, la croix, un toucher à côté et un glissé vers le bas la ferment, la fiche reste. `navFeuille` la retire si une fiche se redessine derrière.
+- **Le haut d'une fiche** : la poignée passe devant la photo, `visuTete` transmet le toucher.
+- **Définition** : les 25 photos de `photos/grand/` s'ouvrent en 1600 px, les autres font 450 à 1280 px.
+- **Tests** : `node tests/photo.mjs`.
