@@ -561,3 +561,15 @@ Remarque de SkewiK : certaines pages sont de gros blocs de texte, « Rentrer » 
 - **« Rentrer »** : `rentrerVisuel(direct)` sert à la feuille (heure du moment) et au repère (règle générale).
 - **`xian-rentrer`** : les 19 pavés sont coupés en 26 points, sans rien retirer.
 - **Positions du campus** : `xian-256` à `xian-270` viennent de `positions-campus-amap-2026-12-25.md` (dossier du projet), lues sur les étiquettes de la carte Amap. À 150 m près : `precision:'proche'`, donc Amap cherche le nom. La porte Nord est à 108.76485, 34.03766 (GCJ-02).
+
+## 7.41.0 · les autres textes longs (25 décembre 2026)
+
+Suite de la même remarque : les fiches, les sorties, les villes et les pages d'explication avaient encore des textes de vingt lignes.
+
+- **`pli(texte, rendu, max)`** : écrit le début (environ 220 signes, coupé à une fin de phrase), puis « Lire la suite ». `morceaux` coupe en phrases ; une phrase de plus de 260 signes se coupe à ses points-virgules, jamais dans une parenthèse. Un texte court reste entier. Les textes de `DATA` ne changent pas.
+- **« Bon à savoir »** : `ptLigne(titre, texte, station)`. Jusqu'à 130 signes, tout est écrit ; au-delà, une ligne qui s'ouvre.
+- **Ailleurs** : durée et retour en lignes (`.f-dl`), ramadan et « Mes repères » en lignes, règles du classement repliées.
+- **Les avertissements** (`.alert`) restent entiers.
+- **Tests** : dans `controle.mjs`, chaque texte des fiches est comparé à l'original ; aucun texte de plus de onze lignes avant un appui.
+- **« Rentrer » dans une sortie** : `rentrerSortie`, le bloc que SkewiK montrait sur sa capture (la 7.40.0 avait refait la page, pas ce bloc). Même heure que la ligne « Retour », deux étapes, le 晚归 une seule fois, le texte d'origine sous « Le détail ».
+- **La page « Rentrer »** : elle ne s'ouvrait que le soir depuis l'accueil. Elle s'ouvre maintenant du bouton en bas d'une sortie, du carton (« Comment rentrer ») et de « Ma vie à NPU ». Pendant un voyage, le bouton d'une sortie garde le carton du logement.
