@@ -607,7 +607,7 @@ Demande de SkewiK : trois petits points à côté des discussions pour épingler
 - **Où c'est gardé** : dans le premier message de la discussion, `m = {n, a, p, t}` (nom choisi, titre de l'IA, épinglée, heure du dernier geste). La synchro réunit ces champs un par un ; `mFusion` fait de même entre deux onglets. `titreDisc` prend `n`, sinon `a`, sinon `titreAuto` (la première phrase, sans « salut » ni « tu peux me dire »).
 - **Titre de l'IA** : le premier message d'un ticket demande de finir la réponse par une ligne « [titre] … ». `actualiserReponses` retire la ligne, `titresRecus` la garde une seule fois. Rien à changer dans le dépôt privé : ses scripts retirent les commentaires `carnet-…`, pas cette ligne. Si l'IA ne la met pas, le titre tiré de la phrase reste.
 - **Supprimer** : les messages partent de `P.remarques` et leurs identifiants vont dans `P.rqSuppr`, pour ne revenir ni d'un autre onglet, ni d'un vieil export. Le ticket GitHub n'est ni fermé ni effacé : le jeton de l'app ne peut pas effacer un ticket, et les IA exigent un ticket ouvert. Refusé pendant un envoi.
-- **Menu** : feuille en bas sur téléphone (`openDisc`), petit menu `#dm` sur ordinateur. Appui long (7.44.2) : 450 ms, le menu s'ouvre quand le doigt se lève et `.sel-non` bloque la sélection de toute la page pendant l'appui. Ouvert sous le doigt (7.44.0), iOS sélectionnait tout l'écran. À vérifier par SkewiK sur son iPhone ; si ça recommence, retirer l'appui long (7.44.1).
+- **Menu** : feuille en bas sur téléphone (`openDisc`), petit menu `#dm` sur ordinateur. Appui long : voir 7.44.3.
 - **Poids** : garde-fou monté à 3,4 Mo.
 - **Tests** : `node tests/discussions.mjs`, et le dernier scénario de `synchro.mjs`.
 
@@ -618,3 +618,9 @@ Demande de SkewiK : trois petits points à côté des discussions pour épingler
 - **À l'écran** : quand le téléphone n'est pas à l'heure de Chine, l'heure porte la mention « en Chine » (`enChineMot`). La situation donne aussi à l'IA la date et l'heure du téléphone.
 - **Codes des fiches** : `codesEnNoms` retire un « (xian-008) » qui suit déjà le lien de la même fiche, et remplace un code seul par le nom du lieu. Un code inconnu reste tel quel.
 - **Tests** : `node tests/fuseau.mjs` (France, Chine, New York ; avant, pendant et après le séjour) et `liens-fiches.mjs`.
+
+## 7.44.3 · appui long, menu ouvert sous le doigt (26 décembre 2026)
+- **Demande de SkewiK** : que le menu s'ouvre pendant l'appui, sans avoir à lever le doigt. Le blocage de la sélection de la 7.44.2 est vérifié sur son iPhone.
+- **Fonctionnement** : `.sel-non` bloque la sélection de toute la page dès le contact, le menu s'ouvre à 450 ms (`appuiOuvre`), le blocage tombe 500 ms après le relâchement. La ligne touchée quitte la page à l'ouverture, donc ses événements ne remontent plus au document : les écoutes du geste sont posées sur elle. Lever ou glisser le doigt n'active rien (`garde`, et les clics avalés 400 ms, sauf nouveau toucher).
+- **Si la sélection revient sur iPhone** : reprendre le bloc « appui long » de la 7.44.2 (commit 2058e93), qui ouvre au lever du doigt.
+- **Vibration** : écartée. Safari sur iPhone n'a pas `navigator.vibrate`, et le contournement par un interrupteur caché (`input switch`) est bloqué par Apple depuis iOS 26.5 (README de ios-haptics 3.1.1, lu le 25 décembre 2026).
