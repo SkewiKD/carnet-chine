@@ -595,3 +595,7 @@ Demande de SkewiK : pouvoir sélectionner une sortie, puis que l'app dise « fai
 - **Durée** : la sortie reste affichée le jour même, jusqu'à 6 h le lendemain, ou le lendemain entier pour une sortie de deux jours.
 - **« Ma semaine »** : le code de l'écran, retiré en 7.3, est enlevé (10 Ko). Les données (`P.plan`) restent lues, exportées et fusionnées.
 - **Tests** : `node tests/guide.mjs`, toutes les sorties et toutes les étapes.
+
+## v7.43.1 : une image dans une réponse
+- Une réponse peut montrer une image du dépôt privé : `![texte](photos/dossier/nom.jpg)`, minuscules, chiffres et tirets seulement. `mdInline` pose l'image, `phRemplir` la lit avec le jeton (`syMini`, 1280 px au plus) et la garde sur le téléphone. Une image d'un autre site reste du texte. Un toucher l'ouvre en grand.
+- Sert aux miniatures des vlogs. Test : `node tests/image-reponse.mjs`.
