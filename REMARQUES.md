@@ -584,3 +584,14 @@ Idée de SkewiK : que « Rentrer » dise le chemin selon l'endroit où il est.
 - **DiDi direct** : 1,3 fois la distance à vol d'oiseau, 2,6 ¥ par km, réglé sur les trois prix déjà estimés dans l'app. C'est une estimation.
 - **Position** : `manMoi(true, suite)`, la même que « Manger ». Elle reste sur le téléphone et suit le test « Me situer » pour le décalage GCJ-02. Demandée seulement après un appui ; ensuite, reprise à l'ouverture de la page.
 - **Tests** : `node tests/position.mjs`.
+
+## 7.43.0 · choisir une sortie et la suivre (25 décembre 2026)
+
+Demande de SkewiK : pouvoir sélectionner une sortie, puis que l'app dise « fais ça, fais ça, fais ça ».
+
+- **`sgChoisir(id)`** : bouton « J'y vais » de la carte d'accueil et de la page d'une sortie. `sgHTML` remplace alors l'accueil ; un voyage en cours passe avant.
+- **Où c'est gardé** : `carnet-chine-sortie` dans le téléphone (`{id, iso, slot, i}`), hors export et hors synchro. Pendant un aperçu, en mémoire seulement. Avant le départ, le choix ouvre un essai le 25 mars.
+- **Les étapes** : `sgEtapes`, l'ordre de `chronoItems` avec l'aller et le retour autour. Les infos d'un lieu viennent de `etapeInfos`, partagé avec la page de la sortie : rien n'est réécrit.
+- **Durée** : la sortie reste affichée le jour même, jusqu'à 6 h le lendemain, ou le lendemain entier pour une sortie de deux jours.
+- **« Ma semaine »** : le code de l'écran, retiré en 7.3, est enlevé (10 Ko). Les données (`P.plan`) restent lues, exportées et fusionnées.
+- **Tests** : `node tests/guide.mjs`, toutes les sorties et toutes les étapes.

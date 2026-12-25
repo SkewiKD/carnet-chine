@@ -53,22 +53,10 @@ const mo = await page.evaluate(async () => { openShow('halal'); const t = [...do
   closeShow(); return { t, q, l, vtc, deb }; });
 ok('Montrer : 清真 · Questions · Lieu · VTC · Rentrer · Phrases, chacun d\'un geste, rien ne déborde', mo.t.length === 5 && mo.q && mo.l && mo.vtc && mo.deb.length === 0, JSON.stringify(mo));
 
-// 3. Données de l'ancienne « Ma semaine » (onglet retiré en v7.3) : toujours lues, exportées et fusionnées, vérifications, retirer, annuler
-const se = await page.evaluate(async () => { const T = todayISO(), id = 'xian-002';
-  openPlanifier('f', id); await new Promise(z => setTimeout(z, 200)); const k = [...document.querySelectorAll('#sheet [data-pj-k] li')].map(x => x.textContent);
-  document.querySelector('#sheet [data-pj-ok]').click(); await new Promise(z => setTimeout(z, 200));
-  showTab('semaine'); await new Promise(z => setTimeout(z, 200)); const carte = document.querySelector(`#s-semaine [data-pin="f:${id}"]`);
-  const checks = carte ? [...carte.querySelectorAll('.pl-k li')].map(x => x.textContent) : [];
-  const n = (P.plan[T] || []).length;
-  // sortie
-  openPlanifier('s', OUT[0].id); await new Promise(z => setTimeout(z, 150)); document.querySelector('#sheet [data-pj-ok]').click(); await new Promise(z => setTimeout(z, 150));
-  const n2 = (P.plan[T] || []).length;
-  return { k, checks, n, n2, badge: !!document.querySelector(`#s-semaine [data-jour="${T}"] .sj-n`) }; });
-ok('Ma semaine : épingler un lieu et une sortie ; ouverture et halal vérifiés', se.n === 1 && se.n2 === 2 && se.checks.length >= 2 && se.k.length >= 2 && se.badge, JSON.stringify(se));
-const lundi = await page.evaluate(async () => { // un lieu fermé ce jour-là donne une alerte
-  for (let i = 0; i < 14; i++) { const iso = addJ(todayISO(), i), d = weekFrom(iso)[0]; const id = Object.keys(FICHES).find(x => placeOff(x, d));
-    if (id) { const c = planChecks({ k: 'f', id }, iso); return { id, iso, ko: c.some(x => x.ok === false) }; } } return null; });
-ok('Ma semaine : un lieu fermé ce jour-là est signalé', !!(lundi && lundi.ko), JSON.stringify(lundi));
+// 3. Données de l'ancienne « Ma semaine » (écran retiré en v7.3, code de l'écran retiré en v7.43) : toujours lues, exportées et fusionnées
+const se = await page.evaluate(() => { const T = todayISO(); planAjouter(T, 'f', 'xian-002', ''); planAjouter(T, 's', OUT[0].id, '');
+  return { n: (P.plan[T] || []).length, ecran: !!document.querySelector('#s-semaine') }; });
+ok('Ancienne « Ma semaine » : les données restent gérées, l\'écran n\'existe plus', se.n === 2 && !se.ecran, JSON.stringify(se));
 
 // 4. Export / import : plan, check-list, tombstones
 const ei = await page.evaluate(async () => { checkMettre('alipay', true); const T = todayISO();
