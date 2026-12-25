@@ -281,6 +281,18 @@ await scenario('au hasard', async (g, app) => {
   ok(T(num, `${plus.size} lignes ajoutées, ${moins.size} retirées : aucune perdue, revenue ni doublée`), !perdu.length && !revenu.length && f.l.length === N.size, { perdu, revenu }); ok(T(num, `${dep.size} dépenses, ${depOff.size} retirées : le compte est bon`), [...dep].every(x => f.d.includes(x) !== depOff.has(x)) && f.d.length === dep.size - depOff.size, f.d);
 });
 
+await scenario('discussions : renommer, épingler, supprimer', async (g, app) => {
+  const tel = await app('tel'), pc = await app('pc'), poser = p => p.evaluate(() => { const m = (id, k) => Object.assign({ id, t: 5e11, texte: 'x', etat: 'envoyee', ia: 'claude' }, k);
+    P.remarques = [m('rq-long1', { ouvre: true, issue: 1 }), ...Array.from({ length: 24 }, (x, i) => m('rq-suite' + i, { t: 6e11 + i, issue: 1, fil: 1 })), m('rq-autre1', { ouvre: true, issue: 2, t: 7e11 })]; save(); });
+  await poser(tel); await relier(tel); await relier(pc); await calme(g, tel, pc);
+  await horsLigne(tel, true); await horsLigne(pc, true); await tel.evaluate(() => discEpingle('rq-autre1')); await pc.evaluate(() => { openDisc('rq-autre1', 'nom'); $('#dm-nom').value = 'Mon nom'; discNomme('rq-autre1'); });
+  await horsLigne(tel, false); await horsLigne(pc, false); await calme(g, tel, pc); const L = await Promise.all([tel, pc].map(p => p.evaluate(() => { const m = discDe('rq-autre1').m; return m.n + '/' + m.p; })));
+  ok(T(num, 'épinglée sur l\'un, renommée sur l\'autre : les deux restent'), L.every(x => x === 'Mon nom/1'), L);
+  await tel.evaluate(() => discSupprime('rq-long1')); await calme(g, tel, pc); const N = await Promise.all([tel, pc].map(p => p.evaluate(() => P.remarques.map(r => r.id).join())));
+  ok(T(num, 'une longue discussion supprimée part des deux appareils, l\'autre reste'), N.every(x => x === 'rq-autre1') && await pareils(tel, pc), N);
+  await pc.reload(); await pc.waitForFunction(() => typeof IA_PRET !== 'undefined' && IA_PRET); await calme(g, tel, pc); ok(T(num, 'elle ne revient pas à la réouverture'), await pc.evaluate(() => P.remarques.length === 1));
+});
+
 // ni jeton, ni carnet, dans ce que ce dépôt public contient
 { const F = execSync('git ls-files -co --exclude-standard', { cwd: new URL('..', import.meta.url) }).toString().split('\n').filter(f => f && fs.existsSync(new URL('../' + f, import.meta.url)) && !/\.(jpg|png|webp|woff2?)$/.test(f)), M = [];
   for (const f of F) { const t = fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'); if (/github_pat_[A-Za-z0-9]{22}_[A-Za-z0-9]{59}|gh[pousr]_[A-Za-z0-9]{36}|sk-ant-[A-Za-z0-9-]{20}|CC1-[A-Za-z0-9_-]{60}/.test(t) || f.startsWith('synchro/') || f.endsWith('.json') && t.includes('"carnet-chine-synchro"')) M.push(f); }
