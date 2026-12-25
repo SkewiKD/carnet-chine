@@ -550,4 +550,14 @@ Demande de SkewiK : toucher une photo pour l'afficher en grand.
 
 - **Nouvelles fiches** : `xian-268` 建基泡馍(乔良寨店), `xian-269` 伊杰兰州牛肉面(东大店), `xian-270` Mughal Palace(东大村十一街店). Position en GCJ-02 lue sur la carte Amap, à environ 20 m près.
 - **建基** : le repère Amap tombe dans un champ. Position en `precision:'proche'`, donc Amap cherche le nom au lieu d'ouvrir le point.
-- **À relire** : les douze fiches `xian-256` à `xian-267` portent les coordonnées du relevé Amap du 22 décembre, trop à l'ouest de 15 à 70 m d'après les trois points recontrôlés. `xian-256` a exactement le point de la porte Nord. Les distances « à X m de la porte Nord » viennent du même relevé.
+- **Positions** : remplacées en 7.40.0, le repère d'une recherche sur le site d'Amap tombe à environ 100 m du lieu.
+
+## 7.40.0 · « Rentrer » et les repères, moins de texte à la fois (25 décembre 2026)
+
+Remarque de SkewiK : certaines pages sont de gros blocs de texte, « Rentrer » surtout. Il veut comprendre sans décoder, et que ce soit agréable à regarder.
+
+- **Modèle** : dans `DATA.infos`, chaque bloc garde `items` (le texte complet, inchangé) et gagne `court`, une ligne par point : `[repère, titre, ligne, fiabilité]`. Repère : une heure, une date, un prix ou un caractère ; un `!` devant le met en rouge. Fiabilité : `c`, `e`, `i` ou vide. `zh`, `res` et `tc` : le caractère, le résumé et le titre court de la page.
+- **Ajouter un point** : écrire l'item et sa ligne `court`, au même rang. Un test refuse un titre de plus de 60 caractères ou une ligne de plus de 115.
+- **« Rentrer »** : `rentrerVisuel(direct)` sert à la feuille (heure du moment) et au repère (règle générale).
+- **`xian-rentrer`** : les 19 pavés sont coupés en 26 points, sans rien retirer.
+- **Positions du campus** : `xian-256` à `xian-270` viennent de `positions-campus-amap-2026-12-25.md` (dossier du projet), lues sur les étiquettes de la carte Amap. À 150 m près : `precision:'proche'`, donc Amap cherche le nom. La porte Nord est à 108.76485, 34.03766 (GCJ-02).
