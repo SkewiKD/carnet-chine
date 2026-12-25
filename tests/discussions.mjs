@@ -1,4 +1,4 @@
-// Tests de la v7.44 : les discussions de l'onglet IA. Titre automatique, épingler, renommer, supprimer, appui long. GitHub simulé.
+// Tests de la v7.44 : les discussions de l'onglet IA. Titre automatique, épingler, renommer, supprimer. GitHub simulé.
 // Usage : node tests/discussions.mjs [adresse du dépôt servi]   (Playwright et Chrome requis)
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -36,16 +36,15 @@ ok('Première réponse : la discussion prend le titre de l\'IA, la ligne dispara
 const s1 = await dire(p, 'Et avec des montagnes ?'); ok('La suite de la discussion ne redemande pas de titre', !/\[titre\]/.test(g.com[0].body));
 repond(d1.issue, s1.id, 'Hua Shan.\n[titre] Autre chose'); await lire(p); ok('Un titre déjà donné ne change plus', (await titres(p))[0] === 'Week-ends en train depuis Xi’an');
 
-// 2. Téléphone : trois points, appui long, renommer
+// 2. Téléphone : trois points, renommer
 await p.evaluate(() => nouvelleDiscussion()); const d2 = await dire(p, 'Un bon paomo près de la tour de la Cloche ?');
 const cdp = await c.newCDPSession(p), doigt = async (sel, ms, glisse = 0) => { const b = await p.locator(sel).boundingBox(), x = b.x + 60, y = b.y + b.height / 2; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
   if (glisse) for (let i = 1; i < 6; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - glisse * i / 5 }] }); await p.waitForTimeout(ms); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(350); };
 const vue = () => p.evaluate(() => ({ menu: !!document.querySelector('#sheet.on .dm-f'), hist: !!document.querySelector('#sheet.on .hd'), feuille: document.querySelector('#sheet').classList.contains('on') }));
-await p.evaluate(() => openHistorique()); await p.waitForTimeout(350); await doigt(`[data-hd="${d1.id}"]`, 700); let v = await vue(); ok('Appui long sur une discussion : le menu s\'ouvre et reste ouvert', v.menu, v);
-await p.evaluate(() => history.back()); await p.waitForTimeout(400); v = await vue(); ok('Retour : la liste revient', v.hist && !v.menu, v);
-await doigt(`[data-hd="${d1.id}"]`, 700, 40); v = await vue(); ok('Faire défiler n\'ouvre pas le menu', !v.menu, v);
+let v; await p.evaluate(() => openHistorique()); await p.waitForTimeout(350); await doigt(`[data-hd="${d1.id}"]`, 700); v = await vue(); ok('Appui long : pas de menu (sur iPhone, il sélectionnait tout l\'écran)', !v.menu, v);
 if (!v.hist) { await p.evaluate(() => openHistorique()); await p.waitForTimeout(350); }
-await p.tap(`[data-disc-pts="${d1.id}"] >> visible=true`); await p.waitForTimeout(350); v = await vue(); ok('Trois points : le même menu', v.menu, v);
+await p.tap(`#sheet [data-disc-pts="${d1.id}"] >> visible=true`); await p.waitForTimeout(350); v = await vue(); ok('Trois points : le menu s\'ouvre', v.menu, v); await p.evaluate(() => history.back()); await p.waitForTimeout(400); v = await vue(); ok('Retour : la liste revient', v.hist && !v.menu, v);
+await p.tap(`#sheet [data-disc-pts="${d1.id}"] >> visible=true`); await p.waitForTimeout(350);
 await p.tap('#sheet [data-dm=renommer]'); await p.waitForTimeout(200); await p.fill('#dm-nom', '  '); await p.tap('[data-dm-ok]'); ok('Un nom vide est refusé', await p.evaluate(() => !!document.querySelector('#dm-nom')));
 await p.fill('#dm-nom', 'Mes week-ends & l’été'); await p.tap('[data-dm-ok]'); await p.waitForTimeout(300); v = await vue(); e = await p.evaluate(() => [...document.querySelectorAll('#sheet [data-disc] b')].map(x => x.textContent));
 ok('Renommée : retour à la liste, avec le nouveau nom', v.hist && e.includes('Mes week-ends & l’été'), { v, e });

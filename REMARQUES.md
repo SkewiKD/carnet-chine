@@ -607,6 +607,6 @@ Demande de SkewiK : trois petits points à côté des discussions pour épingler
 - **Où c'est gardé** : dans le premier message de la discussion, `m = {n, a, p, t}` (nom choisi, titre de l'IA, épinglée, heure du dernier geste). La synchro réunit ces champs un par un ; `mFusion` fait de même entre deux onglets. `titreDisc` prend `n`, sinon `a`, sinon `titreAuto` (la première phrase, sans « salut » ni « tu peux me dire »).
 - **Titre de l'IA** : le premier message d'un ticket demande de finir la réponse par une ligne « [titre] … ». `actualiserReponses` retire la ligne, `titresRecus` la garde une seule fois. Rien à changer dans le dépôt privé : ses scripts retirent les commentaires `carnet-…`, pas cette ligne. Si l'IA ne la met pas, le titre tiré de la phrase reste.
 - **Supprimer** : les messages partent de `P.remarques` et leurs identifiants vont dans `P.rqSuppr`, pour ne revenir ni d'un autre onglet, ni d'un vieil export. Le ticket GitHub n'est ni fermé ni effacé : le jeton de l'app ne peut pas effacer un ticket, et les IA exigent un ticket ouvert. Refusé pendant un envoi.
-- **Menu** : feuille en bas sur téléphone (`openDisc`), petit menu `#dm` sur ordinateur. Appui long : 480 ms, annulé par un défilement de plus de 8 px.
+- **Menu** : feuille en bas sur téléphone (`openDisc`), petit menu `#dm` sur ordinateur. Pas d'appui long : retiré en 7.44.1, sur l'iPhone de SkewiK iOS sélectionnait tout l'écran en même temps.
 - **Poids** : garde-fou monté à 3,4 Mo.
 - **Tests** : `node tests/discussions.mjs`, et le dernier scénario de `synchro.mjs`.
