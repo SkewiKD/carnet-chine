@@ -38,7 +38,8 @@ g.comments['1'] = g.comments['1'] || [];
 g.comments['1'].push({ id: ++g.cid, login: 'github-actions[bot]', t: new Date().toISOString(), body: 'Après la prière à **化觉巷清真大寺**, va chez 定家小酥肉 (清真 confirmé).\n- Autre idée : xian-003\n- Pas un lieu : xian-999, `化觉巷清真大寺`, [page](https://example.com/a)\n\n<!-- carnet-cout v1 src=max -->\n<!-- carnet-reponse v1 id=' + id + ' ia=claude -->' });
 await page.evaluate(() => actualiserReponses()); await attendre(() => !lectureRep); await page.waitForTimeout(500);
 const liens = await page.evaluate(() => [...document.querySelectorAll('#rq-liste .bul.ia a.lien-fiche')].map(a => [a.textContent, a.dataset.lienFiche]));
-ok(JSON.stringify(liens) === JSON.stringify([['化觉巷清真大寺', 'xian-123'], ['定家小酥肉', 'xian-002'], ['xian-003', 'xian-003']]), 'liens : nom complet, nom sans succursale, code ; rien dans le code, les liens ou un code inconnu · ' + JSON.stringify(liens));
+const nom3 = await page.evaluate(() => nomCourt('xian-003'));
+ok(!/xian-/.test(nom3) && JSON.stringify(liens) === JSON.stringify([['化觉巷清真大寺', 'xian-123'], ['定家小酥肉', 'xian-002'], [nom3, 'xian-003']]), 'liens : nom complet, nom sans succursale, code remplacé par le nom du lieu (v7.44.2) ; rien dans le code, les liens ou un code inconnu · ' + JSON.stringify(liens));
 const b = await page.$('#rq-liste .bul.ia a.lien-fiche'); await b.scrollIntoViewIfNeeded(); await b.click(); await page.waitForTimeout(700);
 ok(await page.evaluate(() => S.fiche === 'xian-123' && !!document.querySelector('#sheet [data-fiche-open="xian-123"]')), 'un toucher ouvre la fiche de la Grande Mosquée');
 await page.screenshot({ path: process.env.CAPTURE || '/tmp/liens-fiches.png' });
@@ -50,8 +51,13 @@ ok(await page.evaluate(() => { const d = document.createElement('div'); d.innerH
 ok(await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = mdMini('Le Musée d’histoire du Shaanxi (code xian-001) ; `Mosquée (xian-123)`'); const a = d.querySelector('a.lien-fiche');
   return d.querySelectorAll('a.lien-fiche').length === 1 && a.textContent === 'Musée d’histoire du Shaanxi' && d.querySelector('code').textContent === 'Mosquée (xian-123)'; }), 'article hors du lien, rien dans le code');
 ok(await page.evaluate(() => { const d = document.createElement('div'); d.innerHTML = mdMini('Piscine du campus (xian-125-a), puis xian-126-e et lanzhou-D-H1 ; inconnu xian-125-zz.'); const L = [...d.querySelectorAll('a.lien-fiche')].map(a => a.textContent+'='+a.dataset.lienFiche);
-  return JSON.stringify(L) === JSON.stringify(['Piscine du campus=xian-125-a', 'xian-126-e=xian-126-e', 'lanzhou-D-H1=lanzhou-D-H1']) && !d.textContent.includes('-a)') && d.textContent.includes('xian-125-zz'); }), 'codes à plusieurs tirets : pris en entier, jamais coupés vers une autre fiche');
+  return JSON.stringify(L) === JSON.stringify(['Piscine du campus=xian-125-a', nomCourt('xian-126-e')+'=xian-126-e', nomCourt('lanzhou-D-H1')+'=lanzhou-D-H1']) && !d.textContent.includes('-a)') && d.textContent.includes('xian-125-zz'); }), 'codes à plusieurs tirets : pris en entier, jamais coupés vers une autre fiche');
 ok(await page.evaluate(() => Object.keys(FICHES).every(id => { const d = document.createElement('div'); d.innerHTML = mdMini('Voir ('+id+')'); const a = d.querySelector('a.lien-fiche'); return a && a.dataset.lienFiche === id; })), 'chaque fiche (467) : son code mène à elle');
+// v7.44.2 : les deux lignes de la capture de SkewiK (25 décembre), où le code restait affiché
+ok(await page.evaluate(() => { const lu = t => { const d = document.createElement('div'); d.innerHTML = mdMini(t); return [d.innerText, [...d.querySelectorAll('a.lien-fiche')].map(a => a.dataset.lienFiche).join()]; };
+  const a = lu('西安城墙（Yongningmen 永宁门） (xian-008), à vélo'), b = lu('Sajinqiao 洒金桥 / Dapiyuan 大皮院 (Huifang 回坊) (xian-007), le soir'), c = lu('va à `xian-008` puis xian-999');
+  return a[0] === '西安城墙（Yongningmen 永宁门）, à vélo' && a[1] === 'xian-008' && !b[0].includes('xian-') && b[0].includes('回坊') && b[1] === 'xian-007' && !c[0].includes('xian-008') && c[0].includes('xian-999') && c[1] === 'xian-008'; }), 'code après une parenthèse : jamais affiché, un seul lien');
+ok(await page.evaluate(() => Object.keys(FICHES).every(id => { const d = document.createElement('div'); d.innerHTML = mdMini('Voir '+id+' ce soir'); return !d.textContent.includes(id); })), 'aucun code de fiche ne se lit dans une réponse');
 ok(errs.length === 0, 'aucune erreur JS : ' + errs.join(' | '));
 await browser.close();
 console.log(n - echecs + '/' + n + ' vérifications OK'); process.exit(echecs ? 1 : 0);

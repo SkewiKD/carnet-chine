@@ -2,6 +2,15 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.44.2",
+   "date": "2026-12-26",
+   "corrige": [
+    "Heure en Chine : l'app et l'IA suivent maintenant la vraie heure de Chine, même quand ton téléphone est réglé sur la France. Avant ton départ, l'app prenait celle du téléphone : l'IA se trompait de jour, et les lieux ouverts ou fermés aussi.",
+    "Réponses de l'IA : les codes comme « (xian-008) » ne s'affichent plus, tu vois seulement le nom du lieu.",
+    "Discussions de l'onglet IA : l'appui long revient. Le menu s'ouvre quand tu lèves le doigt, pour que l'iPhone ne sélectionne plus tout l'écran."
+   ]
+  },
+  {
    "version": "7.44.1",
    "date": "2026-12-25",
    "corrige": [

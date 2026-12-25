@@ -607,6 +607,14 @@ Demande de SkewiK : trois petits points à côté des discussions pour épingler
 - **Où c'est gardé** : dans le premier message de la discussion, `m = {n, a, p, t}` (nom choisi, titre de l'IA, épinglée, heure du dernier geste). La synchro réunit ces champs un par un ; `mFusion` fait de même entre deux onglets. `titreDisc` prend `n`, sinon `a`, sinon `titreAuto` (la première phrase, sans « salut » ni « tu peux me dire »).
 - **Titre de l'IA** : le premier message d'un ticket demande de finir la réponse par une ligne « [titre] … ». `actualiserReponses` retire la ligne, `titresRecus` la garde une seule fois. Rien à changer dans le dépôt privé : ses scripts retirent les commentaires `carnet-…`, pas cette ligne. Si l'IA ne la met pas, le titre tiré de la phrase reste.
 - **Supprimer** : les messages partent de `P.remarques` et leurs identifiants vont dans `P.rqSuppr`, pour ne revenir ni d'un autre onglet, ni d'un vieil export. Le ticket GitHub n'est ni fermé ni effacé : le jeton de l'app ne peut pas effacer un ticket, et les IA exigent un ticket ouvert. Refusé pendant un envoi.
-- **Menu** : feuille en bas sur téléphone (`openDisc`), petit menu `#dm` sur ordinateur. Pas d'appui long : retiré en 7.44.1, sur l'iPhone de SkewiK iOS sélectionnait tout l'écran en même temps.
+- **Menu** : feuille en bas sur téléphone (`openDisc`), petit menu `#dm` sur ordinateur. Appui long (7.44.2) : 450 ms, le menu s'ouvre quand le doigt se lève et `.sel-non` bloque la sélection de toute la page pendant l'appui. Ouvert sous le doigt (7.44.0), iOS sélectionnait tout l'écran. À vérifier par SkewiK sur son iPhone ; si ça recommence, retirer l'appui long (7.44.1).
 - **Poids** : garde-fou monté à 3,4 Mo.
 - **Tests** : `node tests/discussions.mjs`, et le dernier scénario de `synchro.mjs`.
+
+## 7.44.2 · l'heure de Chine partout (26 décembre 2026)
+- **Le défaut** : hors des dates du séjour, `phoneNow()` rendait l'heure du téléphone, et la situation jointe aux messages l'appelait « Heure en Chine ». Vu par l'IA elle-même le 25 décembre à 22 h 52 UTC.
+- **Règle** : `phoneNow()`, `todayISO()` et `clockNow()` sont toujours à l'heure de Chine (UTC+8, sans heure d'été), quel que soit le fuseau du téléphone. Tout ce qui parle d'un lieu, d'une sortie, d'un retour, d'une réservation ou du campus passe par elles.
+- **Exceptions** : `realToday()` est ton calendrier à toi (date et compte à rebours de l'accueil avant le départ, dépenses, tampons). Il suit le téléphone, sauf pendant le séjour, où il suit la Chine.
+- **À l'écran** : quand le téléphone n'est pas à l'heure de Chine, l'heure porte la mention « en Chine » (`enChineMot`). La situation donne aussi à l'IA la date et l'heure du téléphone.
+- **Codes des fiches** : `codesEnNoms` retire un « (xian-008) » qui suit déjà le lien de la même fiche, et remplace un code seul par le nom du lieu. Un code inconnu reste tel quel.
+- **Tests** : `node tests/fuseau.mjs` (France, Chine, New York ; avant, pendant et après le séjour) et `liens-fiches.mjs`.
