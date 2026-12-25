@@ -573,3 +573,14 @@ Suite de la même remarque : les fiches, les sorties, les villes et les pages d'
 - **Tests** : dans `controle.mjs`, chaque texte des fiches est comparé à l'original ; aucun texte de plus de onze lignes avant un appui.
 - **« Rentrer » dans une sortie** : `rentrerSortie`, le bloc que SkewiK montrait sur sa capture (la 7.40.0 avait refait la page, pas ce bloc). Même heure que la ligne « Retour », deux étapes, le 晚归 une seule fois, le texte d'origine sous « Le détail ».
 - **La page « Rentrer »** : elle ne s'ouvrait que le soir depuis l'accueil. Elle s'ouvre maintenant du bouton en bas d'une sortie, du carton (« Comment rentrer ») et de « Ma vie à NPU ». Pendant un voyage, le bouton d'une sortie garde le carton du logement.
+
+## 7.42.0 · « Rentrer » depuis ta position (25 décembre 2026)
+
+Idée de SkewiK : que « Rentrer » dise le chemin selon l'endroit où il est.
+
+- **`trajetDepuis(c, now)`** : un point WGS-84 et une heure donnent `pied`, `metro`, `direct` (DiDi) ou `loin`. La station choisie est celle qui fait arriver le plus tôt, parmi les six plus proches à moins de 2,5 km.
+- **`METRO_CALC`** : 144 stations calculées, en plus des temps relevés de `RMD.st`. 1,1 min par arrêt, 1 min par km le long du tracé OpenStreetMap, 10 min par changement. Comparé à 58 temps relevés : 0,4 min d'écart en moyenne, 2,8 au pire. L'heure du dernier métro n'y est pas relevée, l'app le dit après 22 h 15.
+- **Ligne 15** : ouverte le 29 décembre 2025 (澎湃, 27 décembre 2025). Elle relie 航天城 (ligne 2) et 东长安街 (ligne 4) à 郭杜西 (ligne 6).
+- **DiDi direct** : 1,3 fois la distance à vol d'oiseau, 2,6 ¥ par km, réglé sur les trois prix déjà estimés dans l'app. C'est une estimation.
+- **Position** : `manMoi(true, suite)`, la même que « Manger ». Elle reste sur le téléphone et suit le test « Me situer » pour le décalage GCJ-02. Demandée seulement après un appui ; ensuite, reprise à l'ouverture de la page.
+- **Tests** : `node tests/position.mjs`.

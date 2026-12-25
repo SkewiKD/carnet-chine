@@ -2,6 +2,15 @@
  "_lisezmoi": "Journal public embarqué dans l’app. Ajouter les changements de chaque version en tête. Répondre aux remarques dans les issues privées, y compris sans changement de version. Ne jamais recopier de contenu privé ici.",
  "versions": [
   {
+   "version": "7.42.0",
+   "date": "2026-12-25",
+   "modifie": [
+    "« Rentrer », bouton « Depuis où je suis » : la station la plus pratique, les lignes, l'heure limite et le DiDi final, calculés sur ton téléphone. Près du campus, loin du métro ou après le dernier, il propose autre chose.",
+    "À essayer avant le départ : l'exemple depuis Zhonglou. Temps estimés ; « Trajet précis dans Amap » pour le temps réel.",
+    "Marché de nuit de Weiqu : le retour par la ligne 15, moins cher que le DiDi direct."
+   ]
+  },
+  {
    "version": "7.41.0",
    "date": "2026-12-25",
    "modifie": [
