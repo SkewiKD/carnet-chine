@@ -545,3 +545,9 @@ Demande de SkewiK : toucher une photo pour l'afficher en grand.
 - **Le haut d'une fiche** : la poignée passe devant la photo, `visuTete` transmet le toucher.
 - **Définition** : les 25 photos de `photos/grand/` s'ouvrent en 1600 px, les autres font 450 à 1280 px.
 - **Tests** : `node tests/photo.mjs`.
+
+## 7.39.0 · relevés Amap du 25 décembre 2026
+
+- **Nouvelles fiches** : `xian-268` 建基泡馍(乔良寨店), `xian-269` 伊杰兰州牛肉面(东大店), `xian-270` Mughal Palace(东大村十一街店). Position en GCJ-02 lue sur la carte Amap, à environ 20 m près.
+- **建基** : le repère Amap tombe dans un champ. Position en `precision:'proche'`, donc Amap cherche le nom au lieu d'ouvrir le point.
+- **À relire** : les douze fiches `xian-256` à `xian-267` portent les coordonnées du relevé Amap du 22 décembre, trop à l'ouest de 15 à 70 m d'après les trois points recontrôlés. `xian-256` a exactement le point de la porte Nord. Les distances « à X m de la porte Nord » viennent du même relevé.
