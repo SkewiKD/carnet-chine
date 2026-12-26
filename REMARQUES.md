@@ -624,3 +624,15 @@ Demande de SkewiK : trois petits points à côté des discussions pour épingler
 - **Fonctionnement** : `.sel-non` bloque la sélection de toute la page dès le contact, le menu s'ouvre à 450 ms (`appuiOuvre`), le blocage tombe 500 ms après le relâchement. La ligne touchée quitte la page à l'ouverture, donc ses événements ne remontent plus au document : les écoutes du geste sont posées sur elle. Lever ou glisser le doigt n'active rien (`garde`, et les clics avalés 400 ms, sauf nouveau toucher).
 - **Si la sélection revient sur iPhone** : reprendre le bloc « appui long » de la 7.44.2 (commit 2058e93), qui ouvre au lever du doigt.
 - **Vibration** : écartée. Safari sur iPhone n'a pas `navigator.vibrate`, et le contournement par un interrupteur caché (`input switch`) est bloqué par Apple depuis iOS 26.5 (README de ios-haptics 3.1.1, lu le 25 décembre 2026).
+
+## 7.45.0 · documents joints et fichiers créés par l'IA (26 décembre 2026)
+- **Demande de SkewiK** : joindre des fichiers dans l'onglet IA et en recevoir.
+- **Joindre** : un seul bouton (trombone) pour photos et documents (`FI_ACCEPTE`, `ajoutPieces`). 4 documents par message (`FI_N`), 20 Mo chacun (`FI_MAX`). Refus dits un par un, avec la raison. Coller et déposer marchent sur ordinateur.
+- **Limite de 20 Mo** : choisie, pas mesurée sur un téléphone. GitHub ne publie pas de limite pour cet envoi ; sa lecture s'arrête à 100 Mo. Un refus de GitHub pour la taille est dit à l'écran.
+- **Trajet** : le document part sur la branche `fichiers` du dépôt privé (`fiEnvoie`), jamais sur `main`, que chaque travail GitHub télécharge en entier. Dépôt devenu public : rien ne part. Le message cite `fichiers/AAAA-MM/<rq>-<n>-<nom>` (`fichiersTexte`).
+- **Recevoir** : la réponse porte `<!-- carnet-fichiers v1 … -->`, lu par `fiLit` seulement dans les commentaires du bot, chemins contrôlés par `FI_CH`. Une carte par fichier (`fiCarte`), une feuille avec aperçu pour CSV, texte, Markdown, page web isolée, et PDF sur ordinateur (`fiApercu`). Enregistrer : feuille de partage sur téléphone, téléchargement sur ordinateur.
+- **Hors connexion** : copies dans IndexedDB, clés `<id ou chemin>:doc`, 150 Mo au plus (`fiMenage`, jamais ceux qui attendent d'être envoyés). Les fichiers reçus de 5 Mo au plus sont rangés d'avance (`fiAvance`).
+- **Supprimer une discussion** retire ses fichiers du téléphone, pas de GitHub ; la feuille le dit. L'export garde noms et chemins, pas le contenu.
+- **Côté dépôt privé** : lecture, conversions et création, voir ROUTAGE.md là-bas. Seul Claude crée des fichiers ; les GPT lisent le texte extrait.
+- **Tests** : `node tests/fichiers.mjs`.
+
