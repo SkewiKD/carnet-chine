@@ -636,3 +636,11 @@ Demande de SkewiK : trois petits points à côté des discussions pour épingler
 - **Côté dépôt privé** : lecture, conversions et création, voir ROUTAGE.md là-bas. Seul Claude crée des fichiers ; les GPT lisent le texte extrait.
 - **Tests** : `node tests/fichiers.mjs`.
 
+
+## 7.46.0 : les textes longs, sur tous les écrans
+
+- Règle : avant un appui, aucun bloc de texte de plus de six lignes sur un iPhone de 390 px. L'essentiel d'abord, le reste dans « Lire la suite » ou une ligne à ouvrir. Les textes de `DATA` ne changent pas. Les avertissements (`.alert`, `.dec-att`) restent entiers.
+- `pli(texte, rendu, max)` : 110 à 120 caractères sur les écrans qu'on lit dehors (guide, repas, point faible, infos d'une ville), 160 à 220 dans un détail déjà ouvert. La coupe se fait à la fin d'une phrase, sinon avant une parenthèse, sinon à une virgule.
+- `paras(texte)` coupe un long texte ouvert en petits paragraphes ; `ligneTexte(titre, texte)` fait une ligne à ouvrir sans retirer les sources ; `ligneOuvre(titre, ligne, corps)` pour un corps déjà en HTML.
+- `titreCourt(titre)` : dans le classement et la liste, le nom d'une sortie s'arrête à la virgule ou aux deux-points. Le titre entier est dans la sortie.
+- `tests/textes.mjs` ouvre chaque écran, refuse un bloc trop long et vérifie que les textes sont entiers. Un nouvel écran avec du texte s'ajoute à ce test.
