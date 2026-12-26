@@ -644,3 +644,8 @@ Demande de SkewiK : trois petits points à côté des discussions pour épingler
 - `paras(texte)` coupe un long texte ouvert en petits paragraphes ; `ligneTexte(titre, texte)` fait une ligne à ouvrir sans retirer les sources ; `ligneOuvre(titre, ligne, corps)` pour un corps déjà en HTML.
 - `titreCourt(titre)` : dans le classement et la liste, le nom d'une sortie s'arrête à la virgule ou aux deux-points. Le titre entier est dans la sortie.
 - `tests/textes.mjs` ouvre chaque écran, refuse un bloc trop long et vérifie que les textes sont entiers. Un nouvel écran avec du texte s'ajoute à ce test.
+
+## 7.46.1 : le classement, le soir
+
+- `b1Court(raison)` écrit en quelques mots si la sortie tient (« tient avant 22 h 24 ») ; la raison entière de `b1Why` est dans « Les calculs » (`b1Calculs`), et `B1_REGLE` dans « La règle du soir ».
+- `tests/textes.mjs` ouvre aussi ces deux feuilles à 18 h, 19 h 30 et 21 h 30.
