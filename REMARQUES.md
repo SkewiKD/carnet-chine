@@ -649,3 +649,13 @@ Demande de SkewiK : trois petits points à côté des discussions pour épingler
 
 - `b1Court(raison)` écrit en quelques mots si la sortie tient (« tient avant 22 h 24 ») ; la raison entière de `b1Why` est dans « Les calculs » (`b1Calculs`), et `B1_REGLE` dans « La règle du soir ».
 - `tests/textes.mjs` ouvre aussi ces deux feuilles à 18 h, 19 h 30 et 21 h 30.
+
+## 7.47.0 : la réponse dès qu'elle arrive
+
+- **Rythme** : `repSuite` relance `suivreReponses` toutes les 4 secondes pendant trois minutes après l'envoi, toutes les 15 secondes jusqu'à un quart d'heure, puis toutes les 45 secondes (`repRythme`, d'après l'âge de la dernière demande sans réponse, `repAttendue`).
+- **Lecture rapide** : `actualiserReponses(false, true)` ne demande que les commentaires changés depuis `cacheRep.vu` (date de GitHub, moins 30 secondes) et les ajoute à la copie, par numéro de commentaire (`k`). Même adresse que la fois d'avant : `If-None-Match`, donc une réponse vide et gratuite quand rien n'a bougé. Après un échec, sans `If-None-Match`.
+- **À l'écran** : rien n'est redessiné tant que rien n'arrive. `repLit()` est vrai seulement pendant une lecture entière (ouverture, bouton « Actualiser », rythme de 45 secondes), qui reprend la main sur une lecture rapide.
+- **Copie d'avant la 7.47** : sans numéros de commentaire, elle est relue en entier une fois.
+- **Délais annoncés** : `repDuree`, moins d'une minute pour Claude, quelques minutes pour ChatGPT.
+- **Corrections dans les documents** : le dépôt privé tient `documents/changements.json` ; « Ce que l'IA retient » en montre les 30 dernières (`docsHTML`, `docsCharger`), avec une copie sur l'appareil, effacée avec le jeton.
+- **Tests** : `node tests/reponse-rapide.mjs` (20 vérifications). `tests/multi-villes.mjs` se passe maintenant toujours à 10 h 30 en Chine : lancé pendant la nuit chinoise, il échouait, parce que l'accueil n'y propose pas « Autre journée ».

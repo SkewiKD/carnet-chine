@@ -6,6 +6,8 @@ const res=[]; const ok=(n,v,d='')=>{res.push(v);console.log((v?'OK   ':'ÉCHEC')
 const ctx = await b.newContext({ viewport:{width:375,height:740}, deviceScaleFactor:2, isMobile:true, hasTouch:true, locale:'fr-FR', timezoneId:'Asia/Shanghai', serviceWorkers:'block' });
 const ext=[]; await ctx.route('**/*', r=>{ const u=r.request().url(); if(u.startsWith('http://127.0.0.1:8765/')) return r.continue(); ext.push(u); return r.abort(); });
 const p = await ctx.newPage(); const err=[]; p.on('pageerror',e=>err.push(e.message));
+// L'heure compte : le soir et la nuit, l'accueil ne propose pas « Autre journée ». L'essai se passe donc toujours à 10 h 30 en Chine.
+await p.clock.setFixedTime(new Date('2027-03-20T10:30:00+08:00'));
 await p.goto('http://127.0.0.1:8765/'); await p.waitForTimeout(1500);
 const W = ms=>p.waitForTimeout(ms||150);
 const guides = async()=>{ await p.evaluate(()=>{ S.sejDraft=null; S.vyForm=null; S.sejEdit=null; S.jx=null; showTab('guides'); renderGuides(); }); await W(200); };
