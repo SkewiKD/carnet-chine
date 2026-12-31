@@ -659,3 +659,9 @@ Demande de SkewiK : trois petits points à côté des discussions pour épingler
 - **Délais annoncés** : `repDuree`, moins d'une minute pour Claude, quelques minutes pour ChatGPT.
 - **Corrections dans les documents** : le dépôt privé tient `documents/changements.json` ; « Ce que l'IA retient » en montre les 30 dernières (`docsHTML`, `docsCharger`), avec une copie sur l'appareil, effacée avec le jeton.
 - **Tests** : `node tests/reponse-rapide.mjs` (20 vérifications). `tests/multi-villes.mjs` se passe maintenant toujours à 10 h 30 en Chine : lancé pendant la nuit chinoise, il échouait, parce que l'accueil n'y propose pas « Autre journée ».
+
+## 7.47.1 : grille officielle de la navette et calendrier de NPU
+
+- Source : page officielle de NPU du 27 août 2026 (https://xygg.nwpu.edu.cn/info/1003/22073.htm), lue le 30 décembre 2026.
+- `DATA.npu` : chaque sens de la navette (`der`) porte `h` (dernier départ en semaine) et `hw` (week-end et jours fériés), en minutes. `nav5.vac` liste les vacances de NPU, où l'app dit « à vérifier » au lieu d'une heure. `nav5.h25` est la mention de source affichée.
+- Si la grille change : `der`, `navette.h`, `NPU_REP.navette`, les fiches xian-129 et xian-130, les repères xian-campus et xian-rentrer, et les deux tests « navette » de `tests/controle.mjs`.
